@@ -1,0 +1,23 @@
+p=13 train=119 val=50 max possible acc of a constant predictor=0.1200
+p=113 train=8939 val=3830 max possible acc of a constant predictor=0.0120
+--- all heads zeroed => output independent of a,b ?
+max spread of logits over all inputs 0.0 unique preds 1
+--- head ablation all positions vs pos 2 only
+max |diff| 0.0
+--- 2D fourier: synthetic pure neurons, p=113 (repo transform vs correct)
+cos(w(a+b))            repo diag=0.027 correct-transform diag=1.000
+sin(w(a+b))            repo diag=0.335 correct-transform diag=0.000
+cos(w(a-b))            repo diag=0.362 correct-transform diag=1.000
+cos(wa) only           repo diag=0.001 correct-transform diag=0.000
+constant               repo diag=0.337 correct-transform diag=1.000
+relu(cos wa+cos wb)    repo diag=0.139 correct-transform diag=0.482
+--- top-K per-dim component metric on RANDOM init
+13 ['top1=0.339', 'top3=0.666', 'top5=0.835', 'top10=0.989']
+   W_U global top10 0.830228865146637
+113 ['top1=0.070', 'top3=0.170', 'top5=0.247', 'top10=0.395']
+   W_U global top10 0.11134015023708344
+--- corruption strategies
+symmetric [[5, 3, 113]] [[13, 108, 113]] corrupted answer 8 correct 8 denominator -1.2088052704930305
+zero_ablation [[5, 3, 113]] [[5, 3, 113]] corrupted answer 8 correct 8 denominator 0.0
+random corruption, global seed 0 [66, 37, 27, 22]
+random corruption, global seed 1 [27, 65, 66, 30]

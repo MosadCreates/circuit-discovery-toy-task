@@ -1,0 +1,13 @@
+best step 980 val_acc 0.699999988079071
+full 0.7 | no heads 0.06 | head0 only 0.12 | head1 only 0.04 | heads, no MLP 0.06
+corruption seed 0 head recovery % [263.5, -23.1] 2 heads+15 neurons acc 0.08 +30 0.16 top5 neurons [21, 49, 83, 116, 66]
+corruption seed 1 head recovery % [40.1, 49.1] 2 heads+15 neurons acc 0.06 +30 0.1 top5 neurons [116, 83, 53, 114, 66]
+corruption seed 2 head recovery % [187.2, 226.9] 2 heads+15 neurons acc 0.08 +30 0.12 top5 neurons [97, 70, 49, 40, 67]
+head_patch.py n=50 seed 0 [124.9, 17.3]
+head_patch.py n=50 seed 1 [46.8, 44.7]
+head_patch.py n=50 seed 2 [97.8, 119.4]
+head_patch.py n=50 seed 3 [47.0, 44.4]
+head_patch.py n=50 seed 4 [40.0, 37.5]
+head_patch.py n=50 seed 5 [113.5, 3.2]
+symmetric head recovery % [61.6673698425293, 25.994556427001953]
+zero_ablation head recovery % [0.0, 0.0]

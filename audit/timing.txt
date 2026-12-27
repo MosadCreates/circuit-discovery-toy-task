@@ -1,0 +1,5 @@
+val_split=0.3: repo loader step 193.7ms eval 51.1ms -> 50k steps, eval/10 = 165.7 min | tensors on GPU step 23.78ms eval 4.29ms -> 20.2 min
+val_split=0.7: repo loader step 66.3ms eval 106.7ms -> 50k steps, eval/10 = 64.1 min | tensors on GPU step 13.29ms eval 5.46ms -> 11.5 min
+unbatched patched forward 6.11ms; 50 samples x 517 components = 2.6 min; 200 samples = 10.5 min
+batched forward of 4096: 5.13ms -> 516 components x 12769 pairs = 8s
+peak MB 438.81216
