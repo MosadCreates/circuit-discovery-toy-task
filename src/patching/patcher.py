@@ -1,262 +1,144 @@
-import os
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+"""Batched activation patching on many (clean, corrupted) input pairs at once.
 
-import argparse
+Metric: logit(correct) - mean logit(incorrect answers), at the '=' position.
+
+Recovery = (mean patched - mean corrupted) / (mean clean - mean corrupted).
+This is a ratio of means. Averaging per-pair ratios instead explodes whenever one
+pair has a small denominator.
+
+Only the '=' position is patched. With one layer, no other position's attention or MLP
+output can reach the prediction.
+"""
+from dataclasses import dataclass
 
 import torch
-from transformer_lens import HookedTransformer, HookedTransformerConfig
 
-from src.data.modular_addition import ModularAdditionDataset
-from src.analysis.attention_patterns import load_model_from_checkpoint
-from src.utils.config import load_yaml
+EQ = 2  # position of '=' in [a, b, =]
+Z = "blocks.0.attn.hook_z"
+NEURONS = "blocks.0.mlp.hook_post"
+STRATEGIES = ("a", "b", "both")
 
 
-def logit_diff_fn(logits: torch.Tensor, correct_tokens: torch.Tensor, p: int):
+def logit_diff(logits, labels, p):
+    """Correct logit minus the mean of the p-1 incorrect answer logits. Shape [batch]."""
+    answers = logits[:, :p]
+    correct = answers.gather(1, labels[:, None])[:, 0]
+    return correct - (answers.sum(1) - correct) / (p - 1)
+
+
+def make_pairs(clean, p, strategy, generator):
+    """Corrupt a, b, or both. The correct answer always changes, or recovery means nothing."""
+    if strategy not in STRATEGIES:
+        raise ValueError(
+            f"Unknown corruption {strategy!r}; use one of {STRATEGIES}. 'symmetric' was removed "
+            "because it keeps the answer, 'zero_ablation' because it changed nothing (for "
+            "ablation use src/circuit/ablation.py).")
+    n = len(clean)
+    shift = torch.randint(1, p, (n,), generator=generator).to(clean.device)
+    corrupted = clean.clone()
+    if strategy == "both":
+        new_b = torch.randint(0, p, (n,), generator=generator).to(clean.device)
+        corrupted[:, 0] = (clean[:, 0] + clean[:, 1] + shift - new_b) % p
+        corrupted[:, 1] = new_b
+    else:
+        column = 0 if strategy == "a" else 1
+        corrupted[:, column] = (clean[:, column] + shift) % p
+    return corrupted
+
+
+@dataclass
+class Recovery:
+    """Point estimate and bootstrap interval for each component."""
+    value: torch.Tensor
+    low: torch.Tensor
+    high: torch.Tensor
+
+    def as_dict(self):
+        return {k: getattr(self, k).tolist() for k in ("value", "low", "high")}
+
+
+def recovery(patched, clean, corrupted, n_boot=1000, seed=0, level=0.95):
+    """Ratio of means with a percentile bootstrap over input pairs.
+
+    patched: [components, pairs]; clean, corrupted: [pairs].
+    The interval covers which inputs were sampled. It says nothing about training seeds.
     """
-    Compute the logit difference metric:
-    diff = logit(correct) - mean(logit(incorrect))
+    patched, clean, corrupted = (t.double().cpu() for t in (patched, clean, corrupted))
+    n = len(clean)
+    gen = torch.Generator().manual_seed(seed)
+    draws = torch.randint(0, n, (n_boot, n), generator=gen)
+    weights = torch.zeros(n_boot, n, dtype=torch.double).scatter_add_(
+        1, draws, torch.ones_like(draws, dtype=torch.double)) / n
 
-    Args:
-        logits: [batch, d_vocab] logits at the final position
-        correct_tokens: [batch] correct answer token IDs
-        p: the prime modulus (number of answer tokens)
-
-    Returns:
-        diff: [batch] logit difference values
-    """
-    batch_size = logits.shape[0]
-    correct_logits = logits[torch.arange(batch_size), correct_tokens]  # [batch]
-    # Mask out the = token (token p) from incorrect set — only consider 0..p-1
-    all_logits = logits[:, :p]  # [batch, p]
-    # Create mask: True for incorrect tokens
-    mask = torch.ones_like(all_logits, dtype=torch.bool)
-    mask[torch.arange(batch_size), correct_tokens] = False
-    incorrect_logits = all_logits[mask].reshape(batch_size, p - 1)  # [batch, p-1]
-    mean_incorrect = incorrect_logits.mean(dim=1)  # [batch]
-    return correct_logits - mean_incorrect
-
-
-def recovery_score(
-    patched_diff: float, clean_diff: float, corrupted_diff: float
-) -> float:
-    """Compute recovery as fraction of clean-corrupted gap restored."""
-    denom = clean_diff - corrupted_diff
-    if abs(denom) < 1e-8:
-        return 0.0
-    return (patched_diff - corrupted_diff) / denom
+    tail = (1 - level) / 2
+    gap = clean - corrupted
+    boot_gap = weights @ gap
+    if gap.mean() <= 0 or boot_gap.quantile(tail) <= 0:
+        raise ValueError(
+            f"Mean clean-corrupted gap is {gap.mean():.4g} and not clearly positive, so recovery "
+            "is undefined. The model may not solve the task, or the corruption does nothing.")
+    change = patched - corrupted
+    boot = (change @ weights.T) / boot_gap
+    return Recovery(change.mean(1) / gap.mean(), boot.quantile(tail, dim=1),
+                    boot.quantile(1 - tail, dim=1))
 
 
 class ActivationPatcher:
-    """
-    Activation patching infrastructure using TransformerLens hooks.
+    """Holds a batch of pairs and measures what restoring clean activations does."""
 
-    Runs clean and corrupted forward passes, caches activations,
-    and supports patching any named activation from clean into corrupted.
-    """
+    def __init__(self, model, p, clean, labels, strategy="a", seed=0):
+        self.model, self.p, self.clean, self.labels = model, p, clean, labels
+        generator = torch.Generator().manual_seed(seed)
+        self.corrupted = make_pairs(clean, p, strategy, generator)
+        self.clean_diff, self.clean_cache = self._cache(self.clean)
+        self.corrupted_diff, self.corrupted_cache = self._cache(self.corrupted)
 
-    def __init__(self, model: HookedTransformer, p: int, device: str = "cpu"):
-        self.model = model
-        self.p = p
-        self.device = device
-        self.clean_cache = None
-        self.corrupted_cache = None
+    @torch.no_grad()
+    def _cache(self, tokens):
+        logits, cache = self.model.run_with_cache(tokens)
+        return logit_diff(logits[:, -1], self.labels, self.p), cache
 
-    def make_inputs(self, a: int, b: int):
-        """Create a batch of 1 clean input [a, b, =]."""
-        tokens = torch.tensor([[a, b, self.p]], dtype=torch.long, device=self.device)
-        return tokens
+    @torch.no_grad()
+    def run(self, hooks):
+        """Run the corrupted inputs with hooks; return the metric per pair."""
+        logits = self.model.run_with_hooks(self.corrupted, fwd_hooks=hooks)
+        return logit_diff(logits[:, -1], self.labels, self.p)
 
-    def make_corrupted_inputs(self, a: int, b: int, strategy: str = "random"):
-        """Create a corrupted version of (a,b) with the same answer or different."""
-        p = self.p
-        if strategy == "random":
-            # Replace a with a random different value
-            a_new = (a + torch.randint(1, p, (1,)).item()) % p
-            b_new = b
-        elif strategy == "symmetric":
-            # Replace (a,b) with different values that sum to the same answer
-            shift = torch.randint(1, p, (1,)).item()
-            a_new = (a + shift) % p
-            b_new = (b - shift) % p
-        elif strategy == "zero_ablation":
-            # Return the same input — we'll ablate activations to zero in hooks
-            return self.make_inputs(a, b)
-        else:
-            raise ValueError(f"Unknown strategy: {strategy}")
+    def restore(self, name, index=slice(None), position=EQ):
+        """Hook copying clean values into one activation (optionally some heads/neurons)."""
+        def hook(activation, hook):
+            activation[:, position, index] = self.clean_cache[name][:, position, index]
+            return activation
+        return name, hook
 
-        return self.make_inputs(a_new, b_new)
+    def patch(self, heads=(), neurons=()):
+        """Patch a set of heads and neurons together."""
+        hooks = []
+        if len(heads):
+            hooks.append(self.restore(Z, list(heads)))
+        if len(neurons):
+            hooks.append(self.restore(NEURONS, list(neurons)))
+        return self.run(hooks)
 
-    def run_and_cache(self, tokens: torch.Tensor):
-        """Run model and return (logits, cache_dict)."""
-        with torch.no_grad():
-            logits, cache = self.model.run_with_cache(
-                tokens, return_cache_object=True
-            )
-        return logits, cache
+    def each_head(self):
+        return torch.stack([self.patch(heads=[h]) for h in range(self.model.cfg.n_heads)])
 
-    def compute_metrics(self, logits: torch.Tensor, correct_token: int):
-        """Compute logit difference for a single example."""
-        diff = logit_diff_fn(logits, torch.tensor([correct_token], device=self.device), self.p)
-        pred = logits[0, :self.p].argmax().item()
-        acc = 1.0 if pred == correct_token else 0.0
-        return diff.item(), acc, pred
+    def each_neuron(self):
+        return torch.stack([self.patch(neurons=[n]) for n in range(self.model.cfg.d_mlp)])
 
-    def patch_and_run(
-        self,
-        corrupted_tokens: torch.Tensor,
-        correct_token: int,
-        hook_name: str = None,
-        patch_positions: list = None,
-        patch_fn: callable = None,
-    ):
-        """
-        Run corrupted input with a specific activation patched from clean.
-
-        Args:
-            corrupted_tokens: [1, 3] corrupted input
-            correct_token: correct answer token ID
-            hook_name: name of the hook to patch (e.g., "blocks.0.attn.hook_z")
-            patch_positions: list of positions to patch (None = all)
-            patch_fn: custom patch function (overrides default)
-                      signature: (corrupted_activation, hook) -> patched_activation
-
-        Returns:
-            diff: logit difference after patching
-            acc: accuracy after patching
-        """
-        assert self.clean_cache is not None, "Must run clean pass first"
-
-        def default_patch_fn(activations, hook):
-            clean_act = self.clean_cache[hook.name]
-            if patch_positions is not None:
-                for pos in patch_positions:
-                    activations[:, pos] = clean_act[:, pos]
-                return activations
-            return clean_act
-
-        fn = patch_fn if patch_fn is not None else default_patch_fn
-
-        with torch.no_grad():
-            patched_logits = self.model.run_with_hooks(
-                corrupted_tokens,
-                fwd_hooks=[(hook_name, fn)] if hook_name else [],
-            )
-
-        return self.compute_metrics(patched_logits[:, -1, :], correct_token)
-
-    def run_clean_and_corrupted(
-        self, a: int, b: int, strategy: str = "random"
-    ):
-        """Run clean and corrupted passes and cache both."""
-        clean_tokens = self.make_inputs(a, b)
-        corrupted_tokens = self.make_corrupted_inputs(a, b, strategy=strategy)
-
-        self.clean_logits, self.clean_cache = self.run_and_cache(clean_tokens)
-        self.corrupted_logits, self.corrupted_cache = self.run_and_cache(
-            corrupted_tokens
-        )
-
-        correct_token = (a + b) % self.p
-        clean_diff, clean_acc, _ = self.compute_metrics(
-            self.clean_logits[:, -1, :], correct_token
-        )
-        corr_diff, corr_acc, _ = self.compute_metrics(
-            self.corrupted_logits[:, -1, :], correct_token
-        )
-
-        self._current_metrics = {
-            "a": a,
-            "b": b,
-            "correct_token": correct_token,
-            "clean_diff": clean_diff,
-            "clean_acc": clean_acc,
-            "corrupted_diff": corr_diff,
-            "corrupted_acc": corr_acc,
-        }
-
-        return clean_tokens, corrupted_tokens, correct_token
-
-    def get_hook_names(self):
-        """Return the full list of relevant hook names for the model."""
-        hooks = [
-            "hook_embed",
-            "hook_pos_embed",
-        ]
-        for l in range(self.model.cfg.n_layers):
-            hooks.extend([
-                f"blocks.{l}.hook_resid_pre",
-                f"blocks.{l}.ln1.hook_normalized",
-                f"blocks.{l}.attn.hook_q",
-                f"blocks.{l}.attn.hook_k",
-                f"blocks.{l}.attn.hook_v",
-                f"blocks.{l}.attn.hook_z",
-                f"blocks.{l}.attn.hook_attn_scores",
-                f"blocks.{l}.attn.hook_pattern",
-                f"blocks.{l}.hook_attn_out",
-                f"blocks.{l}.hook_resid_mid",
-                f"blocks.{l}.ln2.hook_normalized",
-                f"blocks.{l}.mlp.hook_pre",
-                f"blocks.{l}.mlp.hook_post",
-                f"blocks.{l}.hook_mlp_out",
-                f"blocks.{l}.hook_resid_post",
-            ])
-        hooks.extend([
-            "ln_final.hook_normalized",
-            "unembed.hook_in",
-            "unembed.hook_out",
-        ])
-        return hooks
+    def recovery(self, patched, **kwargs):
+        patched = patched if patched.ndim == 2 else patched[None]
+        return recovery(patched, self.clean_diff, self.corrupted_diff, **kwargs)
 
 
-def get_all_hook_names(model: HookedTransformer):
-    """Utility: print all available hook names."""
-    patcher = ActivationPatcher(model, 0)
-    hooks = patcher.get_hook_names()
-    for h in hooks:
-        print(h)
-    return hooks
+def sample_pairs(inputs, labels, n, seed):
+    """Choose up to n distinct inputs, reproducibly."""
+    order = torch.randperm(len(inputs), generator=torch.Generator().manual_seed(seed))[:n]
+    return inputs[order.to(inputs.device)], labels[order.to(labels.device)]
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", type=str,
-                        default="results/checkpoints/best_val_acc.pt")
-    parser.add_argument("--config", type=str,
-                        default="configs/patching/default.yaml")
-    parser.add_argument("--output_dir", type=str, default="results/patching")
-    args = parser.parse_args()
-
-    cfg = load_yaml(args.config)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    p = int(cfg.get("p", 113))
-
-    model = load_model_from_checkpoint(args.checkpoint, device=device)
-    patcher = ActivationPatcher(model, p, device=device)
-
-    print("Available hook names:")
-    for h in patcher.get_hook_names():
-        print(f"  {h}")
-
-    # Quick test: patch head output for one example
-    a, b = 5, 3
-    strategy = "random"
-    clean_tokens, corrupted_tokens, correct_token = patcher.run_clean_and_corrupted(
-        a, b, strategy=strategy
-    )
-    m = patcher._current_metrics
-    print(f"\nClean (a={a}, b={b}, answer={correct_token}): "
-          f"diff={m['clean_diff']:.3f}, acc={m['clean_acc']:.2f}")
-    print(f"Corrupted: diff={m['corrupted_diff']:.3f}, acc={m['corrupted_acc']:.2f}")
-
-    # Test patching the full residual stream at the = position
-    hook_name = "blocks.0.hook_resid_mid"
-    diff, acc, pred = patcher.patch_and_run(
-        corrupted_tokens, correct_token,
-        hook_name=hook_name,
-        patch_positions=[2],  # = position
-    )
-    rec = recovery_score(diff, m["clean_diff"], m["corrupted_diff"])
-    print(f"Patch resid_mid[=]: diff={diff:.3f}, acc={acc:.2f}, recovery={rec:.2%}")
-
-    print("Patcher test complete.")
+def patcher_from_context(ctx):
+    """Patcher on inputs drawn from all p^2 pairs, using the patching YAML's settings."""
+    s = ctx.settings
+    clean, labels = sample_pairs(*ctx.all_pairs(), s["n_pairs"], s["seed"])
+    return ActivationPatcher(ctx.model, ctx.p, clean, labels, s["corruption"], s["seed"])

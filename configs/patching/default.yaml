@@ -1,22 +1,5 @@
-# Default patching config
-checkpoint_path: results/checkpoints/best_val_acc.pt
-p: 113
-device: auto
-seed: 42
-
-# Corruption strategies to run
-corruption_strategies:
-  - random          # replace a with random a' != a
-  - symmetric       # replace (a,b) with (a',b') where a'+b' ≡ a+b (mod p)
-  - zero_ablation   # set activations to zero (sparingly)
-
-# Number of samples for patching experiments
-n_samples: 200
-
-# Which experiments to run
-experiments:
-  residual_stream: true
-  head_level: true
-  mlp_level: true
-  neuron_level: true
-  path_patching: true
+# Patching settings. p and model shape always come from the checkpoint.
+seed: 0
+n_pairs: 4096        # distinct inputs; capped at p^2
+corruption: a        # a, b, or both
+n_boot: 1000         # bootstrap resamples for 95% intervals

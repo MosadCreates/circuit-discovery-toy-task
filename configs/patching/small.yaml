@@ -1,14 +1,6 @@
-# Small patching config — matches training/small.yaml (p=47)
+# Same settings, but refuses to run on anything except a p=47 model.
 p: 47
-n_layers: 1
-n_heads: 4
-d_model: 64
-d_mlp: 256
-seed: 42
-corruption_strategies: ["random", "symmetric", "zero_ablation"]
-n_samples: 200
-experiments:
-  residual_stream: true
-  head_patch: true
-  mlp_patch: true
-  path_patch: true
+seed: 0
+n_pairs: 2209
+corruption: a
+n_boot: 1000
