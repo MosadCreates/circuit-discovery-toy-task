@@ -1,158 +1,84 @@
-import os
-import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+"""Fourier tools over Z/pZ (p odd).
 
-import argparse
+Component index vs frequency: the basis has p components, ordered
+[constant, cos 1, sin 1, cos 2, sin 2, ...], but only (p-1)/2 nonzero frequencies.
+A frequency's energy is its cos and sin parts together, because the split between them
+is only a choice of phase.
+"""
+import math
 
-import matplotlib.pyplot as plt
-import numpy as np
 import torch
 
-from src.utils.config import load_yaml
 
-
-def fourier_basis(p: int, device="cpu"):
-    """
-    Constructs the p-dimensional orthonormal Fourier basis for Z/pZ.
-
-    Basis vectors (each of length p):
-    - f_0: constant vector 1/sqrt(p) * [1, 1, ..., 1]
-    - For k = 1, ..., (p-1)//2:
-        cos_k[n] = sqrt(2/p) * cos(2*pi*k*n/p) for n = 0, ..., p-1
-        sin_k[n] = sqrt(2/p) * sin(2*pi*k*n/p) for n = 0, ..., p-1
-    - If p is even (not used here): additional sin vector for k = p/2
-
-    Returns:
-        basis: [p, p] tensor where basis[k] is the k-th basis vector
-        freqs: [p] tensor of frequencies corresponding to each basis vector
-    """
-    n = torch.arange(p, dtype=torch.float32, device=device)
-    k_idx = torch.arange(p, dtype=torch.float32, device=device)
-
-    basis = []
-    freqs = []
-
-    # Constant vector (k=0)
-    basis.append(torch.ones(p, device=device) / np.sqrt(p))
-    freqs.append(0.0)
-
-    # Cos and sin for k = 1, ..., (p-1)//2
-    n_half = (p - 1) // 2
-    for k in range(1, n_half + 1):
-        cos_k = torch.cos(2 * np.pi * k * n / p) * np.sqrt(2 / p)
-        sin_k = torch.sin(2 * np.pi * k * n / p) * np.sqrt(2 / p)
-        basis.append(cos_k)
-        basis.append(sin_k)
-        freqs.append(float(k))
-        freqs.append(float(k))
-
-    # For even p, add the Nyquist frequency vector
+def fourier_basis(p, device="cpu", dtype=torch.float32):
+    """Return (basis [p, p] with one orthonormal vector per ROW, frequency of each row)."""
     if p % 2 == 0:
-        nyq = torch.cos(2 * np.pi * (p // 2) * n / p) / np.sqrt(p)
-        basis.append(nyq)
-        freqs.append(float(p // 2))
-
-    basis = torch.stack(basis, dim=0)  # [p, p]
-    freqs = torch.tensor(freqs, device=device)
-
-    # Verify orthonormality
-    dot = basis @ basis.T
-    err = (dot - torch.eye(p, device=device)).abs().max().item()
-    assert err < 1e-5, f"Fourier basis not orthonormal: max error = {err:.2e}"
-
-    return basis, freqs
+        raise ValueError("p must be odd")
+    n = torch.arange(p, dtype=torch.float64)
+    k = torch.arange(1, (p - 1) // 2 + 1, dtype=torch.float64)
+    # Reduce k*n mod p first, which keeps the angles small and accurate.
+    angle = 2 * math.pi * ((k[:, None] * n) % p) / p
+    waves = torch.stack([angle.cos(), angle.sin()], dim=1).reshape(p - 1, p) * math.sqrt(2 / p)
+    basis = torch.cat([torch.full((1, p), 1 / math.sqrt(p), dtype=torch.float64), waves])
+    freqs = torch.cat([torch.zeros(1), k.repeat_interleave(2)]).long()
+    return basis.to(device, dtype), freqs.to(device)
 
 
-def fourier_transform(x: torch.Tensor, basis: torch.Tensor):
+def fourier_transform(x, basis):
+    """Coefficients of x along its last dimension, which must index tokens 0..p-1."""
+    return x @ basis.T
+
+
+def inverse_fourier_transform(coeffs, basis):
+    return coeffs @ basis
+
+
+def fourier_transform_2d(grid, basis):
+    """Coefficients of grid[..., a, b]. Basis vectors are rows, so this is B @ grid @ B.T."""
+    return basis @ grid @ basis.T
+
+
+def frequency_energy(x):
+    """Energy per true frequency k = 0..(p-1)/2, summed over every row of x [..., p]."""
+    p = x.shape[-1]
+    basis, freqs = fourier_basis(p, x.device, torch.float64)
+    energy = fourier_transform(x.double().reshape(-1, p), basis).square().sum(0)
+    return torch.zeros((p + 1) // 2, dtype=torch.float64, device=x.device).index_add_(
+        0, freqs, energy)
+
+
+def top_frequency_share(x, ks=(1, 3, 5, 10)):
+    """Share of non-constant energy in the top-K frequencies, chosen once for the matrix.
+
+    `uniform_share` is what a perfectly flat spectrum would give.
     """
-    Project vector(s) x onto the Fourier basis.
+    energy = frequency_energy(x)[1:]
+    order = energy.argsort(descending=True)
+    share = energy[order].cumsum(0) / energy.sum()
+    n = len(energy)
+    return {"n_frequencies": n,
+            "frequencies_by_energy": (order + 1).tolist(),
+            "energy_share_by_frequency": (energy / energy.sum()).tolist(),
+            "top_k_share": {str(k): share[k - 1].item() for k in ks if k <= n},
+            "uniform_share": {str(k): k / n for k in ks if k <= n}}
 
-    Args:
-        x: [p] or [N, p] tensor — values indexed by token ID (0..p-1)
-        basis: [p, p] Fourier basis matrix (basis[k] is k-th basis vec)
 
-    Returns:
-        coeffs: [p] or [N, p] Fourier coefficients
+def sum_and_difference_energy(grids):
+    """How much of each neuron's variation is a function of a+b, and how much of a-b.
+
+    grids: [neurons, p, p], activation indexed by (a, b). Returns two [neurons, (p-1)/2]
+    tensors, as shares of non-constant energy, for frequencies 1..(p-1)/2.
+
+    cos k(a+b) = CC - SS and sin k(a+b) = SC + CS, while cos k(a-b) = CC + SS and
+    sin k(a-b) = SC - CS. Using both cos and sin makes the result independent of phase.
     """
-    return x @ basis.T  # project onto basis
-
-
-def plot_fourier_spectrum(
-    coeffs: torch.Tensor,
-    freqs: torch.Tensor,
-    title: str = "Fourier Spectrum",
-    save_path: str = None,
-    xlabel: str = "Frequency k",
-    ylabel: str = "Magnitude",
-):
-    """Plot Fourier coefficient magnitudes as a bar chart."""
-    coeffs_np = coeffs.detach().cpu().numpy()
-    freqs_np = freqs.detach().cpu().numpy()
-
-    if coeffs_np.ndim == 1:
-        coeffs_np = coeffs_np[None, :]
-
-    fig, ax = plt.subplots(figsize=(12, 4))
-    magnitudes = np.abs(coeffs_np).mean(axis=0)
-    ax.bar(freqs_np, magnitudes, width=0.8, color="steelblue", edgecolor="white")
-    ax.set_xlabel(xlabel)
-    ax.set_ylabel(ylabel)
-    ax.set_title(title)
-    ax.set_xlim(-0.5, freqs_np.max() + 0.5)
-
-    plt.tight_layout()
-    if save_path:
-        os.makedirs(os.path.dirname(save_path), exist_ok=True)
-        plt.savefig(save_path, dpi=150, bbox_inches="tight")
-        print(f"Saved spectrum to {save_path}")
-    plt.close()
-    return fig
-
-
-def plot_2d_fourier_spectrum(
-    spectrum_2d: torch.Tensor,
-    p: int,
-    title: str = "2D Fourier Spectrum",
-    save_path: str = None,
-):
-    """Plot 2D Fourier magnitude spectrum as a heatmap."""
-    spec = spectrum_2d.detach().cpu().numpy()
-    fig, ax = plt.subplots(figsize=(7, 6))
-    im = ax.imshow(np.abs(spec), cmap="viridis", aspect="equal",
-                   extent=[-0.5, p - 0.5, p - 0.5, -0.5])
-    ax.set_xlabel("Frequency k_a")
-    ax.set_ylabel("Frequency k_b")
-    ax.set_title(title)
-    plt.colorbar(im, ax=ax, fraction=0.046, label="Magnitude")
-    plt.tight_layout()
-    if save_path:
-        os.makedirs(os.path.dirname(save_path), exist_ok=True)
-        plt.savefig(save_path, dpi=150, bbox_inches="tight")
-        print(f"Saved 2D spectrum to {save_path}")
-    plt.close()
-    return fig
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--p", type=int, default=113)
-    parser.add_argument("--output_dir", type=str, default="results/fourier")
-    args = parser.parse_args()
-
-    basis, freqs = fourier_basis(args.p)
-    print(f"Fourier basis constructed: {basis.shape}")
-    print(f"Orthonormality check passed.")
-
-    # Verify with a simple test signal: delta function at n=5
-    signal = torch.zeros(args.p)
-    signal[5] = 1.0
-    coeffs = fourier_transform(signal, basis)
-    reconstructed = coeffs @ basis
-    err = (reconstructed - signal).abs().max().item()
-    print(f"Forward + inverse reconstruction error: {err:.2e}")
-
-    save_path = os.path.join(args.output_dir, "fourier_basis_check.png")
-    plot_fourier_spectrum(coeffs, freqs,
-                          title=f"Fourier Spectrum of Delta(5) (p={args.p})",
-                          save_path=save_path)
-    print("Fourier module test complete.")
+    p = grids.shape[-1]
+    basis, _ = fourier_basis(p, grids.device, torch.float64)
+    f = fourier_transform_2d(grids.double(), basis)
+    total = f.square().sum((-1, -2)) - f[:, 0, 0].square()
+    cos = torch.arange(1, p, 2, device=grids.device)
+    sin = cos + 1
+    cc, ss, sc, cs = f[:, cos, cos], f[:, sin, sin], f[:, sin, cos], f[:, cos, sin]
+    scale = 2 * total.clamp(min=1e-12)[:, None]
+    return (((cc - ss) ** 2 + (sc + cs) ** 2) / scale,
+            ((cc + ss) ** 2 + (sc - cs) ** 2) / scale)
