@@ -1,6 +1,6 @@
-torch>=2.6.0
-torchvision>=0.19.0
-torchaudio>=2.4.0
+# transformer-lens 3.4.0 requires torchvision<0.23, which pairs with torch 2.7.1.
+torch==2.7.1
+torchvision==0.22.1
 transformer-lens==3.4.0
 einops==0.8.0
 numpy==1.26.4

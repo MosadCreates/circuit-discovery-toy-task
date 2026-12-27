@@ -22,7 +22,7 @@ classifiers = [
 
 dependencies = [
     "torch>=2.0.0",
-    "transformerlens>=3.4.0",
+    "transformer-lens==3.4.0",
     "einops",
     "numpy",
     "matplotlib",
@@ -45,7 +45,7 @@ dev = [
 ]
 cpu = [
     "torch>=2.0.0",
-    "transformerlens>=3.4.0",
+    "transformer-lens==3.4.0",
 ]
 
 [tool.ruff]
