@@ -1,41 +1,10 @@
 #!/usr/bin/env bash
+# Train one run and analyse it.
+# Usage: bash scripts/run_full_pipeline.sh RUN_NAME [training options, e.g. --seed 1]
 set -euo pipefail
+cd "$(dirname "$0")/.."
 
-# Run the full pipeline: train + all analysis + build docs
-
-echo "=== Stage 1: Training ==="
-python src/training/train.py --config configs/training/default.yaml
-
-echo "=== Stage 2: Grokking Dynamics ==="
-python src/analysis/grokking_dynamics.py --config configs/analysis/default.yaml
-
-echo "=== Stage 3: Attention Patterns ==="
-python src/analysis/attention_patterns.py --config configs/analysis/default.yaml
-python src/analysis/head_roles.py --config configs/analysis/default.yaml
-python src/analysis/attention_variation.py --config configs/analysis/default.yaml
-
-echo "=== Stage 4: Fourier Analysis ==="
-python src/analysis/fourier.py --config configs/analysis/default.yaml
-python src/analysis/embedding_analysis.py --config configs/analysis/default.yaml
-python src/analysis/neuron_analysis.py --config configs/analysis/default.yaml
-python src/analysis/logit_fourier.py --config configs/analysis/default.yaml
-
-echo "=== Stage 5: Activation Patching ==="
-python src/patching/patcher.py --config configs/patching/default.yaml
-python src/patching/residual_stream_patch.py --config configs/patching/default.yaml
-python src/patching/head_patch.py --config configs/patching/default.yaml
-python src/patching/mlp_patch.py --config configs/patching/default.yaml
-python src/patching/path_patch.py --config configs/patching/default.yaml
-
-echo "=== Stage 6: Logit Attribution ==="
-python src/analysis/logit_lens.py --config configs/analysis/default.yaml
-python src/analysis/direct_logit_attribution.py --config configs/analysis/default.yaml
-python src/analysis/weight_analysis.py --config configs/analysis/default.yaml
-
-echo "=== Stage 7: Minimal Circuit ==="
-python src/analysis/minimal_circuit.py --config configs/analysis/default.yaml
-
-echo "=== Stage 8: Build Docs ==="
-mkdocs build --clean -d site
-
-echo "=== Pipeline complete! ==="
+RUN="${1:?Usage: run_full_pipeline.sh RUN_NAME [training options]}"
+shift
+python src/training/train.py --run_name "$RUN" "$@"
+python src/run_analysis.py --run "$RUN"

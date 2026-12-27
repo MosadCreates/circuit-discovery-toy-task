@@ -1,28 +1,14 @@
-.PHONY: train patch visualize figures report test serve-docs clean setup setup-linux
+.PHONY: train analyse check-run figures report test serve-docs clean setup setup-linux
 
-train:
-	python src/training/train.py --config configs/training/default.yaml
+# Every run needs its own name: make train RUN=p113-seed42
+train: check-run
+	python src/training/train.py --config configs/training/default.yaml --run_name $(RUN)
 
-patch:
-	python src/patching/residual_stream_patch.py --config configs/patching/default.yaml
-	python src/patching/head_patch.py --config configs/patching/default.yaml
-	python src/patching/mlp_patch.py --config configs/patching/default.yaml
-	python src/patching/path_patch.py --config configs/patching/default.yaml
+analyse: check-run
+	python src/run_analysis.py --run $(RUN)
 
-visualize:
-	python src/data/visualize_dataset.py --config configs/training/default.yaml
-	python src/analysis/attention_patterns.py
-	python src/analysis/head_roles.py
-	python src/analysis/attention_variation.py
-	python src/analysis/fourier.py
-	python src/analysis/embedding_analysis.py
-	python src/analysis/neuron_analysis.py
-	python src/analysis/logit_fourier.py
-	python src/analysis/logit_lens.py
-	python src/analysis/direct_logit_attribution.py
-	python src/analysis/weight_analysis.py
-	python src/analysis/grokking_dynamics.py
-	python src/analysis/minimal_circuit.py
+check-run:
+	$(if $(RUN),,$(error Set a run name, e.g. make $(MAKECMDGOALS) RUN=p113-seed42))
 
 # Copy all result figures to docs/figures/ with Figure_N naming convention.
 # Each script saves to its own output directory; this target unifies them.
