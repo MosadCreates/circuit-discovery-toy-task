@@ -37,3 +37,6 @@ docker/.dockerignore
 
 # Jupyter
 notebooks/.ipynb_checkpoints/
+
+# Runs: keep config, metrics and analysis in git; checkpoints are too large
+results/runs/*/checkpoints/

@@ -1,212 +1,109 @@
+"""Train one model with full-batch AdamW and save everything to results/runs/<name>/."""
 import os
 import sys
+import time
+
+os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # needed for repeatable CUDA maths
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
 import torch
 import torch.nn.functional as F
-from torch import optim
-from transformer_lens import HookedTransformer, HookedTransformerConfig
-import wandb
 
-from src.data.modular_addition import ModularAdditionDataset, train_test_split
+from src.data.modular_addition import split_tensors
 from src.utils.config import parse_args_and_config
+from src.utils.model import build_model
+from src.utils.runs import RUNS_DIR, create_run, update_run, write_json
 
 
 def set_seed(seed: int):
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
+    torch.use_deterministic_algorithms(True, warn_only=True)
 
 
-def build_model(cfg: dict) -> HookedTransformer:
-    model_cfg = HookedTransformerConfig(
-        n_layers=cfg["n_layers"],
-        n_heads=cfg["n_heads"],
-        d_model=cfg["d_model"],
-        d_head=cfg["d_model"] // cfg["n_heads"],
-        d_mlp=cfg["d_mlp"],
-        d_vocab=cfg["p"] + 1,
-        n_ctx=3,
-        act_fn="relu",
-        init_weights=True,
-        normalization_type="LN",
-        attention_dir="bidirectional",
-        default_prepend_bos=False,
-        seed=cfg["seed"],
-    )
-    model = HookedTransformer(model_cfg)
-    return model
+def loss_and_accuracy(logits, labels):
+    logits = logits[:, -1]
+    return F.cross_entropy(logits, labels), (logits.argmax(-1) == labels).float().mean()
 
 
-def compute_accuracy(logits: torch.Tensor, labels: torch.Tensor) -> float:
-    preds = logits.argmax(dim=-1)
-    return (preds == labels).float().mean().item()
-
-
-@torch.no_grad()
-def evaluate(model: HookedTransformer, dataloader, device: str) -> tuple:
-    model.eval()
-    total_loss = 0.0
-    total_acc = 0.0
-    n_batches = 0
-    for inputs, labels in dataloader:
-        inputs, labels = inputs.to(device), labels.to(device)
-        logits = model(inputs)
-        logits = logits[:, -1, :]
-        loss = F.cross_entropy(logits, labels)
-        acc = compute_accuracy(logits, labels)
-        total_loss += loss.item()
-        total_acc += acc
-        n_batches += 1
-    model.train()
-    return total_loss / n_batches, total_acc / n_batches
-
-
-def train(cfg: dict):
-    device = cfg["device"]
-    set_seed(cfg["seed"])
-
-    # Data
-    full_dataset = ModularAdditionDataset(p=cfg["p"], seed=cfg["seed"])
-    train_dataset, val_dataset = train_test_split(
-        full_dataset, val_split=cfg["val_split"], seed=cfg["seed"]
-    )
-    train_loader = torch.utils.data.DataLoader(
-        train_dataset, batch_size=cfg["batch_size"], shuffle=True
-    )
-    val_loader = torch.utils.data.DataLoader(
-        val_dataset, batch_size=cfg["batch_size"], shuffle=False
-    )
-
-    # Model
-    model = build_model(cfg).to(device)
-    print(f"Model parameters: {sum(p.numel() for p in model.parameters()):,}")
-
-    # Optimizer
-    optimizer = optim.AdamW(
-        model.parameters(),
-        lr=cfg["lr"],
-        weight_decay=cfg["weight_decay"],
-    )
-
-    # W&B (disabled if project is empty or "none")
-    run = None
-    wandb_project = cfg.get("wandb_project")
-    if wandb_project and wandb_project.lower() != "none":
-        try:
-            run = wandb.init(
-                project=wandb_project,
-                name=cfg.get("wandb_run_name"),
-                config=cfg,
-            )
-        except Exception:
-            pass
-
-    # Checkpoint dir
-    ckpt_dir = os.path.join(
-        os.path.dirname(__file__), "..", "..", "results", "checkpoints"
-    )
-    os.makedirs(ckpt_dir, exist_ok=True)
-
-    save_steps_list = cfg.get("save_steps")
-    if save_steps_list is None:
-        checkpoint_every = cfg.get("checkpoint_every", 5000)
-        save_steps_list = list(range(0, cfg["n_steps"] + 1, checkpoint_every))
-    save_steps = set(save_steps_list)
-
-    step = 0
-    best_val_acc = 0.0
-
-    # Tracking history for grokking dynamics
-    history = {
-        "step": [],
-        "train_loss": [],
-        "val_loss": [],
-        "train_acc": [],
-        "val_acc": [],
+def summarise(history, threshold=0.99):
+    def first(key):
+        return next((s for s, a in zip(history["step"], history[key]) if a >= threshold), None)
+    return {
+        **{f"final_{k}": v[-1] for k, v in history.items()},
+        "max_val_acc": max(history["val_acc"]),
+        "first_step_train_acc_99": first("train_acc"),
+        "first_step_val_acc_99": first("val_acc"),
     }
 
-    while step < cfg["n_steps"]:
-        for inputs, labels in train_loader:
-            if step >= cfg["n_steps"]:
-                break
 
-            inputs, labels = inputs.to(device), labels.to(device)
+def train(cfg: dict, run_name: str, runs_dir=RUNS_DIR, verbose=True):
+    """Step N always means "after N optimiser updates", for metrics and checkpoints alike."""
+    run_dir = create_run(run_name, cfg, runs_dir)
+    try:
+        return _train(cfg, run_dir, verbose)
+    except BaseException as error:
+        update_run(run_dir, status=f"failed: {type(error).__name__}")
+        raise
 
-            logits = model(inputs)
-            logits = logits[:, -1, :]
-            loss = F.cross_entropy(logits, labels)
 
-            optimizer.zero_grad()
-            loss.backward()
-            optimizer.step()
+def _train(cfg, run_dir, verbose):
+    device, n_steps = cfg["device"], cfg["n_steps"]
+    set_seed(cfg["seed"])
+    (x, y), (val_x, val_y) = split_tensors(cfg, device)
+    model = build_model(cfg, device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=cfg["lr"],
+                                  weight_decay=cfg["weight_decay"])
+    wandb_run = None
+    if cfg.get("wandb_project"):
+        import wandb
+        wandb_run = wandb.init(project=cfg["wandb_project"], name=run_dir.name, config=cfg)
 
+    save_steps = set(cfg.get("save_steps") or [])
+    history = {k: [] for k in ("step", "train_loss", "train_acc", "val_loss", "val_acc")}
+    start = time.time()
+
+    for step in range(n_steps + 1):
+        loss, acc = loss_and_accuracy(model(x), y)
+        last = step == n_steps
+
+        if step % cfg["log_every"] == 0 or step in save_steps or last:
             with torch.no_grad():
-                acc = compute_accuracy(logits, labels)
+                val_loss, val_acc = loss_and_accuracy(model(val_x), val_y)
+            row = dict(step=step, train_loss=loss.item(), train_acc=acc.item(),
+                       val_loss=val_loss.item(), val_acc=val_acc.item())
+            if not all(map(lambda v: abs(v) < float("inf"), row.values())):
+                raise FloatingPointError(f"Non-finite loss at step {step}")
+            for key, value in row.items():
+                history[key].append(value)
+            if wandb_run:
+                wandb_run.log(row, step=step)
+            if verbose and (step % (cfg["log_every"] * 50) == 0 or last):
+                print(f"Step {step:6d} | train loss {row['train_loss']:.4f} "
+                      f"acc {row['train_acc']:.4f} | val loss {row['val_loss']:.4f} "
+                      f"acc {row['val_acc']:.4f}", flush=True)
 
-            if step % cfg["log_every"] == 0:
-                val_loss, val_acc = evaluate(model, val_loader, device)
+        if step in save_steps or last:
+            payload = {"step": step, "val_acc": history["val_acc"][-1], "cfg": cfg,
+                       "model_state_dict": model.state_dict()}
+            torch.save(payload, run_dir / "checkpoints" / f"step_{step:06d}.pt")
+            if last:
+                torch.save(payload, run_dir / "checkpoints" / "final.pt")
+            write_json(run_dir / "metrics.json",
+                       {"summary": summarise(history), "history": history})
 
-                history["step"].append(step)
-                history["train_loss"].append(loss.item())
-                history["val_loss"].append(val_loss)
-                history["train_acc"].append(acc)
-                history["val_acc"].append(val_acc)
+        if last:
+            break
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
 
-                print(
-                    f"Step {step:6d} | "
-                    f"Train Loss {loss.item():.4f} Acc {acc:.4f} | "
-                    f"Val Loss {val_loss:.4f} Acc {val_acc:.4f}"
-                )
-
-                if run:
-                    wandb.log({
-                        "train_loss": loss.item(),
-                        "val_loss": val_loss,
-                        "train_acc": acc,
-                        "val_acc": val_acc,
-                    }, step=step)
-
-                # Save best model
-                if val_acc > best_val_acc:
-                    best_val_acc = val_acc
-                    best_path = os.path.join(ckpt_dir, "best_val_acc.pt")
-                    torch.save({
-                        "step": step,
-                        "model_state_dict": model.state_dict(),
-                        "val_acc": val_acc,
-                        "cfg": cfg,
-                    }, best_path)
-
-            # Periodic checkpoint
-            if step in save_steps:
-                ckpt_path = os.path.join(ckpt_dir, f"step_{step:06d}.pt")
-                torch.save({
-                    "step": step,
-                    "model_state_dict": model.state_dict(),
-                    "val_acc": history["val_acc"][-1] if history["val_acc"] else 0.0,
-                    "train_acc": history["train_acc"][-1] if history["train_acc"] else 0.0,
-                    "cfg": cfg,
-                }, ckpt_path)
-                print(f"  -> Saved checkpoint: {ckpt_path}")
-
-            step += 1
-
-    # Save final checkpoint
-    final_path = os.path.join(ckpt_dir, "final.pt")
-    torch.save({
-        "step": step,
-        "model_state_dict": model.state_dict(),
-        "val_acc": history["val_acc"][-1] if history["val_acc"] else 0.0,
-        "cfg": cfg,
-    }, final_path)
-
-    if run:
-        run.finish()
-
-    return model, history
+    update_run(run_dir, status="complete", train_seconds=round(time.time() - start, 1))
+    if wandb_run:
+        wandb_run.finish()
+    return run_dir
 
 
 if __name__ == "__main__":
-    cfg = parse_args_and_config()
-    model, history = train(cfg)
-    print("Training complete.")
+    config, name = parse_args_and_config()
+    print(f"Saved run to {train(config, name)}")

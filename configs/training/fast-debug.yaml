@@ -8,11 +8,7 @@ lr: 0.001
 weight_decay: 0.5
 n_steps: 5000
 seed: 42
-batch_size: 169              # p^2 = 13^2
 val_split: 0.3
 device: auto
-wandb_project: circuit-discovery-toy-task
-wandb_run_name: debug-p13
-checkpoint_every: 1000
+save_steps: [0, 1000, 2000, 3000, 4000, 5000]
 log_every: 5
-save_best: true

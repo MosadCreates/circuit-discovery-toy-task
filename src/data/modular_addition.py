@@ -32,6 +32,14 @@ def train_test_split(dataset: ModularAdditionDataset, val_split: float, seed: in
     return random_split(dataset, [train_size, val_size], generator=generator)
 
 
+def split_tensors(cfg: dict, device="cpu"):
+    """Rebuild the exact (inputs, labels) train and validation split a config describes."""
+    dataset = ModularAdditionDataset(p=cfg["p"])
+    parts = train_test_split(dataset, cfg["val_split"], cfg["seed"])
+    return tuple((dataset.inputs[s.indices].to(device), dataset.labels[s.indices].to(device))
+                 for s in parts)
+
+
 class DataModule:
     def __init__(
         self,
