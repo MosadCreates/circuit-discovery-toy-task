@@ -6,16 +6,16 @@ from src.data.modular_addition import split_tensors
 from src.training.train import train
 from src.utils.config import parse_args_and_config
 from src.utils.context import load_context
-from src.utils.model import ConfigMismatchError, load_checkpoint
+from src.utils.model import ConfigMismatchError, build_model, load_checkpoint
 from src.utils.runs import RunExistsError, create_run, read_json
 from tests.conftest import TINY
 
 
-def test_run_folder_is_complete(tiny_run):
+def test_run_folder_is_complete(tiny_run, tiny_cfg):
     info, metrics = read_json(tiny_run / "run.json"), read_json(tiny_run / "metrics.json")
     assert info["status"] == "complete" and info["seed"] == TINY["seed"]
     assert info["git"]["commit"]
-    assert yaml.safe_load((tiny_run / "config.yaml").read_text()) == TINY
+    assert yaml.safe_load((tiny_run / "config.yaml").read_text()) == tiny_cfg
     assert metrics["history"]["step"] == [0, 50, 100, 150, 200, 250, 300]
     saved = {f.name for f in (tiny_run / "checkpoints").iterdir()}
     assert saved == {"step_000000.pt", "step_000100.pt", "step_000300.pt", "final.pt"}
@@ -72,6 +72,23 @@ def test_checkpoint_config_that_disagrees_with_its_weights_fails(tiny_run, tmp_p
     saved["cfg"]["p"] = 11
     torch.save(saved, tmp_path / "x.pt")
     with pytest.raises(ConfigMismatchError, match="weights"):
+        load_checkpoint(tmp_path / "x.pt")
+
+
+def test_layer_norm_option_controls_the_model():
+    names = lambda cfg: {n for n, _ in build_model(cfg).named_parameters()}
+    without = names({**TINY, "layer_norm": False})
+    assert not any("ln" in n for n in without)
+    assert names({**TINY, "layer_norm": True}) - without == {
+        f"{m}.{q}" for m in ("blocks.0.ln1", "blocks.0.ln2", "ln_final") for q in "wb"}
+    assert names(TINY) == names({**TINY, "layer_norm": True})  # runs saved before the option
+
+
+def test_layer_norm_setting_that_disagrees_with_the_weights_fails(tiny_run, tmp_path):
+    saved = torch.load(tiny_run / "checkpoints" / "final.pt", weights_only=True)
+    saved["cfg"]["layer_norm"] = not saved["cfg"]["layer_norm"]
+    torch.save(saved, tmp_path / "x.pt")
+    with pytest.raises(ConfigMismatchError, match="layer_norm"):
         load_checkpoint(tmp_path / "x.pt")
 
 

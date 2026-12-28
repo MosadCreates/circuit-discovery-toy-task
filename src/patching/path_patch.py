@@ -4,7 +4,7 @@ direct:   the head's clean output reaches the logits, while the MLP output stays
 via MLP:  the MLP sees the head's clean output, while the head's own output stays corrupted
 total:    both at once, identical to head patching
 
-LayerNorm and the MLP are nonlinear, so direct + via MLP need not equal total.
+The MLP (and LayerNorm, if the model has it) is nonlinear, so direct + via MLP need not equal total.
 """
 import os
 import sys

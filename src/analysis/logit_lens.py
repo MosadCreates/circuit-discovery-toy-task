@@ -9,6 +9,7 @@ import torch
 
 from src.patching.patcher import EQ, logit_diff
 from src.utils.context import context_from_args
+from src.utils.model import final_norm
 
 STAGES = ("hook_resid_pre", "hook_resid_mid", "hook_resid_post")
 
@@ -16,7 +17,7 @@ STAGES = ("hook_resid_pre", "hook_resid_mid", "hook_resid_post")
 @torch.no_grad()
 def lens_logits(model, inputs):
     _, cache = model.run_with_cache(inputs)
-    return {s: model.unembed(model.ln_final(cache[f"blocks.0.{s}"][:, EQ:EQ + 1]))[:, 0]
+    return {s: model.unembed(final_norm(model, cache[f"blocks.0.{s}"][:, EQ:EQ + 1]))[:, 0]
             for s in STAGES}
 
 

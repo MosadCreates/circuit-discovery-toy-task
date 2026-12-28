@@ -1,6 +1,6 @@
 """Measure a circuit by removing every head and neuron outside it.
 
-Kept in every circuit: embeddings, biases, LayerNorm and the unembedding. "Size" counts only
+Kept in every circuit: embeddings, biases, LayerNorm (if any) and the unembedding. "Size" counts only
 heads and neurons. All ablation happens at '=', the only position that reaches the output.
 
 zero: replace an output with 0.

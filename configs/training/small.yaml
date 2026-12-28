@@ -4,6 +4,7 @@ n_layers: 1
 n_heads: 4
 d_model: 64
 d_mlp: 256
+layer_norm: true
 lr: 0.001
 weight_decay: 1.0
 n_steps: 30000

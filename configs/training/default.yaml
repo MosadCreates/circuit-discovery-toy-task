@@ -4,6 +4,7 @@ n_layers: 1
 n_heads: 4
 d_model: 128
 d_mlp: 512
+layer_norm: false            # with LayerNorm, training kept collapsing: audit/phase2_stability
 lr: 0.001
 weight_decay: 1.0
 n_steps: 50000

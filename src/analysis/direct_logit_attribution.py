@@ -1,8 +1,9 @@
 """Split the logit difference exactly into per-component contributions, over all inputs.
 
-The final LayerNorm divides by a scale that depends on the input. Holding that scale at its
-actual value makes the rest linear, so contributions add up exactly (checked below). It does
-not show what would happen if a component were removed; patching and ablation do that.
+Without LayerNorm the logits are a plain sum over components. With it, the final LayerNorm
+divides by a scale that depends on the input; holding that scale at its actual value makes the
+rest linear. Either way contributions add up exactly (checked below). This does not show what
+would happen if a component were removed; patching and ablation do that.
 """
 import os
 import sys
@@ -20,23 +21,27 @@ from src.utils.context import context_from_args
 def attribution(model, inputs, labels, p):
     """Return (names, contributions [components, inputs], actual logit difference)."""
     logits, cache = model.run_with_cache(inputs)
-    attn, ln = model.blocks[0].attn, model.ln_final
+    attn = model.blocks[0].attn
+    has_norm = model.cfg.normalization_type is not None
     head_out = torch.einsum("nhd,hdm->hnm", cache[Z][:, EQ], attn.W_O)
     parts = {"'=' embedding": cache["blocks.0.hook_resid_pre"][:, EQ],
              **{f"Head {h}": out for h, out in enumerate(head_out)},
              "MLP": cache["blocks.0.hook_mlp_out"][:, EQ]}
-    scale = cache["ln_final.hook_scale"][:, EQ]
 
     U = model.unembed.W_U[:, :p]
     direction = (U * p - U.sum(1, keepdim=True)) / (p - 1)  # correct minus mean incorrect
     direction = direction[:, labels].T
 
     def project(x):
-        return ((x - x.mean(-1, keepdim=True)) / scale * ln.w * direction).sum(-1)
+        if has_norm:
+            scale = cache["ln_final.hook_scale"][:, EQ]
+            x = (x - x.mean(-1, keepdim=True)) / scale * model.ln_final.w
+        return (x * direction).sum(-1)
 
     b_U = model.unembed.b_U[:p]
-    bias = (project(attn.b_O.expand_as(direction)) + (ln.b * direction).sum(-1)
-            + ((b_U * p - b_U.sum()) / (p - 1))[labels])
+    bias = project(attn.b_O.expand_as(direction)) + ((b_U * p - b_U.sum()) / (p - 1))[labels]
+    if has_norm:
+        bias = bias + (model.ln_final.b * direction).sum(-1)
     contributions = torch.stack([*(project(x) for x in parts.values()), bias])
     return [*parts, "Biases"], contributions, logit_diff(logits[:, -1], labels, p)
 

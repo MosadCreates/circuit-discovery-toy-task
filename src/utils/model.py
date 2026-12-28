@@ -19,6 +19,16 @@ class Loaded:
     val_acc: float
 
 
+def has_layer_norm(cfg):
+    """Runs saved before this option existed all used LayerNorm."""
+    return cfg.get("layer_norm", True)
+
+
+def final_norm(model, x):
+    """The last step before the unembedding: LayerNorm, or nothing if the model has none."""
+    return x if model.cfg.normalization_type is None else model.ln_final(x)
+
+
 def build_model(cfg, device=None):
     if cfg["d_model"] % cfg["n_heads"]:
         raise ConfigMismatchError("d_model must be divisible by n_heads")
@@ -32,7 +42,7 @@ def build_model(cfg, device=None):
         n_ctx=3,
         act_fn="relu",
         init_weights=True,
-        normalization_type="LN",
+        normalization_type="LN" if has_layer_norm(cfg) else None,
         attention_dir="bidirectional",
         default_prepend_bos=False,
         seed=cfg["seed"],
@@ -63,6 +73,8 @@ def load_checkpoint(path, device="cpu", expected=None):
               "d_mlp": w["blocks.0.mlp.W_in"].shape[1],
               "n_layers": len({k.split(".")[1] for k in w if k.startswith("blocks.")})}
     wrong = [f"{k}: config {cfg[k]}, weights {actual[k]}" for k in ARCH_KEYS if cfg[k] != actual[k]]
+    if has_layer_norm(cfg) != ("ln_final.w" in w):
+        wrong.append(f"layer_norm: config {has_layer_norm(cfg)}, weights {'ln_final.w' in w}")
     if wrong:
         raise ConfigMismatchError("Checkpoint config does not match its weights ("
                                   + "; ".join(wrong) + ")")

@@ -16,15 +16,21 @@ TINY = dict(p=13, n_layers=1, n_heads=2, d_model=32, d_mlp=64, lr=1e-3, weight_d
             n_steps=300, seed=7, val_split=0.3, device="cpu", log_every=50, save_steps=[0, 100])
 
 
+@pytest.fixture(scope="session", params=[True, False], ids=["layernorm", "no_layernorm"])
+def tiny_cfg(request):
+    """Every test that uses a trained model runs once with LayerNorm and once without."""
+    return {**TINY, "layer_norm": request.param}
+
+
 @pytest.fixture(scope="session")
-def runs_dir(tmp_path_factory):
+def runs_dir(tiny_cfg, tmp_path_factory):
     return tmp_path_factory.mktemp("runs")
 
 
 @pytest.fixture(scope="session")
-def tiny_run(runs_dir):
+def tiny_run(tiny_cfg, runs_dir):
     """A small model trained well enough to have a real clean-corrupted gap."""
-    return train(TINY, "tiny", runs_dir, verbose=False)
+    return train(tiny_cfg, "tiny", runs_dir, verbose=False)
 
 
 @pytest.fixture
