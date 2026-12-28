@@ -559,9 +559,14 @@ are never overwritten, so use new names. In bash:</p>
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">python</span> <span class="n">src</span><span class="p">/</span><span class="n">analysis</span><span class="p">/</span><span class="n">compare_seeds</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-runs</span> <span class="nv">$runs</span> <span class="p">-</span><span class="n">-out</span> <span class="n">results</span><span class="p">/</span><span class="n">my-seeds</span>
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">python</span> <span class="n">src</span><span class="p">/</span><span class="n">analysis</span><span class="p">/</span><span class="n">claims</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-runs</span> <span class="nv">$runs</span> <span class="p">-</span><span class="n">-out</span> <span class="n">results</span><span class="p">/</span><span class="n">my-claims</span>
 </span></code></pre></div>
-<p>Training took about 6 minutes per seed on an RTX 5060 laptop GPU. A CPU is much slower.
-In a short check the same seed gave identical results twice on that GPU, but other hardware can give slightly
-different numbers.</p>
+<p>Training took about 6 minutes per seed on an RTX 5060 laptop GPU. A CPU is much slower.</p>
+<p><strong>The same seed can give a different model on a different system.</strong> In a short check, the same seed gave
+identical results twice on Windows. A full run of seed 0 on Linux, on the same GPU, did not match the saved
+seed 0. Most of its key frequencies were the same, but not all, and shrinking its embedding left less
+accuracy than in any of the saved main models. Removing the key frequencies still left it at chance, and
+it still needed all four heads and many neurons. That run is not saved in this repo.</p>
+<p>So expect your numbers to differ from the tables, sometimes by more than the seeds differ from each other.
+Compare the conclusions, not the exact values.</p>
 <h2 id="other-runs-in-this-repo">Other runs in this repo<a class="headerlink" href="#other-runs-in-this-repo" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
