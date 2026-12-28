@@ -1,0 +1,55 @@
+{
+  "run": "p113-noln-seed0",
+  "checkpoint_step": 50000,
+  "p": 113,
+  "code": {
+    "commit": "b8f949f5c4b5861970193eb6339387dee9bef466",
+    "uncommitted_changes": false
+  },
+  "settings": {
+    "seed": 0,
+    "n_pairs": 4096,
+    "corruption": "a",
+    "n_boot": 1000
+  },
+  "stages": [
+    "hook_resid_pre",
+    "hook_resid_mid",
+    "hook_resid_post"
+  ],
+  "recovery_by_stage_then_position": {
+    "value": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "low": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "high": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}
