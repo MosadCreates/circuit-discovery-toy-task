@@ -60,4 +60,7 @@ The 10% limit is a judgement call. Sizes are reported whatever the verdict.
 
 ## Deviations
 
-None so far.
+1. **Before any test was run:** the "small circuit" limit is 25% of head and neuron parameters, not
+   10%. One head is 16,480 parameters and one neuron 257, out of 197,504. Two heads alone are 16.7%,
+   so a 10% limit would have rejected every two-head circuit, including the old claim's (18.6%),
+   whatever its accuracy. 25% allows, for example, 2 heads and 64 neurons.
