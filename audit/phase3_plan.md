@@ -64,3 +64,8 @@ The 10% limit is a judgement call. Sizes are reported whatever the verdict.
    10%. One head is 16,480 parameters and one neuron 257, out of 197,504. Two heads alone are 16.7%,
    so a 10% limit would have rejected every two-head circuit, including the old claim's (18.6%),
    whatever its accuracy. 25% allows, for example, 2 heads and 64 neurons.
+2. **After seeing seed 0 only:** added a second, stricter set of 100 random circuits drawn from live
+   neurons only (output varying by more than 1% of the most variable neuron's, on training inputs).
+   Most neurons turned out to be dead, so the planned random circuits are mostly dead neurons and are
+   too easy to beat. The circuit must now beat at least 95 of 100 in both sets. This can only make the
+   claim harder to support. The planned control is still reported.

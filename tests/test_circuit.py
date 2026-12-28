@@ -2,7 +2,8 @@ import pytest
 import torch
 
 from src.analysis.direct_logit_attribution import attribution
-from src.analysis.minimal_circuit import Scorer, component_parameters, rankings
+from src.analysis.minimal_circuit import (Scorer, component_parameters, live_neurons,
+                                          rankings)
 from src.circuit.ablation import MODES, circuit_accuracy, circuit_logits, reference_means
 from src.run_analysis import run_all
 from src.utils.runs import read_json
@@ -91,6 +92,14 @@ def test_rankings_use_only_the_inputs_they_are_given(ctx):
                                            reference_means(ctx.model, x[:60])).items():
         assert sorted(heads) == [0, 1] and sorted(neurons) == list(range(64))
         assert neurons[0] != 5, name
+
+
+def test_live_neurons_leaves_out_dead_ones(ctx):
+    x, _ = ctx.all_pairs()
+    before = live_neurons(ctx.model, x)
+    ctx.model.blocks[0].mlp.W_out.data[before[0]] = 0        # writes nothing
+    ctx.model.blocks[0].mlp.b_in.data[before[1]] = -1e6      # never fires
+    assert live_neurons(ctx.model, x) == before[2:]
 
 
 def test_parameter_counts_cover_every_head_and_neuron(ctx):

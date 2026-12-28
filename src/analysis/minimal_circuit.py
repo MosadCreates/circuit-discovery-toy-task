@@ -13,7 +13,7 @@ import numpy as np
 import torch
 
 from src.circuit.ablation import MODES, circuit_logits, reference_means
-from src.patching.patcher import ActivationPatcher, logit_diff, sample_pairs
+from src.patching.patcher import EQ, NEURONS, ActivationPatcher, logit_diff, sample_pairs
 from src.utils.context import context_from_args
 
 OLD_CLAIM = (2, 15)  # heads, neurons
@@ -28,6 +28,14 @@ def component_parameters(model):
     a, m = model.blocks[0].attn, model.blocks[0].mlp
     head = sum(w[0].numel() for w in (a.W_Q, a.W_K, a.W_V, a.W_O, a.b_Q, a.b_K, a.b_V))
     return head, m.W_in[:, 0].numel() + m.W_out[0].numel() + 1
+
+
+@torch.no_grad()
+def live_neurons(model, inputs, threshold=0.01):
+    """Neurons whose output varies by more than 1% of the most variable neuron's output."""
+    _, cache = model.run_with_cache(inputs, names_filter=NEURONS)
+    effect = cache[NEURONS][:, EQ].std(0) * model.blocks[0].mlp.W_out.norm(dim=1)
+    return (effect > threshold * effect.max()).nonzero()[:, 0].tolist()
 
 
 class Scorer:
@@ -78,15 +86,24 @@ def summary(values):
             "min": float(min(values)), "max": float(max(values))}
 
 
-def against_random(score, heads, neurons, mode, n_random, rng):
-    """Score one circuit and random circuits with the same numbers of heads and neurons."""
+def against_random(score, heads, neurons, live, mode, n_random, rng):
+    """Score one circuit and random circuits with the same numbers of heads and neurons.
+
+    "random" draws from all neurons. "random_live" draws from live neurons only, which is much
+    harder to beat when most neurons are dead.
+    """
     real = score.report(heads, neurons, mode)
-    draws = [score.report(rng.choice(len(score.heads), len(heads), replace=False).tolist(),
-                          rng.choice(len(score.neurons), len(neurons), replace=False).tolist(), mode)
-             for _ in range(n_random)]
-    return {**real, "random": {k: summary([d[k] for d in draws]) for k in real},
-            "random_val_acc": [d["val_acc"] for d in draws],
-            "n_random_beaten_on_accuracy": sum(d["val_acc"] < real["val_acc"] for d in draws)}
+    result = dict(real)
+    for name, pool in (("random", score.neurons), ("random_live", live)):
+        size = min(len(neurons), len(pool))
+        draws = [score.report(rng.choice(len(score.heads), len(heads), replace=False).tolist(),
+                              rng.choice(pool, size, replace=False).tolist(), mode)
+                 for _ in range(n_random)]
+        result.update({
+            name: {k: summary([d[k] for d in draws]) for k in real},
+            f"{name}_val_acc": [d["val_acc"] for d in draws],
+            f"n_{name}_beaten_on_accuracy": sum(d["val_acc"] < real["val_acc"] for d in draws)})
+    return result
 
 
 def main(ctx):
@@ -95,6 +112,8 @@ def main(ctx):
     means = reference_means(ctx.model, train_x)
     on_train = Scorer(ctx.model, train_x, train_y, ctx.p, means)
     on_val = Scorer(ctx.model, val_x, val_y, ctx.p, means)
+    live = live_neurons(ctx.model, train_x)
+    print(f"  {len(live)} of {ctx.cfg['d_mlp']} neurons are live")
     orders = rankings(ctx, train_x, train_y, means)
     head_size, neuron_size = component_parameters(ctx.model)
     total = head_size * ctx.cfg["n_heads"] + neuron_size * ctx.cfg["d_mlp"]
@@ -120,12 +139,14 @@ def main(ctx):
                     rows.append({**row, "n_heads": None})
                     continue
                 h, n = target
-                result = against_random(on_val, heads[:h], neurons[:n], mode, s["n_random"], rng)
+                result = against_random(on_val, heads[:h], neurons[:n], live, mode, s["n_random"],
+                                        rng)
                 rows.append({**row, "n_heads": h, "n_neurons": n, "parameter_share": share(h, n),
                              "heads": heads[:h], "neurons": neurons[:n], **result})
                 print(f"  {'chosen' if found else 'old claim'} [{ranking}, {mode}]: {h} heads + "
                       f"{n} neurons ({share(h, n):.1%} of parameters): val {result['val_acc']:.1%}, "
-                      f"random {result['random']['val_acc']['mean']:.1%}, faithfulness "
+                      f"random {result['random']['val_acc']['mean']:.1%}, random live "
+                      f"{result['random_live']['val_acc']['mean']:.1%}, faithfulness "
                       f"{result['faithfulness']:.2f}, completeness {result['completeness']:.2f}")
 
     full = on_val(on_val.heads, on_val.neurons, "zero")[0]
@@ -133,6 +154,7 @@ def main(ctx):
     ctx.save_json("minimal_circuit", {
         "settings": s, "ranked_and_sized_on": "train", "evaluated_on": "validation",
         "n_eval": len(val_y), "full_val_acc": full, "best_constant_val_acc": constant,
+        "live_neurons": live,
         "parameters": {"head": head_size, "neuron": neuron_size, "total": total},
         "orders": {k: {"heads": h, "neurons": n} for k, (h, n) in orders.items()},
         "chosen": circuits, "old_claim": old_claim, "curves": curves})
