@@ -5,6 +5,7 @@ is then scored on validation inputs, next to random circuits of the same size.
 """
 import os
 import sys
+from itertools import combinations
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
@@ -58,8 +59,14 @@ class Scorer:
         gap = self(self.heads, self.neurons, mode)[1] - empty
         acc, diff = self(heads, neurons, mode)
         rest_acc, rest_diff = self(*rest, mode)
+        # If the circuit holds every head, "rest" has none, its output is constant
+        # and completeness is always near 1.
+        # Removing only the circuit's neurons stays informative.
+        kept_acc, kept_diff = self(self.heads, rest[1], mode)
         return {"val_acc": acc, "faithfulness": (diff - empty) / gap,
-                "rest_val_acc": rest_acc, "completeness": 1 - (rest_diff - empty) / gap}
+                "rest_val_acc": rest_acc, "completeness": 1 - (rest_diff - empty) / gap,
+                "neurons_removed_val_acc": kept_acc,
+                "neuron_completeness": 1 - (kept_diff - empty) / gap}
 
 
 def rankings(ctx, inputs, labels, means):
@@ -149,6 +156,9 @@ def main(ctx):
                       f"{result['random_live']['val_acc']['mean']:.1%}, faithfulness "
                       f"{result['faithfulness']:.2f}, completeness {result['completeness']:.2f}")
 
+    head_subsets = [{"mode": mode, "heads": list(h), "val_acc": on_val(h, on_val.neurons, mode)[0]}
+                    for mode in MODES for size in range(len(on_val.heads) + 1)
+                    for h in combinations(on_val.heads, size)]
     full = on_val(on_val.heads, on_val.neurons, "zero")[0]
     constant = (val_y.bincount().max() / len(val_y)).item()
     ctx.save_json("minimal_circuit", {
@@ -157,7 +167,8 @@ def main(ctx):
         "live_neurons": live,
         "parameters": {"head": head_size, "neuron": neuron_size, "total": total},
         "orders": {k: {"heads": h, "neurons": n} for k, (h, n) in orders.items()},
-        "chosen": circuits, "old_claim": old_claim, "curves": curves})
+        "chosen": circuits, "old_claim": old_claim,
+        "head_subsets_with_all_neurons": head_subsets, "curves": curves})
 
     fig, axes = plt.subplots(len(orders), len(MODES), figsize=(12, 8), sharex=True, sharey=True)
     for i, ranking in enumerate(orders):

@@ -69,3 +69,8 @@ The 10% limit is a judgement call. Sizes are reported whatever the verdict.
    Most neurons turned out to be dead, so the planned random circuits are mostly dead neurons and are
    too easy to beat. The circuit must now beat at least 95 of 100 in both sets. This can only make the
    claim harder to support. The planned control is still reported.
+3. **After seeing all five seeds:** two extra measurements, neither with a pass rule and neither
+   changing a verdict. (a) Every chosen circuit kept all 4 heads, so "rest" had no heads, its
+   output was constant and completeness was near 1 whatever the neurons did. *Neuron completeness* removes only the circuit's neurons and
+   leaves the heads on. (b) Accuracy of every subset of heads with all neurons kept, to check that
+   needing 4 heads is not just an artefact of the head ranking.

@@ -29,7 +29,8 @@ def test_ablation_rule_needs_to_beat_both_controls(key, random, shrunk, ok):
 
 GOOD = {"n_heads": 2, "n_neurons": 15, "parameter_share": 0.2, "val_acc": 0.995,
         "n_random_beaten_on_accuracy": 95, "n_random_live_beaten_on_accuracy": 95,
-        **{name: {k: {"mean": 0, "max": 0} for k in ("val_acc", "faithfulness", "completeness")}
+        **{name: {k: {"mean": 0, "max": 0} for k in (
+            "val_acc", "faithfulness", "completeness", "neuron_completeness")}
            for name in ("random", "random_live")}}
 
 

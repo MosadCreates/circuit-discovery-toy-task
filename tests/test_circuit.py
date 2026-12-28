@@ -81,6 +81,16 @@ def test_faithfulness_and_completeness_at_both_extremes(ctx, means):
         assert (empty["faithfulness"], empty["completeness"]) == pytest.approx((0, 0), abs=1e-6)
 
 
+def test_neuron_completeness_keeps_the_heads_on(ctx, means):
+    half = list(range(32))
+    got = Scorer(ctx.model, *ctx.split()[1], ctx.p, means).report([0, 1], half, "zero")
+    x, y = ctx.split()[1]
+    assert got["neurons_removed_val_acc"] == circuit_accuracy(ctx.model, x, y, [0, 1], range(32, 64))
+    # Without heads the output is constant, so completeness is near 1 whatever the neurons do.
+    assert abs(got["completeness"] - 1) < 0.1
+    assert abs(got["completeness"] - got["neuron_completeness"]) > 0.1
+
+
 def test_rankings_use_only_the_inputs_they_are_given(ctx):
     """Dead components must rank last, and nothing from validation may be read."""
     ctx.settings = {"seed": 0, "n_rank_pairs": 4096, "corruption": "both"}

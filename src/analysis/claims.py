@@ -23,7 +23,8 @@ TOP5_BAR = 0.80            # old claim, README.md:20
 SMALL = 0.25               # largest share of parameters that still counts as small
 RANDOM_BEATEN = 95         # out of 100
 CIRCUIT_KEYS = ("n_heads", "n_neurons", "parameter_share", "val_acc", "faithfulness",
-                "completeness", "rest_val_acc", "n_random_beaten_on_accuracy",
+                "completeness", "rest_val_acc", "neuron_completeness",
+                "neurons_removed_val_acc", "n_random_beaten_on_accuracy",
                 "n_random_live_beaten_on_accuracy")
 
 
@@ -61,7 +62,7 @@ def circuit_row(r):
     if r["n_heads"] is not None:
         row.update({f"{name}_{k}_{s}": r[name][k][s] for name in ("random", "random_live")
                     for s in ("mean", "max")
-                    for k in ("val_acc", "faithfulness", "completeness")})
+                    for k in ("val_acc", "faithfulness", "completeness", "neuron_completeness")})
     row["supported"] = (r["n_heads"] is not None and r["parameter_share"] <= SMALL
                         and r["val_acc"] >= THRESHOLD
                         and r["n_random_beaten_on_accuracy"] >= RANDOM_BEATEN
@@ -90,6 +91,10 @@ def summarise(runs, runs_dir=RUNS_DIR):
            for n in ("frequency_ablation", "minimal_circuit") for d in data[n]):
         raise ValueError("Runs were analysed with different settings; rerun src/run_analysis.py")
 
+    def best_heads(d, size, mode):
+        return max(r["val_acc"] for r in d["head_subsets_with_all_neurons"]
+                   if len(r["heads"]) == size and r["mode"] == mode)
+
     def circuits(kind):
         first = data["minimal_circuit"][0][kind]
         return {f"{c['ranking']}/{c['mode']}": collect(
@@ -108,6 +113,9 @@ def summarise(runs, runs_dir=RUNS_DIR):
                                              for u in d["untrained"]])}
                     for k in ("mean_sum_share", "mean_difference_share")},
         "live_neurons": spread([len(d["live_neurons"]) for d in data["minimal_circuit"]]),
+        "best_accuracy_by_heads_kept_with_all_neurons": {
+            mode: {str(n): spread([best_heads(d, n, mode) for d in data["minimal_circuit"]])
+                   for n in range(configs[0]["n_heads"] + 1)} for mode in ("zero", "mean")},
         "frequency_ablation": collect([ablation_row(d) for d in data["frequency_ablation"]]),
         "chosen_circuit": circuits("chosen"),
         "old_claim_2_heads_15_neurons": circuits("old_claim"),
@@ -174,6 +182,9 @@ if __name__ == "__main__":
             "frequency ablation": summary["frequency_ablation"],
             **{f"chosen circuit {k}": v for k, v in summary["chosen_circuit"].items()},
             **{f"old claim {k}": v for k, v in summary["old_claim_2_heads_15_neurons"].items()}}
+    for mode, by_size in summary["best_accuracy_by_heads_kept_with_all_neurons"].items():
+        print(f"best {mode}-ablated accuracy by heads kept:",
+              {n: f"{s['mean']:.1%} ({s['min']:.1%} to {s['max']:.1%})" for n, s in by_size.items()})
     for name, c in flat.items():
         print(f"\n{name}: supported in {c['n_supported']}/{len(summary['seeds'])} seeds")
         for key, s in c["across_seeds"].items():
