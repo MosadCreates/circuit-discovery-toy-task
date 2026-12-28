@@ -20,6 +20,8 @@ jobs:
           pip install -r requirements-cpu.txt
       - name: Run tests
         run: pytest tests/ -v --tb=short
+      - name: Check that README and docs match the saved results
+        run: python src/report.py --check
 
   build-docs:
     runs-on: ubuntu-latest
@@ -31,6 +33,6 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install mkdocs mkdocs-material
+          pip install mkdocs==1.6.1 mkdocs-material==9.5.42
       - name: Build docs
-        run: mkdocs build --clean -d site
+        run: mkdocs build --clean --strict -d site

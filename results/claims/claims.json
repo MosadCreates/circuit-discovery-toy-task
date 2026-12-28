@@ -1,0 +1,3072 @@
+{
+  "runs": [
+    "p113-noln-seed0",
+    "p113-noln-seed1",
+    "p113-noln-seed2",
+    "p113-noln-seed3",
+    "p113-noln-seed4"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rules": {
+    "plan": "audit/phase3_plan.md",
+    "top5_share_above": 0.8,
+    "circuit_parameter_share_at_most": 0.25,
+    "circuit_val_acc_at_least": 0.99,
+    "random_circuits_beaten_at_least": 95
+  },
+  "fourier": {
+    "embedding": {
+      "supported_in_every_seed": true,
+      "n_supported": 5,
+      "across_seeds": {
+        "trained_top5": {
+          "mean": 0.9519856379275332,
+          "min": 0.9270115273842378,
+          "max": 0.9668048135396593,
+          "sd": 0.01582335679423732
+        },
+        "untrained_top5_mean": {
+          "mean": 0.10311643613626668,
+          "min": 0.10311643613626668,
+          "max": 0.10311643613626668,
+          "sd": 0.0
+        },
+        "untrained_top5_max": {
+          "mean": 0.10454034869359892,
+          "min": 0.10454034869359892,
+          "max": 0.10454034869359892,
+          "sd": 0.0
+        }
+      },
+      "per_seed": [
+        {
+          "trained_top5": 0.9462977510328151,
+          "untrained_top5_mean": 0.10311643613626668,
+          "untrained_top5_max": 0.10454034869359892,
+          "supported": true
+        },
+        {
+          "trained_top5": 0.9594882656813964,
+          "untrained_top5_mean": 0.10311643613626668,
+          "untrained_top5_max": 0.10454034869359892,
+          "supported": true
+        },
+        {
+          "trained_top5": 0.9270115273842378,
+          "untrained_top5_mean": 0.10311643613626668,
+          "untrained_top5_max": 0.10454034869359892,
+          "supported": true
+        },
+        {
+          "trained_top5": 0.9603258319995573,
+          "untrained_top5_mean": 0.10311643613626668,
+          "untrained_top5_max": 0.10454034869359892,
+          "supported": true
+        },
+        {
+          "trained_top5": 0.9668048135396593,
+          "untrained_top5_mean": 0.10311643613626668,
+          "untrained_top5_max": 0.10454034869359892,
+          "supported": true
+        }
+      ]
+    },
+    "unembedding": {
+      "supported_in_every_seed": true,
+      "n_supported": 5,
+      "across_seeds": {
+        "trained_top5": {
+          "mean": 0.8842398215964193,
+          "min": 0.85571797851111,
+          "max": 0.9231931123484712,
+          "sd": 0.02606771000775607
+        },
+        "untrained_top5_mean": {
+          "mean": 0.10395556812019022,
+          "min": 0.10395556812019022,
+          "max": 0.10395556812019022,
+          "sd": 0.0
+        },
+        "untrained_top5_max": {
+          "mean": 0.10662896025272446,
+          "min": 0.10662896025272446,
+          "max": 0.10662896025272446,
+          "sd": 0.0
+        }
+      },
+      "per_seed": [
+        {
+          "trained_top5": 0.8914254930461109,
+          "untrained_top5_mean": 0.10395556812019022,
+          "untrained_top5_max": 0.10662896025272446,
+          "supported": true
+        },
+        {
+          "trained_top5": 0.8849294805457104,
+          "untrained_top5_mean": 0.10395556812019022,
+          "untrained_top5_max": 0.10662896025272446,
+          "supported": true
+        },
+        {
+          "trained_top5": 0.85571797851111,
+          "untrained_top5_mean": 0.10395556812019022,
+          "untrained_top5_max": 0.10662896025272446,
+          "supported": true
+        },
+        {
+          "trained_top5": 0.8659330435306942,
+          "untrained_top5_mean": 0.10395556812019022,
+          "untrained_top5_max": 0.10662896025272446,
+          "supported": true
+        },
+        {
+          "trained_top5": 0.9231931123484712,
+          "untrained_top5_mean": 0.10395556812019022,
+          "untrained_top5_max": 0.10662896025272446,
+          "supported": true
+        }
+      ]
+    }
+  },
+  "neurons": {
+    "mean_sum_share": {
+      "trained": {
+        "mean": 0.16588665500597985,
+        "min": 0.12364570065218805,
+        "max": 0.1981101102261447,
+        "sd": 0.027756016984418624
+      },
+      "untrained": {
+        "mean": 0.003491071800244366,
+        "min": 0.003153372521061745,
+        "max": 0.0036999507374847885,
+        "sd": 0.00020255970987858066
+      }
+    },
+    "mean_difference_share": {
+      "trained": {
+        "mean": 0.0522972369730859,
+        "min": 0.04773229182564903,
+        "max": 0.05982511609862604,
+        "sd": 0.004812693939624459
+      },
+      "untrained": {
+        "mean": 0.002692293697264319,
+        "min": 0.0024199042040791417,
+        "max": 0.0028672345507592227,
+        "sd": 0.00015938192798954848
+      }
+    }
+  },
+  "live_neurons": {
+    "mean": 170.6,
+    "min": 89,
+    "max": 258,
+    "sd": 63.0658386133095
+  },
+  "best_accuracy_by_heads_kept_with_all_neurons": {
+    "zero": {
+      "0": {
+        "mean": 0.00865965560078621,
+        "min": 0.008167375810444355,
+        "max": 0.009174312464892864,
+        "sd": 0.00040028070452344976
+      },
+      "1": {
+        "mean": 0.04506601169705391,
+        "min": 0.02260013483464718,
+        "max": 0.09923920780420303,
+        "sd": 0.031546656959527256
+      },
+      "2": {
+        "mean": 0.19836652874946595,
+        "min": 0.10494518280029297,
+        "max": 0.40724995732307434,
+        "sd": 0.12180255631275917
+      },
+      "3": {
+        "mean": 0.5201611161231995,
+        "min": 0.29010963439941406,
+        "max": 0.9252629280090332,
+        "sd": 0.2529914748159642
+      },
+      "4": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sd": 0.0
+      }
+    },
+    "mean": {
+      "0": {
+        "mean": 0.008749160915613174,
+        "min": 0.008503020741045475,
+        "max": 0.009398075751960278,
+        "sd": 0.00039078660721329403
+      },
+      "1": {
+        "mean": 0.044640859216451646,
+        "min": 0.022376371547579765,
+        "max": 0.0782054141163826,
+        "sd": 0.023637407274208072
+      },
+      "2": {
+        "mean": 0.22432311922311782,
+        "min": 0.12172745913267136,
+        "max": 0.41944506764411926,
+        "sd": 0.13474442882908372
+      },
+      "3": {
+        "mean": 0.58321772813797,
+        "min": 0.405012309551239,
+        "max": 0.9198926091194153,
+        "sd": 0.203112891689564
+      },
+      "4": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sd": 0.0
+      }
+    }
+  },
+  "frequency_ablation": {
+    "supported_in_every_seed": true,
+    "n_supported": 5,
+    "across_seeds": {
+      "n_key": {
+        "mean": 4,
+        "min": 3,
+        "max": 5,
+        "sd": 0.7071067811865476
+      },
+      "key_energy_share": {
+        "mean": 0.9435169396582465,
+        "min": 0.9008761198637787,
+        "max": 0.9627939183127239,
+        "sd": 0.02475467995941725
+      },
+      "full_val_acc": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sd": 0.0
+      },
+      "key_removed": {
+        "mean": 0.009554710611701012,
+        "min": 0.008167375810444355,
+        "max": 0.01174759492278099,
+        "sd": 0.0015555199872365091
+      },
+      "random_removed_mean": {
+        "mean": 0.9998527653217316,
+        "min": 0.9992638266086579,
+        "max": 1.0,
+        "sd": 0.00032922674925351243
+      },
+      "random_removed_min": {
+        "mean": 0.9990154385566712,
+        "min": 0.9950771927833557,
+        "max": 1.0,
+        "sd": 0.002201546315308632
+      },
+      "shrunk": {
+        "mean": 0.2637950420379639,
+        "min": 0.11725218594074249,
+        "max": 0.4164242744445801,
+        "sd": 0.12324050318309447
+      },
+      "only_key_kept": {
+        "mean": 0.998679804801941,
+        "min": 0.9937346577644348,
+        "max": 1.0,
+        "sd": 0.0027682389050251773
+      },
+      "only_random_kept_mean": {
+        "mean": 0.008998881212435663,
+        "min": 0.008503020741045475,
+        "max": 0.009478630712255836,
+        "sd": 0.00036556399009491736
+      },
+      "least_harmful_single_removal": {
+        "mean": 0.8665473341941834,
+        "min": 0.37122398614883423,
+        "max": 1.0,
+        "sd": 0.277259438122738
+      },
+      "most_harmful_single_removal": {
+        "mean": 0.18357574939727783,
+        "min": 0.13000671565532684,
+        "max": 0.3024166524410248,
+        "sd": 0.06816999913850275
+      },
+      "logits_key_removed": {
+        "mean": 0.006332513014785946,
+        "min": 0.00190199154894799,
+        "max": 0.011859476566314697,
+        "sd": 0.00411886328955272
+      },
+      "logits_only_key_kept": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "sd": 0.0
+      },
+      "logits_random_removed_min": {
+        "mean": 0.9999552488327026,
+        "min": 0.9997762441635132,
+        "max": 1.0,
+        "sd": 0.00010006665214936984
+      },
+      "logits_key_variance_share": {
+        "mean": 0.9803419700131749,
+        "min": 0.9683102684170964,
+        "max": 0.9917196798968573,
+        "sd": 0.01104386649563003
+      }
+    },
+    "per_seed": [
+      {
+        "key_frequencies": [
+          1,
+          15,
+          28,
+          52,
+          56
+        ],
+        "n_key": 5,
+        "key_energy_share": 0.9462977510328151,
+        "unembedding_key_frequencies": [
+          1,
+          2,
+          6,
+          9,
+          15,
+          28,
+          52,
+          56
+        ],
+        "full_val_acc": 1.0,
+        "key_removed": 0.01174759492278099,
+        "random_removed_mean": 1.0,
+        "random_removed_min": 1.0,
+        "shrunk": 0.34817633032798767,
+        "only_key_kept": 1.0,
+        "only_random_kept_mean": 0.009195569511502981,
+        "least_harmful_single_removal": 1.0,
+        "most_harmful_single_removal": 0.3024166524410248,
+        "logits_key_removed": 0.011859476566314697,
+        "logits_only_key_kept": 1.0,
+        "logits_random_removed_min": 1.0,
+        "logits_key_variance_share": 0.979956933672557,
+        "supported": true
+      },
+      {
+        "key_frequencies": [
+          16,
+          17,
+          30
+        ],
+        "n_key": 3,
+        "key_energy_share": 0.9492383433978782,
+        "unembedding_key_frequencies": [
+          16,
+          17,
+          23,
+          30,
+          32,
+          48,
+          53
+        ],
+        "full_val_acc": 1.0,
+        "key_removed": 0.008167375810444355,
+        "random_removed_mean": 1.0,
+        "random_removed_min": 1.0,
+        "shrunk": 0.16972477734088898,
+        "only_key_kept": 1.0,
+        "only_random_kept_mean": 0.009478630712255836,
+        "least_harmful_single_removal": 0.37122398614883423,
+        "most_harmful_single_removal": 0.15104050934314728,
+        "logits_key_removed": 0.00190199154894799,
+        "logits_only_key_kept": 1.0,
+        "logits_random_removed_min": 1.0,
+        "logits_key_variance_share": 0.9911805387582064,
+        "supported": true
+      },
+      {
+        "key_frequencies": [
+          46,
+          53,
+          55,
+          56
+        ],
+        "n_key": 4,
+        "key_energy_share": 0.9008761198637787,
+        "unembedding_key_frequencies": [
+          1,
+          9,
+          10,
+          11,
+          14,
+          21,
+          25,
+          45,
+          46,
+          53,
+          54,
+          55,
+          56
+        ],
+        "full_val_acc": 1.0,
+        "key_removed": 0.010628776624798775,
+        "random_removed_mean": 0.9992638266086579,
+        "random_removed_min": 0.9950771927833557,
+        "shrunk": 0.4164242744445801,
+        "only_key_kept": 0.9937346577644348,
+        "only_random_kept_mean": 0.008866636850871145,
+        "least_harmful_single_removal": 0.965876042842865,
+        "most_harmful_single_removal": 0.16636832058429718,
+        "logits_key_removed": 0.009286194108426571,
+        "logits_only_key_kept": 1.0,
+        "logits_random_removed_min": 0.9997762441635132,
+        "logits_key_variance_share": 0.9705424293211574,
+        "supported": true
+      },
+      {
+        "key_frequencies": [
+          5,
+          10,
+          33,
+          50
+        ],
+        "n_key": 4,
+        "key_energy_share": 0.9583785656840366,
+        "unembedding_key_frequencies": [
+          5,
+          13,
+          14,
+          17,
+          30,
+          33,
+          37,
+          47,
+          50
+        ],
+        "full_val_acc": 1.0,
+        "key_removed": 0.008726784959435463,
+        "random_removed_mean": 1.0,
+        "random_removed_min": 1.0,
+        "shrunk": 0.11725218594074249,
+        "only_key_kept": 0.9996643662452698,
+        "only_random_kept_mean": 0.008950548246502876,
+        "least_harmful_single_removal": 0.9960841536521912,
+        "most_harmful_single_removal": 0.16804654896259308,
+        "logits_key_removed": 0.0036921012215316296,
+        "logits_only_key_kept": 1.0,
+        "logits_random_removed_min": 1.0,
+        "logits_key_variance_share": 0.9917196798968573,
+        "supported": true
+      },
+      {
+        "key_frequencies": [
+          8,
+          11,
+          22,
+          41
+        ],
+        "n_key": 4,
+        "key_energy_share": 0.9627939183127239,
+        "unembedding_key_frequencies": [
+          8,
+          11,
+          31,
+          41
+        ],
+        "full_val_acc": 1.0,
+        "key_removed": 0.008503020741045475,
+        "random_removed_mean": 1.0,
+        "random_removed_min": 1.0,
+        "shrunk": 0.2673976421356201,
+        "only_key_kept": 1.0,
+        "only_random_kept_mean": 0.008503020741045475,
+        "least_harmful_single_removal": 0.9995524883270264,
+        "most_harmful_single_removal": 0.13000671565532684,
+        "logits_key_removed": 0.004922801628708839,
+        "logits_only_key_kept": 1.0,
+        "logits_random_removed_min": 1.0,
+        "logits_key_variance_share": 0.9683102684170964,
+        "supported": true
+      }
+    ]
+  },
+  "chosen_circuit": {
+    "patching/zero": {
+      "supported_in_every_seed": false,
+      "n_supported": 0,
+      "across_seeds": {
+        "n_heads": {
+          "mean": 4,
+          "min": 4,
+          "max": 4,
+          "sd": 0.0
+        },
+        "n_neurons": {
+          "mean": 120,
+          "min": 64,
+          "max": 160,
+          "sd": 36.66060555964672
+        },
+        "parameter_share": {
+          "mean": 0.4899141283214517,
+          "min": 0.4170447180816591,
+          "max": 0.5419637070641607,
+          "sd": 0.04770422689580569
+        },
+        "val_acc": {
+          "mean": 0.9956142544746399,
+          "min": 0.989483118057251,
+          "max": 0.9984336495399475,
+          "sd": 0.0035463224883015916
+        },
+        "faithfulness": {
+          "mean": 0.9165932503830732,
+          "min": 0.8226592802857492,
+          "max": 0.9648236523925174,
+          "sd": 0.0582377805704422
+        },
+        "completeness": {
+          "mean": 0.9999888520330582,
+          "min": 0.9999177559012916,
+          "max": 1.0000342586329725,
+          "sd": 5.502656936917728e-05
+        },
+        "rest_val_acc": {
+          "mean": 0.008614902757108212,
+          "min": 0.008167375810444355,
+          "max": 0.008950548246502876,
+          "sd": 0.0003356453962624719
+        },
+        "neuron_completeness": {
+          "mean": 0.9148484060830165,
+          "min": 0.8194486935725683,
+          "max": 0.9624576565948462,
+          "sd": 0.058817068562136796
+        },
+        "neurons_removed_val_acc": {
+          "mean": 0.053770418465137484,
+          "min": 0.023607071489095688,
+          "max": 0.12351756542921066,
+          "sd": 0.040231958297282516
+        },
+        "n_random_beaten_on_accuracy": {
+          "mean": 100,
+          "min": 100,
+          "max": 100,
+          "sd": 0.0
+        },
+        "n_random_live_beaten_on_accuracy": {
+          "mean": 99.6,
+          "min": 98,
+          "max": 100,
+          "sd": 0.8944271909999159
+        },
+        "random_val_acc_mean": {
+          "mean": 0.14976214187406003,
+          "min": 0.03732938078232109,
+          "max": 0.25165138065814974,
+          "sd": 0.09299722980293071
+        },
+        "random_faithfulness_mean": {
+          "mean": 0.23440832101276937,
+          "min": 0.12816490171436432,
+          "max": 0.31282465674026444,
+          "sd": 0.07050115839888493
+        },
+        "random_completeness_mean": {
+          "mean": 1.000021904418846,
+          "min": 0.9997606048380682,
+          "max": 1.000123239109426,
+          "sd": 0.0001544025835384552
+        },
+        "random_neuron_completeness_mean": {
+          "mean": 0.23266349169432368,
+          "min": 0.12667783337358776,
+          "max": 0.31045864467867146,
+          "sd": 0.06990674156242097
+        },
+        "random_val_acc_max": {
+          "mean": 0.3366525024175644,
+          "min": 0.08805102109909058,
+          "max": 0.5308793783187866,
+          "sd": 0.19920960845443264
+        },
+        "random_faithfulness_max": {
+          "mean": 0.32711950315809746,
+          "min": 0.20458350525460092,
+          "max": 0.4320442032359595,
+          "sd": 0.08613856291112551
+        },
+        "random_completeness_max": {
+          "mean": 1.0001050557426412,
+          "min": 0.9998567403429601,
+          "max": 1.000205355072086,
+          "sd": 0.00014792580568946822
+        },
+        "random_neuron_completeness_max": {
+          "mean": 0.3253746652334789,
+          "min": 0.20309647973399558,
+          "max": 0.4296781236036402,
+          "sd": 0.0855428837043409
+        },
+        "random_live_val_acc_mean": {
+          "mean": 0.7496218512058258,
+          "min": 0.6276795780658722,
+          "max": 0.8971861857175827,
+          "sd": 0.11334286501426609
+        },
+        "random_live_faithfulness_mean": {
+          "mean": 0.7162334911962327,
+          "min": 0.5519806390673506,
+          "max": 0.8030549756728983,
+          "sd": 0.09834187066467198
+        },
+        "random_live_completeness_mean": {
+          "mean": 1.0000087642957616,
+          "min": 0.9999377418544058,
+          "max": 1.0000437459300704,
+          "sd": 4.258473031849696e-05
+        },
+        "random_live_neuron_completeness_mean": {
+          "mean": 0.7144886609719745,
+          "min": 0.5487700684926168,
+          "max": 0.8006889565691948,
+          "sd": 0.09907972104443061
+        },
+        "random_live_val_acc_max": {
+          "mean": 0.9751622438430786,
+          "min": 0.9512194991111755,
+          "max": 0.9991049766540527,
+          "sd": 0.016941344643779076
+        },
+        "random_live_faithfulness_max": {
+          "mean": 0.7787844877509309,
+          "min": 0.6297956561811073,
+          "max": 0.8575596347635761,
+          "sd": 0.08771346766883233
+        },
+        "random_live_completeness_max": {
+          "mean": 1.0001154993703372,
+          "min": 1.0000292648552485,
+          "max": 1.0002201275240727,
+          "sd": 7.019557688015018e-05
+        },
+        "random_live_neuron_completeness_max": {
+          "mean": 0.7770396612217725,
+          "min": 0.6265851390301982,
+          "max": 0.8551936221989752,
+          "sd": 0.08841938676320635
+        }
+      },
+      "per_seed": [
+        {
+          "n_heads": 4,
+          "n_neurons": 64,
+          "parameter_share": 0.4170447180816591,
+          "val_acc": 0.9970911145210266,
+          "faithfulness": 0.9056162783898205,
+          "completeness": 0.9999416156605743,
+          "rest_val_acc": 0.008950548246502876,
+          "neuron_completeness": 0.9041292241501198,
+          "neurons_removed_val_acc": 0.03244573622941971,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.03732938078232109,
+          "random_faithfulness_mean": 0.12816490171436432,
+          "random_completeness_mean": 1.0001034793332129,
+          "random_neuron_completeness_mean": 0.12667783337358776,
+          "random_val_acc_max": 0.08805102109909058,
+          "random_faithfulness_max": 0.20458350525460092,
+          "random_completeness_max": 1.000205355072086,
+          "random_neuron_completeness_max": 0.20309647973399558,
+          "random_live_val_acc_mean": 0.6845256343483925,
+          "random_live_faithfulness_mean": 0.7173241072488394,
+          "random_live_completeness_mean": 1.0000306490938369,
+          "random_live_neuron_completeness_mean": 0.7158370389942202,
+          "random_live_val_acc_max": 0.9757216572761536,
+          "random_live_faithfulness_max": 0.787780405656112,
+          "random_live_completeness_max": 1.0002201275240727,
+          "random_live_neuron_completeness_max": 0.7862932882344014,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 112,
+          "parameter_share": 0.4795042125729099,
+          "val_acc": 0.989483118057251,
+          "faithfulness": 0.9263599074099943,
+          "completeness": 0.9999177559012916,
+          "rest_val_acc": 0.008503020741045475,
+          "neuron_completeness": 0.9261664744713962,
+          "neurons_removed_val_acc": 0.05090624466538429,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.12839673530310391,
+          "random_faithfulness_mean": 0.21923013293451066,
+          "random_completeness_mean": 0.9997606048380682,
+          "random_neuron_completeness_mean": 0.21903671966051025,
+          "random_val_acc_max": 0.36003580689430237,
+          "random_faithfulness_max": 0.31120529939880104,
+          "random_completeness_max": 0.9998567403429601,
+          "random_neuron_completeness_max": 0.31101190659203504,
+          "random_live_val_acc_mean": 0.8390892934799195,
+          "random_live_faithfulness_mean": 0.7794276545124502,
+          "random_live_completeness_mean": 0.9999377418544058,
+          "random_live_neuron_completeness_mean": 0.779234245920497,
+          "random_live_val_acc_max": 0.9756097793579102,
+          "random_live_faithfulness_max": 0.8238273571285042,
+          "random_live_completeness_max": 1.0000292648552485,
+          "random_live_neuron_completeness_max": 0.8236339509444608,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 160,
+          "parameter_share": 0.5419637070641607,
+          "val_acc": 0.9984336495399475,
+          "faithfulness": 0.9648236523925174,
+          "completeness": 1.0000342586329725,
+          "rest_val_acc": 0.008167375810444355,
+          "neuron_completeness": 0.9624576565948462,
+          "neurons_removed_val_acc": 0.03837547451257706,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 98,
+          "random_val_acc_mean": 0.23853770829737186,
+          "random_faithfulness_mean": 0.31282465674026444,
+          "random_completeness_mean": 1.000123239109426,
+          "random_neuron_completeness_mean": 0.31045864467867146,
+          "random_val_acc_max": 0.5227120518684387,
+          "random_faithfulness_max": 0.4320442032359595,
+          "random_completeness_max": 1.000184517224527,
+          "random_neuron_completeness_max": 0.4296781236036402,
+          "random_live_val_acc_mean": 0.8971861857175827,
+          "random_live_faithfulness_mean": 0.8030549756728983,
+          "random_live_completeness_mean": 1.0000301040397686,
+          "random_live_neuron_completeness_mean": 0.8006889565691948,
+          "random_live_val_acc_max": 0.9991049766540527,
+          "random_live_faithfulness_max": 0.8575596347635761,
+          "random_live_completeness_max": 1.0001052182766295,
+          "random_live_neuron_completeness_max": 0.8551936221989752,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 120,
+          "parameter_share": 0.4899141283214517,
+          "val_acc": 0.9958603978157043,
+          "faithfulness": 0.9635071334372841,
+          "completeness": 1.000018072560524,
+          "rest_val_acc": 0.008950548246502876,
+          "neuron_completeness": 0.9620399816261525,
+          "neurons_removed_val_acc": 0.023607071489095688,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.09289550432935358,
+          "random_faithfulness_mean": 0.23051643576442998,
+          "random_completeness_mean": 1.0001206287271611,
+          "random_neuron_completeness_mean": 0.22904935314505626,
+          "random_val_acc_max": 0.18158425390720367,
+          "random_faithfulness_max": 0.30620000943548853,
+          "random_completeness_max": 1.0001990979506632,
+          "random_neuron_completeness_max": 0.30473289057281305,
+          "random_live_val_acc_mean": 0.6996285644173622,
+          "random_live_faithfulness_mean": 0.7293800794796248,
+          "random_live_completeness_mean": 1.0000437459300704,
+          "random_live_neuron_completeness_mean": 0.7279129948833436,
+          "random_live_val_acc_max": 0.9512194991111755,
+          "random_live_faithfulness_max": 0.794959385025355,
+          "random_live_completeness_max": 1.0001358113797818,
+          "random_live_neuron_completeness_max": 0.793492305700827,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 144,
+          "parameter_share": 0.5211438755670771,
+          "val_acc": 0.99720299243927,
+          "faithfulness": 0.8226592802857492,
+          "completeness": 1.0000325574099287,
+          "rest_val_acc": 0.008503020741045475,
+          "neuron_completeness": 0.8194486935725683,
+          "neurons_removed_val_acc": 0.12351756542921066,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.25165138065814974,
+          "random_faithfulness_mean": 0.2813054779102775,
+          "random_completeness_mean": 1.0000015700863627,
+          "random_neuron_completeness_mean": 0.2780949076137927,
+          "random_val_acc_max": 0.5308793783187866,
+          "random_faithfulness_max": 0.3815644984656372,
+          "random_completeness_max": 1.0000795681229693,
+          "random_neuron_completeness_max": 0.37835392566491066,
+          "random_live_val_acc_mean": 0.6276795780658722,
+          "random_live_faithfulness_mean": 0.5519806390673506,
+          "random_live_completeness_mean": 1.000001580560726,
+          "random_live_neuron_completeness_mean": 0.5487700684926168,
+          "random_live_val_acc_max": 0.9741553068161011,
+          "random_live_faithfulness_max": 0.6297956561811073,
+          "random_live_completeness_max": 1.000087074815953,
+          "random_live_neuron_completeness_max": 0.6265851390301982,
+          "supported": false
+        }
+      ]
+    },
+    "patching/mean": {
+      "supported_in_every_seed": false,
+      "n_supported": 0,
+      "across_seeds": {
+        "n_heads": {
+          "mean": 4,
+          "min": 4,
+          "max": 4,
+          "sd": 0.0
+        },
+        "n_neurons": {
+          "mean": 107.2,
+          "min": 64,
+          "max": 144,
+          "sd": 29.175332046096752
+        },
+        "parameter_share": {
+          "mean": 0.47325826312378483,
+          "min": 0.4170447180816591,
+          "max": 0.5211438755670771,
+          "sd": 0.037964093566949846
+        },
+        "val_acc": {
+          "mean": 0.9953680992126465,
+          "min": 0.9866860508918762,
+          "max": 1.0,
+          "sd": 0.005084542147122324
+        },
+        "faithfulness": {
+          "mean": 0.8903639494298302,
+          "min": 0.8225149287925038,
+          "max": 0.930236379523645,
+          "sd": 0.04034832270601451
+        },
+        "completeness": {
+          "mean": 0.9999998169112699,
+          "min": 0.9994888186249039,
+          "max": 1.000225485523384,
+          "sd": 0.00029412504186096316
+        },
+        "rest_val_acc": {
+          "mean": 0.008816290274262428,
+          "min": 0.008167375810444355,
+          "max": 0.009286194108426571,
+          "sd": 0.00047070226450760796
+        },
+        "neuron_completeness": {
+          "mean": 0.888614884396894,
+          "min": 0.8193005043567348,
+          "max": 0.9287563679196595,
+          "sd": 0.04109554078836544
+        },
+        "neurons_removed_val_acc": {
+          "mean": 0.04170955531299114,
+          "min": 0.016894159838557243,
+          "max": 0.058626092970371246,
+          "sd": 0.016522075141280183
+        },
+        "n_random_beaten_on_accuracy": {
+          "mean": 100,
+          "min": 100,
+          "max": 100,
+          "sd": 0.0
+        },
+        "n_random_live_beaten_on_accuracy": {
+          "mean": 100,
+          "min": 100,
+          "max": 100,
+          "sd": 0.0
+        },
+        "random_val_acc_mean": {
+          "mean": 0.07438107071444391,
+          "min": 0.037810472808778285,
+          "max": 0.11132020711898803,
+          "sd": 0.034006076285792594
+        },
+        "random_faithfulness_mean": {
+          "mean": 0.21093298158955223,
+          "min": 0.12980377372235036,
+          "max": 0.28303346964742393,
+          "sd": 0.05566314310206405
+        },
+        "random_completeness_mean": {
+          "mean": 0.9999901472353535,
+          "min": 0.9992482277180561,
+          "max": 1.0005152888626734,
+          "sd": 0.00048696324713692093
+        },
+        "random_neuron_completeness_mean": {
+          "mean": 0.20918390432768214,
+          "min": 0.12831764215823893,
+          "max": 0.27981905494516324,
+          "sd": 0.05497563289833585
+        },
+        "random_val_acc_max": {
+          "mean": 0.1414634183049202,
+          "min": 0.09330946952104568,
+          "max": 0.20709331333637238,
+          "sd": 0.04710369625650536
+        },
+        "random_faithfulness_max": {
+          "mean": 0.3004167313297705,
+          "min": 0.25959239490415065,
+          "max": 0.347641008291596,
+          "sd": 0.03441008695530059
+        },
+        "random_completeness_max": {
+          "mean": 1.000539781591303,
+          "min": 0.9997917013338274,
+          "max": 1.0010984608909772,
+          "sd": 0.0005333663817721197
+        },
+        "random_neuron_completeness_max": {
+          "mean": 0.2986676350745616,
+          "min": 0.25810621306236314,
+          "max": 0.34442658385582714,
+          "sd": 0.03351137904333468
+        },
+        "random_live_val_acc_mean": {
+          "mean": 0.6729924024939538,
+          "min": 0.4330968987941742,
+          "max": 0.8382602488994598,
+          "sd": 0.1750623965388329
+        },
+        "random_live_faithfulness_mean": {
+          "mean": 0.6457523058960332,
+          "min": 0.5530367624112291,
+          "max": 0.7263049091249563,
+          "sd": 0.0734597740945943
+        },
+        "random_live_completeness_mean": {
+          "mean": 1.0000029757308166,
+          "min": 0.9996640432158084,
+          "max": 1.000279699002572,
+          "sd": 0.00022383035638194813
+        },
+        "random_live_neuron_completeness_mean": {
+          "mean": 0.644003232191105,
+          "min": 0.5498223502118705,
+          "max": 0.7261090646064268,
+          "sd": 0.07449083822750556
+        },
+        "random_live_val_acc_max": {
+          "mean": 0.8627657413482666,
+          "min": 0.6396285891532898,
+          "max": 0.983217716217041,
+          "sd": 0.1478640587017773
+        },
+        "random_live_faithfulness_max": {
+          "mean": 0.7138685787062871,
+          "min": 0.6127236208185936,
+          "max": 0.7837133319926317,
+          "sd": 0.0687851467129101
+        },
+        "random_live_completeness_max": {
+          "mean": 1.0005731706703536,
+          "min": 1.000260927952491,
+          "max": 1.0009758904545234,
+          "sd": 0.00026914053752652515
+        },
+        "random_live_neuron_completeness_max": {
+          "mean": 0.7121194932075019,
+          "min": 0.609509224192848,
+          "max": 0.7835174355327665,
+          "sd": 0.06981268060204572
+        }
+      },
+      "per_seed": [
+        {
+          "n_heads": 4,
+          "n_neurons": 64,
+          "parameter_share": 0.4170447180816591,
+          "val_acc": 1.0,
+          "faithfulness": 0.9058768807991947,
+          "completeness": 1.000225485523384,
+          "rest_val_acc": 0.008167375810444355,
+          "neuron_completeness": 0.9043907966397491,
+          "neurons_removed_val_acc": 0.054150816053152084,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.052715373169630764,
+          "random_faithfulness_mean": 0.12980377372235036,
+          "random_completeness_mean": 1.00024854834009,
+          "random_neuron_completeness_mean": 0.12831764215823893,
+          "random_val_acc_max": 0.12161557376384735,
+          "random_faithfulness_max": 0.25959239490415065,
+          "random_completeness_max": 1.0010023048192132,
+          "random_neuron_completeness_max": 0.25810621306236314,
+          "random_live_val_acc_mean": 0.8382602488994598,
+          "random_live_faithfulness_mean": 0.7126743332219712,
+          "random_live_completeness_mean": 1.0000694114750563,
+          "random_live_neuron_completeness_mean": 0.7111882076911809,
+          "random_live_val_acc_max": 0.983217716217041,
+          "random_live_faithfulness_max": 0.7719873491367285,
+          "random_live_completeness_max": 1.0009758904545234,
+          "random_live_neuron_completeness_max": 0.770501213263102,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 104,
+          "parameter_share": 0.4690942968243681,
+          "val_acc": 0.9960841536521912,
+          "faithfulness": 0.8961921343408705,
+          "completeness": 1.0000724782126826,
+          "rest_val_acc": 0.008950548246502876,
+          "neuron_completeness": 0.8959963516700145,
+          "neurons_removed_val_acc": 0.042962633073329926,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.06025509145110845,
+          "random_faithfulness_mean": 0.2032280613746837,
+          "random_completeness_mean": 1.0001346794219688,
+          "random_neuron_completeness_mean": 0.20303220828851132,
+          "random_val_acc_max": 0.1122175008058548,
+          "random_faithfulness_max": 0.28096200343318445,
+          "random_completeness_max": 1.0004896685150428,
+          "random_neuron_completeness_max": 0.28076616052108827,
+          "random_live_val_acc_mean": 0.808166269659996,
+          "random_live_faithfulness_mean": 0.7263049091249563,
+          "random_live_completeness_mean": 1.0000484358716437,
+          "random_live_neuron_completeness_mean": 0.7261090646064268,
+          "random_live_val_acc_max": 0.9631909132003784,
+          "random_live_faithfulness_max": 0.7837133319926317,
+          "random_live_completeness_max": 1.000505422135341,
+          "random_live_neuron_completeness_max": 0.7835174355327665,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 120,
+          "parameter_share": 0.4899141283214517,
+          "val_acc": 0.9866860508918762,
+          "faithfulness": 0.8969994236929371,
+          "completeness": 1.0001613734061812,
+          "rest_val_acc": 0.009286194108426571,
+          "neuron_completeness": 0.8946304013983117,
+          "neurons_removed_val_acc": 0.03591407462954521,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.11132020711898803,
+          "random_faithfulness_mean": 0.2336827794385474,
+          "random_completeness_mean": 0.9998039918339795,
+          "random_neuron_completeness_mean": 0.23131378784373088,
+          "random_val_acc_max": 0.20709331333637238,
+          "random_faithfulness_max": 0.3206510098472134,
+          "random_completeness_max": 1.0003167723974546,
+          "random_neuron_completeness_max": 0.318281995940514,
+          "random_live_val_acc_mean": 0.7365786626935005,
+          "random_live_faithfulness_mean": 0.6022076270431397,
+          "random_live_completeness_mean": 0.9999532890890024,
+          "random_live_neuron_completeness_mean": 0.5998386218598832,
+          "random_live_val_acc_max": 0.9447304010391235,
+          "random_live_faithfulness_max": 0.6941511917730367,
+          "random_live_completeness_max": 1.0004495129960027,
+          "random_live_neuron_completeness_max": 0.691782211418041,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 104,
+          "parameter_share": 0.4690942968243681,
+          "val_acc": 0.9975386261940002,
+          "faithfulness": 0.930236379523645,
+          "completeness": 0.9994888186249039,
+          "rest_val_acc": 0.008503020741045475,
+          "neuron_completeness": 0.9287563679196595,
+          "neurons_removed_val_acc": 0.016894159838557243,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.037810472808778285,
+          "random_faithfulness_mean": 0.20491682376475584,
+          "random_completeness_mean": 0.9992482277180561,
+          "random_neuron_completeness_mean": 0.20343682840276625,
+          "random_val_acc_max": 0.09330946952104568,
+          "random_faithfulness_max": 0.2932372401727078,
+          "random_completeness_max": 0.9997917013338274,
+          "random_neuron_completeness_max": 0.29175722199301546,
+          "random_live_val_acc_mean": 0.548859932422638,
+          "random_live_faithfulness_mean": 0.6345378976788696,
+          "random_live_completeness_mean": 0.9996640432158084,
+          "random_live_neuron_completeness_mean": 0.6330579165861638,
+          "random_live_val_acc_max": 0.7830610871315002,
+          "random_live_faithfulness_max": 0.7067673998104446,
+          "random_live_completeness_max": 1.000260927952491,
+          "random_live_neuron_completeness_max": 0.7052873816307522,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 144,
+          "parameter_share": 0.5211438755670771,
+          "val_acc": 0.9965316653251648,
+          "faithfulness": 0.8225149287925038,
+          "completeness": 1.0000509287891979,
+          "rest_val_acc": 0.009174312464892864,
+          "neuron_completeness": 0.8193005043567348,
+          "neurons_removed_val_acc": 0.058626092970371246,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.10980420902371407,
+          "random_faithfulness_mean": 0.28303346964742393,
+          "random_completeness_mean": 1.0005152888626734,
+          "random_neuron_completeness_mean": 0.27981905494516324,
+          "random_val_acc_max": 0.17308123409748077,
+          "random_faithfulness_max": 0.347641008291596,
+          "random_completeness_max": 1.0010984608909772,
+          "random_neuron_completeness_max": 0.34442658385582714,
+          "random_live_val_acc_mean": 0.4330968987941742,
+          "random_live_faithfulness_mean": 0.5530367624112291,
+          "random_live_completeness_mean": 1.000279699002572,
+          "random_live_neuron_completeness_mean": 0.5498223502118705,
+          "random_live_val_acc_max": 0.6396285891532898,
+          "random_live_faithfulness_max": 0.6127236208185936,
+          "random_live_completeness_max": 1.0006740998134098,
+          "random_live_neuron_completeness_max": 0.609509224192848,
+          "supported": false
+        }
+      ]
+    },
+    "ablation/zero": {
+      "supported_in_every_seed": false,
+      "n_supported": 0,
+      "across_seeds": {
+        "n_heads": {
+          "mean": 4,
+          "min": 4,
+          "max": 4,
+          "sd": 0.0
+        },
+        "n_neurons": {
+          "mean": 123.2,
+          "min": 64,
+          "max": 160,
+          "sd": 37.7783006499763
+        },
+        "parameter_share": {
+          "mean": 0.49407809462086844,
+          "min": 0.4170447180816591,
+          "max": 0.5419637070641607,
+          "sd": 0.04915861586116693
+        },
+        "val_acc": {
+          "mean": 0.9967330574989319,
+          "min": 0.9914969801902771,
+          "max": 0.9997762441635132,
+          "sd": 0.003247851212482287
+        },
+        "faithfulness": {
+          "mean": 0.9266367158904975,
+          "min": 0.8450529893702119,
+          "max": 0.9648236523925174,
+          "sd": 0.05151730566603846
+        },
+        "completeness": {
+          "mean": 0.9999974205989984,
+          "min": 0.9999448154879942,
+          "max": 1.0000342586329725,
+          "sd": 4.0282729081534496e-05
+        },
+        "rest_val_acc": {
+          "mean": 0.008637279085814954,
+          "min": 0.008167375810444355,
+          "max": 0.009062429890036583,
+          "sd": 0.0003659748857001361
+        },
+        "neuron_completeness": {
+          "mean": 0.9248919019133027,
+          "min": 0.8418424165694853,
+          "max": 0.9624576565948462,
+          "sd": 0.05221705189032424
+        },
+        "neurons_removed_val_acc": {
+          "mean": 0.04616245329380035,
+          "min": 0.023607071489095688,
+          "max": 0.11367196589708328,
+          "sd": 0.03814749684538983
+        },
+        "n_random_beaten_on_accuracy": {
+          "mean": 100,
+          "min": 100,
+          "max": 100,
+          "sd": 0.0
+        },
+        "n_random_live_beaten_on_accuracy": {
+          "mean": 99,
+          "min": 97,
+          "max": 100,
+          "sd": 1.4142135623730951
+        },
+        "random_val_acc_mean": {
+          "mean": 0.15669053754396736,
+          "min": 0.036970240203663705,
+          "max": 0.2720407298207283,
+          "sd": 0.09762752334539206
+        },
+        "random_faithfulness_mean": {
+          "mean": 0.24104405653697059,
+          "min": 0.12676785579209787,
+          "max": 0.3118474426933716,
+          "sd": 0.0730474495985957
+        },
+        "random_completeness_mean": {
+          "mean": 1.0000287995927317,
+          "min": 0.9997670107453811,
+          "max": 1.000128307160221,
+          "sd": 0.00015493605138996015
+        },
+        "random_neuron_completeness_mean": {
+          "mean": 0.23929922825684471,
+          "min": 0.12528079458801655,
+          "max": 0.3094814284520778,
+          "sd": 0.07246210707401701
+        },
+        "random_val_acc_max": {
+          "mean": 0.341015899181366,
+          "min": 0.14746028184890747,
+          "max": 0.5161110162734985,
+          "sd": 0.16613776251831688
+        },
+        "random_faithfulness_max": {
+          "mean": 0.3397399045551903,
+          "min": 0.24802910940913153,
+          "max": 0.412800898744443,
+          "sd": 0.061903402352848635
+        },
+        "random_completeness_max": {
+          "mean": 1.0001121795160595,
+          "min": 0.9998603192610779,
+          "max": 1.0002513997021378,
+          "sd": 0.0001571993529520029
+        },
+        "random_neuron_completeness_max": {
+          "mean": 0.33799509374842246,
+          "min": 0.24654203793797358,
+          "max": 0.4104349197137013,
+          "sd": 0.061341070930743036
+        },
+        "random_live_val_acc_mean": {
+          "mean": 0.7713971925973893,
+          "min": 0.6771335968375206,
+          "max": 0.9153602731227874,
+          "sd": 0.12519567476939808
+        },
+        "random_live_faithfulness_mean": {
+          "mean": 0.7369612535532958,
+          "min": 0.5914301579238821,
+          "max": 0.8397411926266087,
+          "sd": 0.09529510544025148
+        },
+        "random_live_completeness_mean": {
+          "mean": 1.0000131463606274,
+          "min": 0.9999559290649529,
+          "max": 1.0000442704101251,
+          "sd": 3.5803743877416156e-05
+        },
+        "random_live_neuron_completeness_mean": {
+          "mean": 0.7352164249140639,
+          "min": 0.5882195956966209,
+          "max": 0.8395477903219758,
+          "sd": 0.09615302110351924
+        },
+        "random_live_val_acc_max": {
+          "mean": 0.9739315390586853,
+          "min": 0.9271649122238159,
+          "max": 0.9993287324905396,
+          "sd": 0.0334759748168387
+        },
+        "random_live_faithfulness_max": {
+          "mean": 0.8018492844984596,
+          "min": 0.6513030306252875,
+          "max": 0.8796660926911606,
+          "sd": 0.08927035203208039
+        },
+        "random_live_completeness_max": {
+          "mean": 1.0001072966265752,
+          "min": 1.000024265804908,
+          "max": 1.0001924063050915,
+          "sd": 6.115967043660063e-05
+        },
+        "random_live_neuron_completeness_max": {
+          "mean": 0.800104456803397,
+          "min": 0.6480924021747436,
+          "max": 0.8794727266389493,
+          "sd": 0.0901476717896952
+        }
+      },
+      "per_seed": [
+        {
+          "n_heads": 4,
+          "n_neurons": 64,
+          "parameter_share": 0.4170447180816591,
+          "val_acc": 0.9914969801902771,
+          "faithfulness": 0.9062222742772159,
+          "completeness": 0.9999639296460372,
+          "rest_val_acc": 0.009062429890036583,
+          "neuron_completeness": 0.9047352774757059,
+          "neurons_removed_val_acc": 0.026292236521840096,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.036970240203663705,
+          "random_faithfulness_mean": 0.12676785579209787,
+          "random_completeness_mean": 1.000117737917638,
+          "random_neuron_completeness_mean": 0.12528079458801655,
+          "random_val_acc_max": 0.14746028184890747,
+          "random_faithfulness_max": 0.24802910940913153,
+          "random_completeness_max": 1.0002513997021378,
+          "random_neuron_completeness_max": 0.24654203793797358,
+          "random_live_val_acc_mean": 0.6771335968375206,
+          "random_live_faithfulness_mean": 0.7226648499118687,
+          "random_live_completeness_mean": 1.0000286761576966,
+          "random_live_neuron_completeness_mean": 0.7211777749944197,
+          "random_live_val_acc_max": 0.9271649122238159,
+          "random_live_faithfulness_max": 0.8097342930622907,
+          "random_live_completeness_max": 1.0001924063050915,
+          "random_live_neuron_completeness_max": 0.8082472445664091,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 120,
+          "parameter_share": 0.4899141283214517,
+          "val_acc": 0.9980980157852173,
+          "faithfulness": 0.9535775299752579,
+          "completeness": 0.9999448154879942,
+          "rest_val_acc": 0.008503020741045475,
+          "neuron_completeness": 0.9533841773003239,
+          "neurons_removed_val_acc": 0.028865518048405647,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 97,
+          "random_val_acc_mean": 0.12947975177317858,
+          "random_faithfulness_mean": 0.2303496231242174,
+          "random_completeness_mean": 0.9997670107453811,
+          "random_neuron_completeness_mean": 0.2301562063721249,
+          "random_val_acc_max": 0.3334079384803772,
+          "random_faithfulness_max": 0.3152291576759335,
+          "random_completeness_max": 0.9998603192610779,
+          "random_neuron_completeness_max": 0.3150357916237222,
+          "random_live_val_acc_mean": 0.9153602731227874,
+          "random_live_faithfulness_mean": 0.8397411926266087,
+          "random_live_completeness_mean": 0.9999559290649529,
+          "random_live_neuron_completeness_mean": 0.8395477903219758,
+          "random_live_val_acc_max": 0.9993287324905396,
+          "random_live_faithfulness_max": 0.8796660926911606,
+          "random_live_completeness_max": 1.000024265804908,
+          "random_live_neuron_completeness_max": 0.8794727266389493,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 160,
+          "parameter_share": 0.5419637070641607,
+          "val_acc": 0.9984336495399475,
+          "faithfulness": 0.9648236523925174,
+          "completeness": 1.0000342586329725,
+          "rest_val_acc": 0.008167375810444355,
+          "neuron_completeness": 0.9624576565948462,
+          "neurons_removed_val_acc": 0.03837547451257706,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 98,
+          "random_val_acc_mean": 0.2404766210913658,
+          "random_faithfulness_mean": 0.3118474426933716,
+          "random_completeness_mean": 1.000128307160221,
+          "random_neuron_completeness_mean": 0.3094814284520778,
+          "random_val_acc_max": 0.4987693130970001,
+          "random_faithfulness_max": 0.412800898744443,
+          "random_completeness_max": 1.000196662212436,
+          "random_neuron_completeness_max": 0.4104349197137013,
+          "random_live_val_acc_mean": 0.901475738286972,
+          "random_live_faithfulness_mean": 0.8025661177323508,
+          "random_live_completeness_mean": 1.0000355765413156,
+          "random_live_neuron_completeness_mean": 0.8002000959459385,
+          "random_live_val_acc_max": 0.9988812208175659,
+          "random_live_faithfulness_max": 0.8565490583831884,
+          "random_live_completeness_max": 1.0001221373284477,
+          "random_live_neuron_completeness_max": 0.8541830290516579,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 120,
+          "parameter_share": 0.4899141283214517,
+          "val_acc": 0.9958603978157043,
+          "faithfulness": 0.9635071334372841,
+          "completeness": 1.000018072560524,
+          "rest_val_acc": 0.008950548246502876,
+          "neuron_completeness": 0.9620399816261525,
+          "neurons_removed_val_acc": 0.023607071489095688,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.10448534483090043,
+          "random_faithfulness_mean": 0.23905764665809026,
+          "random_completeness_mean": 1.0001245724379537,
+          "random_neuron_completeness_mean": 0.2375905598213142,
+          "random_val_acc_max": 0.2093309462070465,
+          "random_faithfulness_max": 0.35646461898657383,
+          "random_completeness_max": 1.000191438541468,
+          "random_neuron_completeness_max": 0.35499752648266325,
+          "random_live_val_acc_mean": 0.6800358122587205,
+          "random_live_faithfulness_mean": 0.7284039495717688,
+          "random_live_completeness_mean": 1.0000442704101251,
+          "random_live_neuron_completeness_mean": 0.7269368676113647,
+          "random_live_val_acc_max": 0.9947415590286255,
+          "random_live_faithfulness_max": 0.8119939477303707,
+          "random_live_completeness_max": 1.0001140168383547,
+          "random_live_neuron_completeness_max": 0.8105268815852251,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 152,
+          "parameter_share": 0.531553791315619,
+          "val_acc": 0.9997762441635132,
+          "faithfulness": 0.8450529893702119,
+          "completeness": 1.0000260266674643,
+          "rest_val_acc": 0.008503020741045475,
+          "neuron_completeness": 0.8418424165694853,
+          "neurons_removed_val_acc": 0.11367196589708328,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.2720407298207283,
+          "random_faithfulness_mean": 0.2971977144170758,
+          "random_completeness_mean": 1.0000063697024644,
+          "random_neuron_completeness_mean": 0.2939871520506901,
+          "random_val_acc_max": 0.5161110162734985,
+          "random_faithfulness_max": 0.3661757379598698,
+          "random_completeness_max": 1.0000610778631778,
+          "random_neuron_completeness_max": 0.36296519298405194,
+          "random_live_val_acc_mean": 0.6829805424809456,
+          "random_live_faithfulness_mean": 0.5914301579238821,
+          "random_live_completeness_mean": 1.000001279629047,
+          "random_live_neuron_completeness_mean": 0.5882195956966209,
+          "random_live_val_acc_max": 0.9495412707328796,
+          "random_live_faithfulness_max": 0.6513030306252875,
+          "random_live_completeness_max": 1.0000836568560738,
+          "random_live_neuron_completeness_max": 0.6480924021747436,
+          "supported": false
+        }
+      ]
+    },
+    "ablation/mean": {
+      "supported_in_every_seed": false,
+      "n_supported": 0,
+      "across_seeds": {
+        "n_heads": {
+          "mean": 4,
+          "min": 4,
+          "max": 4,
+          "sd": 0.0
+        },
+        "n_neurons": {
+          "mean": 105.6,
+          "min": 64,
+          "max": 136,
+          "sd": 26.773120849090418
+        },
+        "parameter_share": {
+          "mean": 0.47117627997407646,
+          "min": 0.4170447180816591,
+          "max": 0.5107339598185353,
+          "sd": 0.034838241545569894
+        },
+        "val_acc": {
+          "mean": 0.9944730520248413,
+          "min": 0.9889237284660339,
+          "max": 1.0,
+          "sd": 0.004829485380954112
+        },
+        "faithfulness": {
+          "mean": 0.8858512887167241,
+          "min": 0.7996208275924371,
+          "max": 0.9301622055502755,
+          "sd": 0.050126297935951886
+        },
+        "completeness": {
+          "mean": 0.9999822554438865,
+          "min": 0.99949794221268,
+          "max": 1.000179956977889,
+          "sd": 0.000274386569010508
+        },
+        "rest_val_acc": {
+          "mean": 0.008883419260382653,
+          "min": 0.008167375810444355,
+          "max": 0.009509957395493984,
+          "sd": 0.000551521796816901
+        },
+        "neuron_completeness": {
+          "mean": 0.8841022169879306,
+          "min": 0.7964063892516566,
+          "max": 0.9286821544920488,
+          "sd": 0.05089582571930062
+        },
+        "neurons_removed_val_acc": {
+          "mean": 0.04318639561533928,
+          "min": 0.017789214849472046,
+          "max": 0.06220630928874016,
+          "sd": 0.01690175216575333
+        },
+        "n_random_beaten_on_accuracy": {
+          "mean": 100,
+          "min": 100,
+          "max": 100,
+          "sd": 0.0
+        },
+        "n_random_live_beaten_on_accuracy": {
+          "mean": 100,
+          "min": 100,
+          "max": 100,
+          "sd": 0.0
+        },
+        "random_val_acc_mean": {
+          "mean": 0.0748802876099944,
+          "min": 0.03904005441814661,
+          "max": 0.1219691227003932,
+          "sd": 0.035719393064802464
+        },
+        "random_faithfulness_mean": {
+          "mean": 0.20742198228133563,
+          "min": 0.12084883738999345,
+          "max": 0.2708724363253664,
+          "sd": 0.05613126878028759
+        },
+        "random_completeness_mean": {
+          "mean": 0.9999971860979079,
+          "min": 0.9992477805556053,
+          "max": 1.0004914215129856,
+          "sd": 0.000484171524495509
+        },
+        "random_neuron_completeness_mean": {
+          "mean": 0.2056729064877893,
+          "min": 0.11936270930222417,
+          "max": 0.26765802259645655,
+          "sd": 0.05549202518916158
+        },
+        "random_val_acc_max": {
+          "mean": 0.15345715284347533,
+          "min": 0.07451331615447998,
+          "max": 0.255426287651062,
+          "sd": 0.06894154463241853
+        },
+        "random_faithfulness_max": {
+          "mean": 0.3074315729104152,
+          "min": 0.217808991477438,
+          "max": 0.3754830157236549,
+          "sd": 0.061567129640314106
+        },
+        "random_completeness_max": {
+          "mean": 1.000513428912326,
+          "min": 0.999798745765291,
+          "max": 1.0010249072382456,
+          "sd": 0.0005106458085375052
+        },
+        "random_neuron_completeness_max": {
+          "mean": 0.3056824857546271,
+          "min": 0.21632285560381148,
+          "max": 0.3731140018169554,
+          "sd": 0.060903370593513494
+        },
+        "random_live_val_acc_mean": {
+          "mean": 0.6580105276703835,
+          "min": 0.3740657940506935,
+          "max": 0.8352069947123527,
+          "sd": 0.1964737446890997
+        },
+        "random_live_faithfulness_mean": {
+          "mean": 0.6405793792100182,
+          "min": 0.5259939627516725,
+          "max": 0.724600218575697,
+          "sd": 0.08378389536257923
+        },
+        "random_live_completeness_mean": {
+          "mean": 1.0000045730794147,
+          "min": 0.9996688351090914,
+          "max": 1.0003393461474774,
+          "sd": 0.0002467195943460864
+        },
+        "random_live_neuron_completeness_mean": {
+          "mean": 0.6388303053723159,
+          "min": 0.5227795583391205,
+          "max": 0.7244043756636007,
+          "sd": 0.08480938962152985
+        },
+        "random_live_val_acc_max": {
+          "mean": 0.8378832101821899,
+          "min": 0.561758816242218,
+          "max": 0.9916088581085205,
+          "sd": 0.17828675155752172
+        },
+        "random_live_faithfulness_max": {
+          "mean": 0.7119819347864973,
+          "min": 0.5899146182901921,
+          "max": 0.7876515562127357,
+          "sd": 0.0793618984848741
+        },
+        "random_live_completeness_max": {
+          "mean": 1.0006777054135028,
+          "min": 1.000401657501243,
+          "max": 1.0011483664957936,
+          "sd": 0.0003432906091522814
+        },
+        "random_live_neuron_completeness_max": {
+          "mean": 0.7102328453099568,
+          "min": 0.5867001660443998,
+          "max": 0.7874557133006396,
+          "sd": 0.0803847743509948
+        }
+      },
+      "per_seed": [
+        {
+          "n_heads": 4,
+          "n_neurons": 64,
+          "parameter_share": 0.4170447180816591,
+          "val_acc": 1.0,
+          "faithfulness": 0.9064308890746585,
+          "completeness": 1.000179956977889,
+          "rest_val_acc": 0.008167375810444355,
+          "neuron_completeness": 0.9049448164072532,
+          "neurons_removed_val_acc": 0.05403893440961838,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.048347505554556844,
+          "random_faithfulness_mean": 0.12084883738999345,
+          "random_completeness_mean": 1.0002860900934543,
+          "random_neuron_completeness_mean": 0.11936270930222417,
+          "random_val_acc_max": 0.16703960299491882,
+          "random_faithfulness_max": 0.217808991477438,
+          "random_completeness_max": 1.0010249072382456,
+          "random_neuron_completeness_max": 0.21632285560381148,
+          "random_live_val_acc_mean": 0.8352069947123527,
+          "random_live_faithfulness_mean": 0.7187737469054273,
+          "random_live_completeness_mean": 1.00006989976433,
+          "random_live_neuron_completeness_mean": 0.7172876114914825,
+          "random_live_val_acc_max": 0.9916088581085205,
+          "random_live_faithfulness_max": 0.7771838658566164,
+          "random_live_completeness_max": 1.0011483664957936,
+          "random_live_neuron_completeness_max": 0.7756977529670702,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 104,
+          "parameter_share": 0.4690942968243681,
+          "val_acc": 0.9960841536521912,
+          "faithfulness": 0.8961921343408705,
+          "completeness": 1.0000724782126826,
+          "rest_val_acc": 0.008950548246502876,
+          "neuron_completeness": 0.8959963516700145,
+          "neurons_removed_val_acc": 0.042962633073329926,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.06276348281651735,
+          "random_faithfulness_mean": 0.20190740739264734,
+          "random_completeness_mean": 1.0001348773123508,
+          "random_neuron_completeness_mean": 0.20171156073220725,
+          "random_val_acc_max": 0.10751846432685852,
+          "random_faithfulness_max": 0.28693833606371855,
+          "random_completeness_max": 1.0004330537766386,
+          "random_neuron_completeness_max": 0.2867424663777378,
+          "random_live_val_acc_mean": 0.7931371784210205,
+          "random_live_faithfulness_mean": 0.724600218575697,
+          "random_live_completeness_mean": 1.0000509747746607,
+          "random_live_neuron_completeness_mean": 0.7244043756636007,
+          "random_live_val_acc_max": 0.9507719874382019,
+          "random_live_faithfulness_max": 0.7876515562127357,
+          "random_live_completeness_max": 1.000401657501243,
+          "random_live_neuron_completeness_max": 0.7874557133006396,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 120,
+          "parameter_share": 0.4899141283214517,
+          "val_acc": 0.9899306297302246,
+          "faithfulness": 0.8968503870253791,
+          "completeness": 1.0000740350450792,
+          "rest_val_acc": 0.009286194108426571,
+          "neuron_completeness": 0.8944813731186797,
+          "neurons_removed_val_acc": 0.03893488645553589,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.1219691227003932,
+          "random_faithfulness_mean": 0.23965081858408857,
+          "random_completeness_mean": 0.9998257610151434,
+          "random_neuron_completeness_mean": 0.23728182128548245,
+          "random_val_acc_max": 0.255426287651062,
+          "random_faithfulness_max": 0.3754830157236549,
+          "random_completeness_max": 1.0003205656895031,
+          "random_neuron_completeness_max": 0.3731140018169554,
+          "random_live_val_acc_mean": 0.752731049656868,
+          "random_live_faithfulness_mean": 0.5988621410431251,
+          "random_live_completeness_mean": 0.9998938096015145,
+          "random_live_neuron_completeness_mean": 0.5964931435767604,
+          "random_live_val_acc_max": 0.9277243614196777,
+          "random_live_faithfulness_max": 0.6942482232999565,
+          "random_live_completeness_max": 1.0004451490137216,
+          "random_live_neuron_completeness_max": 0.6918791758415535,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 104,
+          "parameter_share": 0.4690942968243681,
+          "val_acc": 0.9974267482757568,
+          "faithfulness": 0.9301622055502755,
+          "completeness": 0.99949794221268,
+          "rest_val_acc": 0.008503020741045475,
+          "neuron_completeness": 0.9286821544920488,
+          "neurons_removed_val_acc": 0.017789214849472046,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.03904005441814661,
+          "random_faithfulness_mean": 0.2038304117145823,
+          "random_completeness_mean": 0.9992477805556053,
+          "random_neuron_completeness_mean": 0.20235041852257601,
+          "random_val_acc_max": 0.07451331615447998,
+          "random_faithfulness_max": 0.304028527487702,
+          "random_completeness_max": 0.999798745765291,
+          "random_neuron_completeness_max": 0.30254853561083705,
+          "random_live_val_acc_mean": 0.5349116215109825,
+          "random_live_faithfulness_mean": 0.6346668267741692,
+          "random_live_completeness_mean": 0.9996688351090914,
+          "random_live_neuron_completeness_mean": 0.6331868377906154,
+          "random_live_val_acc_max": 0.7575520277023315,
+          "random_live_faithfulness_max": 0.710911410272986,
+          "random_live_completeness_max": 1.0004528870145732,
+          "random_live_neuron_completeness_max": 0.709431418396121,
+          "supported": false
+        },
+        {
+          "n_heads": 4,
+          "n_neurons": 136,
+          "parameter_share": 0.5107339598185353,
+          "val_acc": 0.9889237284660339,
+          "faithfulness": 0.7996208275924371,
+          "completeness": 1.0000868647711016,
+          "rest_val_acc": 0.009509957395493984,
+          "neuron_completeness": 0.7964063892516566,
+          "neurons_removed_val_acc": 0.06220630928874016,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.10228127256035804,
+          "random_faithfulness_mean": 0.2708724363253664,
+          "random_completeness_mean": 1.0004914215129856,
+          "random_neuron_completeness_mean": 0.26765802259645655,
+          "random_val_acc_max": 0.16278809309005737,
+          "random_faithfulness_max": 0.3528989937995624,
+          "random_completeness_max": 1.000989872091952,
+          "random_neuron_completeness_max": 0.34968456936379355,
+          "random_live_val_acc_mean": 0.3740657940506935,
+          "random_live_faithfulness_mean": 0.5259939627516725,
+          "random_live_completeness_mean": 1.0003393461474774,
+          "random_live_neuron_completeness_mean": 0.5227795583391205,
+          "random_live_val_acc_max": 0.561758816242218,
+          "random_live_faithfulness_max": 0.5899146182901921,
+          "random_live_completeness_max": 1.0009404670421818,
+          "random_live_neuron_completeness_max": 0.5867001660443998,
+          "supported": false
+        }
+      ]
+    }
+  },
+  "old_claim_2_heads_15_neurons": {
+    "patching/zero": {
+      "supported_in_every_seed": false,
+      "n_supported": 0,
+      "across_seeds": {
+        "n_heads": {
+          "mean": 2,
+          "min": 2,
+          "max": 2,
+          "sd": 0.0
+        },
+        "n_neurons": {
+          "mean": 15,
+          "min": 15,
+          "max": 15,
+          "sd": 0.0
+        },
+        "parameter_share": {
+          "mean": 0.18640128807517822,
+          "min": 0.18640128807517822,
+          "max": 0.18640128807517822,
+          "sd": 0.0
+        },
+        "val_acc": {
+          "mean": 0.02228686548769474,
+          "min": 0.010964421555399895,
+          "max": 0.03177444636821747,
+          "sd": 0.008228223930479058
+        },
+        "faithfulness": {
+          "mean": 0.16504632555431079,
+          "min": 0.09246619483026486,
+          "max": 0.26363401022803534,
+          "sd": 0.06180408206231705
+        },
+        "completeness": {
+          "mean": 0.7216221604171159,
+          "min": 0.6497357269287388,
+          "max": 0.7875623276202175,
+          "sd": 0.05634298666117612
+        },
+        "rest_val_acc": {
+          "mean": 0.07070933133363724,
+          "min": 0.05627657100558281,
+          "max": 0.08659655600786209,
+          "sd": 0.012315392667410031
+        },
+        "neuron_completeness": {
+          "mean": 0.2462317596977492,
+          "min": 0.18579403826314211,
+          "max": 0.29955330647427303,
+          "sd": 0.04697512356662827
+        },
+        "neurons_removed_val_acc": {
+          "mean": 0.5231147885322571,
+          "min": 0.34929513931274414,
+          "max": 0.7035130858421326,
+          "sd": 0.12740434062277392
+        },
+        "n_random_beaten_on_accuracy": {
+          "mean": 76.8,
+          "min": 27,
+          "max": 100,
+          "sd": 32.583738275403576
+        },
+        "n_random_live_beaten_on_accuracy": {
+          "mean": 44.2,
+          "min": 7,
+          "max": 87,
+          "sd": 33.29714702493293
+        },
+        "random_val_acc_mean": {
+          "mean": 0.01469322019815445,
+          "min": 0.012112329564988613,
+          "max": 0.017944730632007123,
+          "sd": 0.002211770616206295
+        },
+        "random_faithfulness_mean": {
+          "mean": 0.011501190759491652,
+          "min": 0.01068368770438785,
+          "max": 0.013407622603273899,
+          "sd": 0.001155243513729607
+        },
+        "random_completeness_mean": {
+          "mean": 0.6676060384220736,
+          "min": 0.6470241399863725,
+          "max": 0.6934939036955909,
+          "sd": 0.018645071169005798
+        },
+        "random_neuron_completeness_mean": {
+          "mean": 0.02988939865132789,
+          "min": 0.028529222163778845,
+          "max": 0.03078233415663672,
+          "sd": 0.0010331104588244097
+        },
+        "random_val_acc_max": {
+          "mean": 0.029156411066651344,
+          "min": 0.018124859780073166,
+          "max": 0.03624971956014633,
+          "sd": 0.007466217235362633
+        },
+        "random_faithfulness_max": {
+          "mean": 0.046201375457963205,
+          "min": 0.03262970196461745,
+          "max": 0.05532736096230878,
+          "sd": 0.008820817223535329
+        },
+        "random_completeness_max": {
+          "mean": 0.7658144379437732,
+          "min": 0.7287416812469607,
+          "max": 0.8043250892005823,
+          "sd": 0.031149493619347223
+        },
+        "random_neuron_completeness_max": {
+          "mean": 0.07282164378918357,
+          "min": 0.06622472949311331,
+          "max": 0.07811520417334106,
+          "sd": 0.005037588708871285
+        },
+        "random_live_val_acc_mean": {
+          "mean": 0.02418684308975935,
+          "min": 0.019319758648052812,
+          "max": 0.02831394091248512,
+          "sd": 0.003955958909211773
+        },
+        "random_live_faithfulness_mean": {
+          "mean": 0.03705499564315026,
+          "min": 0.020913746406692253,
+          "max": 0.06403475994981322,
+          "sd": 0.01630679663378376
+        },
+        "random_live_completeness_mean": {
+          "mean": 0.6853692191981807,
+          "min": 0.6633390578164143,
+          "max": 0.6985905240112354,
+          "sd": 0.01661850589257434
+        },
+        "random_live_neuron_completeness_mean": {
+          "mean": 0.0992223716428848,
+          "min": 0.05842813443828706,
+          "max": 0.16856939994906026,
+          "sd": 0.04219193867690895
+        },
+        "random_live_val_acc_max": {
+          "mean": 0.05193555802106857,
+          "min": 0.03457149490714073,
+          "max": 0.06925486773252487,
+          "sd": 0.013942067900395174
+        },
+        "random_live_faithfulness_max": {
+          "mean": 0.09914203327048712,
+          "min": 0.062228616171171834,
+          "max": 0.135952070090697,
+          "sd": 0.0280177291885336
+        },
+        "random_live_completeness_max": {
+          "mean": 0.7923666570020573,
+          "min": 0.7538327710054575,
+          "max": 0.8517878859513086,
+          "sd": 0.03839171001373556
+        },
+        "random_live_neuron_completeness_max": {
+          "mean": 0.14749627004447582,
+          "min": 0.08559732129549802,
+          "max": 0.24141170469321993,
+          "sd": 0.057230929956600146
+        }
+      },
+      "per_seed": [
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.03177444636821747,
+          "faithfulness": 0.1523354524213417,
+          "completeness": 0.7875623276202175,
+          "rest_val_acc": 0.08659655600786209,
+          "neuron_completeness": 0.29955330647427303,
+          "neurons_removed_val_acc": 0.34929513931274414,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 70,
+          "random_val_acc_mean": 0.012112329564988613,
+          "random_faithfulness_mean": 0.0117911705342483,
+          "random_completeness_mean": 0.6538413421975493,
+          "random_neuron_completeness_mean": 0.028529222163778845,
+          "random_val_acc_max": 0.018124859780073166,
+          "random_faithfulness_max": 0.051791042582138465,
+          "random_completeness_max": 0.8043250892005823,
+          "random_neuron_completeness_max": 0.07811520417334106,
+          "random_live_val_acc_mean": 0.02823450490832329,
+          "random_live_faithfulness_mean": 0.06403475994981322,
+          "random_live_completeness_mean": 0.6985905240112354,
+          "random_live_neuron_completeness_mean": 0.16856939994906026,
+          "random_live_val_acc_max": 0.056388456374406815,
+          "random_live_faithfulness_max": 0.135952070090697,
+          "random_live_completeness_max": 0.8517878859513086,
+          "random_live_neuron_completeness_max": 0.24141170469321993,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.021481316536664963,
+          "faithfulness": 0.16295891360647696,
+          "completeness": 0.7626005644123239,
+          "rest_val_acc": 0.05627657100558281,
+          "neuron_completeness": 0.2196942770539796,
+          "neurons_removed_val_acc": 0.4913851022720337,
+          "n_random_beaten_on_accuracy": 97,
+          "n_random_live_beaten_on_accuracy": 23,
+          "random_val_acc_mean": 0.013953904919326306,
+          "random_faithfulness_mean": 0.01079206414897133,
+          "random_completeness_mean": 0.6470241399863725,
+          "random_neuron_completeness_mean": 0.03078233415663672,
+          "random_val_acc_max": 0.03624971956014633,
+          "random_faithfulness_max": 0.03262970196461745,
+          "random_completeness_max": 0.7560267027691333,
+          "random_neuron_completeness_max": 0.07767906719056172,
+          "random_live_val_acc_mean": 0.02831394091248512,
+          "random_live_faithfulness_mean": 0.038248292849802364,
+          "random_live_completeness_mean": 0.6715985465844372,
+          "random_live_neuron_completeness_mean": 0.10322592132192364,
+          "random_live_val_acc_max": 0.058290448039770126,
+          "random_live_faithfulness_max": 0.08632903296836786,
+          "random_live_completeness_max": 0.7730639497133377,
+          "random_live_neuron_completeness_max": 0.14531517015316764,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.028529873117804527,
+          "faithfulness": 0.26363401022803534,
+          "completeness": 0.7251952912019617,
+          "rest_val_acc": 0.07227567583322525,
+          "neuron_completeness": 0.28608271812146124,
+          "neurons_removed_val_acc": 0.5151040554046631,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 87,
+          "random_val_acc_mean": 0.015672410214319824,
+          "random_faithfulness_mean": 0.013407622603273899,
+          "random_completeness_mean": 0.665855574924766,
+          "random_neuron_completeness_mean": 0.030728286413860894,
+          "random_val_acc_max": 0.026292236521840096,
+          "random_faithfulness_max": 0.05532736096230878,
+          "random_completeness_max": 0.7287416812469607,
+          "random_neuron_completeness_max": 0.0712147165991649,
+          "random_live_val_acc_mean": 0.022640412086620928,
+          "random_live_faithfulness_mean": 0.030204630006118997,
+          "random_live_completeness_mean": 0.6633390578164143,
+          "random_live_neuron_completeness_mean": 0.07582126082332452,
+          "random_live_val_acc_max": 0.03457149490714073,
+          "random_live_faithfulness_max": 0.09625131981592237,
+          "random_live_completeness_max": 0.7538327710054575,
+          "random_live_neuron_completeness_max": 0.13279803936647827,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.010964421555399895,
+          "faithfulness": 0.15383705668543501,
+          "completeness": 0.6497357269287388,
+          "rest_val_acc": 0.07753412425518036,
+          "neuron_completeness": 0.24003445857589,
+          "neurons_removed_val_acc": 0.5562765598297119,
+          "n_random_beaten_on_accuracy": 27,
+          "n_random_live_beaten_on_accuracy": 7,
+          "random_val_acc_mean": 0.013782725660130382,
+          "random_faithfulness_mean": 0.01068368770438785,
+          "random_completeness_mean": 0.6778152313060888,
+          "random_neuron_completeness_mean": 0.02905201496319346,
+          "random_val_acc_max": 0.02942492812871933,
+          "random_faithfulness_max": 0.04319478012777086,
+          "random_completeness_max": 0.7488582841817473,
+          "random_neuron_completeness_max": 0.07087450148973684,
+          "random_live_val_acc_mean": 0.019319758648052812,
+          "random_live_faithfulness_mean": 0.03187354900332449,
+          "random_live_completeness_mean": 0.6967565738866334,
+          "random_live_neuron_completeness_mean": 0.09006714168182857,
+          "random_live_val_acc_max": 0.04117252305150032,
+          "random_live_faithfulness_max": 0.11494912730627657,
+          "random_live_completeness_max": 0.7756667823572261,
+          "random_live_neuron_completeness_max": 0.1323591147140153,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.01868426986038685,
+          "faithfulness": 0.09246619483026486,
+          "completeness": 0.6830168919223375,
+          "rest_val_acc": 0.06086372956633568,
+          "neuron_completeness": 0.18579403826314211,
+          "neurons_removed_val_acc": 0.7035130858421326,
+          "n_random_beaten_on_accuracy": 60,
+          "n_random_live_beaten_on_accuracy": 34,
+          "random_val_acc_mean": 0.017944730632007123,
+          "random_faithfulness_mean": 0.010831408806576877,
+          "random_completeness_mean": 0.6934939036955909,
+          "random_neuron_completeness_mean": 0.030355135559169525,
+          "random_val_acc_max": 0.0356903113424778,
+          "random_faithfulness_max": 0.04806399165298048,
+          "random_completeness_max": 0.7911204323204428,
+          "random_neuron_completeness_max": 0.06622472949311331,
+          "random_live_val_acc_mean": 0.0224255988933146,
+          "random_live_faithfulness_mean": 0.020913746406692253,
+          "random_live_completeness_mean": 0.6965613936921835,
+          "random_live_neuron_completeness_mean": 0.05842813443828706,
+          "random_live_val_acc_max": 0.06925486773252487,
+          "random_live_faithfulness_max": 0.062228616171171834,
+          "random_live_completeness_max": 0.8074818959829566,
+          "random_live_neuron_completeness_max": 0.08559732129549802,
+          "supported": false
+        }
+      ]
+    },
+    "patching/mean": {
+      "supported_in_every_seed": false,
+      "n_supported": 0,
+      "across_seeds": {
+        "n_heads": {
+          "mean": 2,
+          "min": 2,
+          "max": 2,
+          "sd": 0.0
+        },
+        "n_neurons": {
+          "mean": 15,
+          "min": 15,
+          "max": 15,
+          "sd": 0.0
+        },
+        "parameter_share": {
+          "mean": 0.18640128807517822,
+          "min": 0.18640128807517822,
+          "max": 0.18640128807517822,
+          "sd": 0.0
+        },
+        "val_acc": {
+          "mean": 0.024569255486130714,
+          "min": 0.011971358209848404,
+          "max": 0.03535466641187668,
+          "sd": 0.00914239774558759
+        },
+        "faithfulness": {
+          "mean": 0.16585691960851995,
+          "min": 0.0929729088625894,
+          "max": 0.26439513677180265,
+          "sd": 0.061861018431381073
+        },
+        "completeness": {
+          "mean": 0.7132837531792393,
+          "min": 0.6418308898424476,
+          "max": 0.7723454558793988,
+          "sd": 0.05187428246148023
+        },
+        "rest_val_acc": {
+          "mean": 0.07643768265843391,
+          "min": 0.05370328947901726,
+          "max": 0.08861042559146881,
+          "sd": 0.014260086435291437
+        },
+        "neuron_completeness": {
+          "mean": 0.24601053198063347,
+          "min": 0.18623794235865,
+          "max": 0.29917288092393857,
+          "sd": 0.046824381367303713
+        },
+        "neurons_removed_val_acc": {
+          "mean": 0.6794585108757019,
+          "min": 0.5184605121612549,
+          "max": 0.9099351167678833,
+          "sd": 0.14677873301744257
+        },
+        "n_random_beaten_on_accuracy": {
+          "mean": 87,
+          "min": 35,
+          "max": 100,
+          "sd": 29.068883707497267
+        },
+        "n_random_live_beaten_on_accuracy": {
+          "mean": 80.4,
+          "min": 11,
+          "max": 100,
+          "sd": 38.991024608235165
+        },
+        "random_val_acc_mean": {
+          "mean": 0.011289326650090515,
+          "min": 0.010237189671024681,
+          "max": 0.013413515519350766,
+          "sd": 0.0013103657035454866
+        },
+        "random_faithfulness_mean": {
+          "mean": 0.01186749672722961,
+          "min": 0.010782444718204965,
+          "max": 0.013871938891456128,
+          "sd": 0.0012230252382629402
+        },
+        "random_completeness_mean": {
+          "mean": 0.6323183735188158,
+          "min": 0.6162108172605352,
+          "max": 0.6614777048300483,
+          "sd": 0.018098317811262876
+        },
+        "random_neuron_completeness_mean": {
+          "mean": 0.029369214407970842,
+          "min": 0.028271375230057787,
+          "max": 0.03154212745052602,
+          "sd": 0.0013721647720436718
+        },
+        "random_val_acc_max": {
+          "mean": 0.01722980532795191,
+          "min": 0.012642649933695793,
+          "max": 0.022152606397867203,
+          "sd": 0.003808093890716995
+        },
+        "random_faithfulness_max": {
+          "mean": 0.04630366183349753,
+          "min": 0.041865481815488416,
+          "max": 0.05289918867243749,
+          "sd": 0.004148354863072441
+        },
+        "random_completeness_max": {
+          "mean": 0.7369162474021,
+          "min": 0.6863709141953314,
+          "max": 0.8016610759070821,
+          "sd": 0.04405097389414012
+        },
+        "random_neuron_completeness_max": {
+          "mean": 0.07520476206201629,
+          "min": 0.06864759669097154,
+          "max": 0.08836411531904309,
+          "sd": 0.008091502511660725
+        },
+        "random_live_val_acc_mean": {
+          "mean": 0.01581159119680524,
+          "min": 0.012190646855160595,
+          "max": 0.024993287567049265,
+          "sd": 0.005237335133399856
+        },
+        "random_live_faithfulness_mean": {
+          "mean": 0.038341418733995526,
+          "min": 0.02324796690346755,
+          "max": 0.0631244474738442,
+          "sd": 0.015430047595080952
+        },
+        "random_live_completeness_mean": {
+          "mean": 0.6572221567056243,
+          "min": 0.6450269805978714,
+          "max": 0.6810314266295734,
+          "sd": 0.014488347757250991
+        },
+        "random_live_neuron_completeness_mean": {
+          "mean": 0.09832924740959567,
+          "min": 0.0586979734647836,
+          "max": 0.16951123776544116,
+          "sd": 0.04335362974587195
+        },
+        "random_live_val_acc_max": {
+          "mean": 0.02906690612435341,
+          "min": 0.019355561584234238,
+          "max": 0.052808236330747604,
+          "sd": 0.013797895433727975
+        },
+        "random_live_faithfulness_max": {
+          "mean": 0.09005235164716456,
+          "min": 0.06433557200840731,
+          "max": 0.13597089775986582,
+          "sd": 0.027360038066629955
+        },
+        "random_live_completeness_max": {
+          "mean": 0.7609023485066349,
+          "min": 0.7165608523783031,
+          "max": 0.8403410423773292,
+          "sd": 0.0492590419621835
+        },
+        "random_live_neuron_completeness_max": {
+          "mean": 0.14365182213636113,
+          "min": 0.09404765910141133,
+          "max": 0.218587614956247,
+          "sd": 0.04594223682241189
+        }
+      },
+      "per_seed": [
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.03535466641187668,
+          "faithfulness": 0.1542777753083084,
+          "completeness": 0.7723454558793988,
+          "rest_val_acc": 0.0731707364320755,
+          "neuron_completeness": 0.29917288092393857,
+          "neurons_removed_val_acc": 0.6463415026664734,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 91,
+          "random_val_acc_mean": 0.011625643549486996,
+          "random_faithfulness_mean": 0.010782444718204965,
+          "random_completeness_mean": 0.6274544309166696,
+          "random_neuron_completeness_mean": 0.028301151442326894,
+          "random_val_acc_max": 0.01957932487130165,
+          "random_faithfulness_max": 0.045058594266436006,
+          "random_completeness_max": 0.8016610759070821,
+          "random_neuron_completeness_max": 0.07075088358763315,
+          "random_live_val_acc_mean": 0.024993287567049265,
+          "random_live_faithfulness_mean": 0.0631244474738442,
+          "random_live_completeness_mean": 0.6810314266295734,
+          "random_live_neuron_completeness_mean": 0.16951123776544116,
+          "random_live_val_acc_max": 0.052808236330747604,
+          "random_live_faithfulness_max": 0.13597089775986582,
+          "random_live_completeness_max": 0.8403410423773292,
+          "random_live_neuron_completeness_max": 0.218587614956247,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.02125755324959755,
+          "faithfulness": 0.1639258977202971,
+          "completeness": 0.750657873849538,
+          "rest_val_acc": 0.05370328947901726,
+          "neuron_completeness": 0.21899473932985103,
+          "neurons_removed_val_acc": 0.7131349444389343,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.010237189671024681,
+          "random_faithfulness_mean": 0.011196530496616872,
+          "random_completeness_mean": 0.6197598775194433,
+          "random_neuron_completeness_mean": 0.028884169956650045,
+          "random_val_acc_max": 0.012642649933695793,
+          "random_faithfulness_max": 0.041865481815488416,
+          "random_completeness_max": 0.7561898670927713,
+          "random_neuron_completeness_max": 0.07756426470733979,
+          "random_live_val_acc_mean": 0.013457149444147944,
+          "random_live_faithfulness_mean": 0.04054116851278686,
+          "random_live_completeness_mean": 0.6546755147637789,
+          "random_live_neuron_completeness_mean": 0.10336499508713289,
+          "random_live_val_acc_max": 0.019467443227767944,
+          "random_live_faithfulness_max": 0.0909540837944943,
+          "random_live_completeness_max": 0.7749006356381332,
+          "random_live_neuron_completeness_max": 0.14172659378517372,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.03132691979408264,
+          "faithfulness": 0.26439513677180265,
+          "completeness": 0.7159756403252846,
+          "rest_val_acc": 0.08861042559146881,
+          "neuron_completeness": 0.28601713434430165,
+          "neurons_removed_val_acc": 0.5184605121612549,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.010853658691048622,
+          "random_faithfulness_mean": 0.012135065172764596,
+          "random_completeness_mean": 0.6366890370673828,
+          "random_neuron_completeness_mean": 0.029847247960293463,
+          "random_val_acc_max": 0.017229804769158363,
+          "random_faithfulness_max": 0.04449277939713266,
+          "random_completeness_max": 0.7137170067398135,
+          "random_neuron_completeness_max": 0.08836411531904309,
+          "random_live_val_acc_mean": 0.013308346541598438,
+          "random_live_faithfulness_mean": 0.02822436220211545,
+          "random_live_completeness_mean": 0.6465057735159891,
+          "random_live_neuron_completeness_mean": 0.07039257741154518,
+          "random_live_val_acc_max": 0.02774669975042343,
+          "random_live_faithfulness_max": 0.08018220047418297,
+          "random_live_completeness_max": 0.7326127390736545,
+          "random_live_neuron_completeness_max": 0.13862597653960984,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.0229357797652483,
+          "faithfulness": 0.15371287937960212,
+          "completeness": 0.6418308898424476,
+          "rest_val_acc": 0.07876482605934143,
+          "neuron_completeness": 0.23962996294642613,
+          "neurons_removed_val_acc": 0.6094204783439636,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.010316625819541514,
+          "random_faithfulness_mean": 0.011351504357105491,
+          "random_completeness_mean": 0.6162108172605352,
+          "random_neuron_completeness_mean": 0.028271375230057787,
+          "random_val_acc_max": 0.01454464066773653,
+          "random_faithfulness_max": 0.05289918867243749,
+          "random_completeness_max": 0.6863709141953314,
+          "random_neuron_completeness_max": 0.0706969500050939,
+          "random_live_val_acc_mean": 0.012190646855160595,
+          "random_live_faithfulness_mean": 0.03656914857776358,
+          "random_live_completeness_mean": 0.6450269805978714,
+          "random_live_neuron_completeness_mean": 0.08967945331907552,
+          "random_live_val_acc_max": 0.019355561584234238,
+          "random_live_faithfulness_max": 0.0788190041988724,
+          "random_live_completeness_max": 0.7165608523783031,
+          "random_live_neuron_completeness_max": 0.1252712662993638,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.011971358209848404,
+          "faithfulness": 0.0929729088625894,
+          "completeness": 0.6856089059995277,
+          "rest_val_acc": 0.08793913573026657,
+          "neuron_completeness": 0.18623794235865,
+          "neurons_removed_val_acc": 0.9099351167678833,
+          "n_random_beaten_on_accuracy": 35,
+          "n_random_live_beaten_on_accuracy": 11,
+          "random_val_acc_mean": 0.013413515519350766,
+          "random_faithfulness_mean": 0.013871938891456128,
+          "random_completeness_mean": 0.6614777048300483,
+          "random_neuron_completeness_mean": 0.03154212745052602,
+          "random_val_acc_max": 0.022152606397867203,
+          "random_faithfulness_max": 0.047202265015993075,
+          "random_completeness_max": 0.7266423730755022,
+          "random_neuron_completeness_max": 0.06864759669097154,
+          "random_live_val_acc_mean": 0.015108525576069952,
+          "random_live_faithfulness_mean": 0.02324796690346755,
+          "random_live_completeness_mean": 0.6588710880209088,
+          "random_live_neuron_completeness_mean": 0.0586979734647836,
+          "random_live_val_acc_max": 0.025956589728593826,
+          "random_live_faithfulness_max": 0.06433557200840731,
+          "random_live_completeness_max": 0.7400964730657544,
+          "random_live_neuron_completeness_max": 0.09404765910141133,
+          "supported": false
+        }
+      ]
+    },
+    "ablation/zero": {
+      "supported_in_every_seed": false,
+      "n_supported": 0,
+      "across_seeds": {
+        "n_heads": {
+          "mean": 2,
+          "min": 2,
+          "max": 2,
+          "sd": 0.0
+        },
+        "n_neurons": {
+          "mean": 15,
+          "min": 15,
+          "max": 15,
+          "sd": 0.0
+        },
+        "parameter_share": {
+          "mean": 0.18640128807517822,
+          "min": 0.18640128807517822,
+          "max": 0.18640128807517822,
+          "sd": 0.0
+        },
+        "val_acc": {
+          "mean": 0.022644887305796148,
+          "min": 0.010516894049942493,
+          "max": 0.03412396460771561,
+          "sd": 0.009072300636293846
+        },
+        "faithfulness": {
+          "mean": 0.17569239806642042,
+          "min": 0.09246619483026486,
+          "max": 0.2751088106000541,
+          "sd": 0.06535779414999326
+        },
+        "completeness": {
+          "mean": 0.7303395462070508,
+          "min": 0.637491052627724,
+          "max": 0.8553664575478734,
+          "sd": 0.0834052792674403
+        },
+        "rest_val_acc": {
+          "mean": 0.06410830244421958,
+          "min": 0.048221077769994736,
+          "max": 0.08122622966766357,
+          "sd": 0.013362508044184172
+        },
+        "neuron_completeness": {
+          "mean": 0.24683499938016282,
+          "min": 0.18579403826314211,
+          "max": 0.3031278918604017,
+          "sd": 0.04775694336981759
+        },
+        "neurons_removed_val_acc": {
+          "mean": 0.491116589307785,
+          "min": 0.3487357497215271,
+          "max": 0.7035130858421326,
+          "sd": 0.13270480763882556
+        },
+        "n_random_beaten_on_accuracy": {
+          "mean": 74.8,
+          "min": 19,
+          "max": 100,
+          "sd": 35.15252480263687
+        },
+        "n_random_live_beaten_on_accuracy": {
+          "mean": 45,
+          "min": 2,
+          "max": 86,
+          "sd": 35.482389998420345
+        },
+        "random_val_acc_mean": {
+          "mean": 0.014848959745839238,
+          "min": 0.012208547974005342,
+          "max": 0.018649586299434303,
+          "sd": 0.0024751739432111474
+        },
+        "random_faithfulness_mean": {
+          "mean": 0.010636408955347926,
+          "min": 0.01010485693682349,
+          "max": 0.011015807120106911,
+          "sd": 0.0003999010039642808
+        },
+        "random_completeness_mean": {
+          "mean": 0.6622883822619605,
+          "min": 0.6327735941961279,
+          "max": 0.6987358150032257,
+          "sd": 0.02563461421967482
+        },
+        "random_neuron_completeness_mean": {
+          "mean": 0.028824144638343673,
+          "min": 0.027330406992811702,
+          "max": 0.030041440877987,
+          "sd": 0.000997749790746786
+        },
+        "random_val_acc_max": {
+          "mean": 0.02759006544947624,
+          "min": 0.020138733088970184,
+          "max": 0.031886328011751175,
+          "sd": 0.004870781678838139
+        },
+        "random_faithfulness_max": {
+          "mean": 0.034512700571108626,
+          "min": 0.02675995434931151,
+          "max": 0.0435516059207783,
+          "sd": 0.006813761683908997
+        },
+        "random_completeness_max": {
+          "mean": 0.7676351524970483,
+          "min": 0.7282173458247501,
+          "max": 0.8078500939404796,
+          "sd": 0.0333926703258021
+        },
+        "random_neuron_completeness_max": {
+          "mean": 0.07333329034065653,
+          "min": 0.06354741678237108,
+          "max": 0.08389789281997173,
+          "sd": 0.007569781507535035
+        },
+        "random_live_val_acc_mean": {
+          "mean": 0.02387760163471103,
+          "min": 0.019685612320899964,
+          "max": 0.028651824062690137,
+          "sd": 0.003654972422895068
+        },
+        "random_live_faithfulness_mean": {
+          "mean": 0.036542475588873795,
+          "min": 0.020476574126700658,
+          "max": 0.06596074921639636,
+          "sd": 0.01756850180771753
+        },
+        "random_live_completeness_mean": {
+          "mean": 0.6805684455540149,
+          "min": 0.6513598855669042,
+          "max": 0.7050629450543926,
+          "sd": 0.020257407180137126
+        },
+        "random_live_neuron_completeness_mean": {
+          "mean": 0.10014202878726793,
+          "min": 0.05793137523108079,
+          "max": 0.16931107770909623,
+          "sd": 0.04244902260580253
+        },
+        "random_live_val_acc_max": {
+          "mean": 0.04486462324857712,
+          "min": 0.03591407462954521,
+          "max": 0.06075184792280197,
+          "sd": 0.00984528587298647
+        },
+        "random_live_faithfulness_max": {
+          "mean": 0.08364014082782995,
+          "min": 0.06135015598003858,
+          "max": 0.1249564589756229,
+          "sd": 0.024278719786043523
+        },
+        "random_live_completeness_max": {
+          "mean": 0.7915764883156812,
+          "min": 0.7536258335604293,
+          "max": 0.8463909246252226,
+          "sd": 0.03527282381952862
+        },
+        "random_live_neuron_completeness_max": {
+          "mean": 0.14862600849485208,
+          "min": 0.0948373056618711,
+          "max": 0.22624747093593,
+          "sd": 0.04779343525804736
+        }
+      },
+      "per_seed": [
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.03412396460771561,
+          "faithfulness": 0.1813201534639757,
+          "completeness": 0.8553664575478734,
+          "rest_val_acc": 0.048221077769994736,
+          "neuron_completeness": 0.3031278918604017,
+          "neurons_removed_val_acc": 0.3487357497215271,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 77,
+          "random_val_acc_mean": 0.012208547974005342,
+          "random_faithfulness_mean": 0.011015807120106911,
+          "random_completeness_mean": 0.6327735941961279,
+          "random_neuron_completeness_mean": 0.028901333414597705,
+          "random_val_acc_max": 0.020138733088970184,
+          "random_faithfulness_max": 0.0435516059207783,
+          "random_completeness_max": 0.8078500939404796,
+          "random_neuron_completeness_max": 0.07373933305136149,
+          "random_live_val_acc_mean": 0.028651824062690137,
+          "random_live_faithfulness_mean": 0.06596074921639636,
+          "random_live_completeness_mean": 0.6912439326633998,
+          "random_live_neuron_completeness_mean": 0.16931107770909623,
+          "random_live_val_acc_max": 0.04609532281756401,
+          "random_live_faithfulness_max": 0.1249564589756229,
+          "random_live_completeness_max": 0.8463909246252226,
+          "random_live_neuron_completeness_max": 0.22624747093593,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.021481316536664963,
+          "faithfulness": 0.16295891360647696,
+          "completeness": 0.7626005644123239,
+          "rest_val_acc": 0.05627657100558281,
+          "neuron_completeness": 0.2196942770539796,
+          "neurons_removed_val_acc": 0.4913851022720337,
+          "n_random_beaten_on_accuracy": 94,
+          "n_random_live_beaten_on_accuracy": 26,
+          "random_val_acc_mean": 0.014165361616760493,
+          "random_faithfulness_mean": 0.010892851922651796,
+          "random_completeness_mean": 0.6455922637743092,
+          "random_neuron_completeness_mean": 0.029272445141067173,
+          "random_val_acc_max": 0.029313046485185623,
+          "random_faithfulness_max": 0.037298896823481566,
+          "random_completeness_max": 0.7513821923313287,
+          "random_neuron_completeness_max": 0.06950319631913071,
+          "random_live_val_acc_mean": 0.026622287379577756,
+          "random_live_faithfulness_mean": 0.03792611346498107,
+          "random_live_completeness_mean": 0.6722682223196997,
+          "random_live_neuron_completeness_mean": 0.10516592458573065,
+          "random_live_val_acc_max": 0.06075184792280197,
+          "random_live_faithfulness_max": 0.07259965897347517,
+          "random_live_completeness_max": 0.7775575243306219,
+          "random_live_neuron_completeness_max": 0.1438326467663601,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.02841799147427082,
+          "faithfulness": 0.2751088106000541,
+          "completeness": 0.7132227645249951,
+          "rest_val_acc": 0.07395390421152115,
+          "neuron_completeness": 0.2849486030038374,
+          "neurons_removed_val_acc": 0.4919445216655731,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 86,
+          "random_val_acc_mean": 0.015730588817968964,
+          "random_faithfulness_mean": 0.010317813998892639,
+          "random_completeness_mean": 0.6600086726042979,
+          "random_neuron_completeness_mean": 0.02857509676525478,
+          "random_val_acc_max": 0.025397181510925293,
+          "random_faithfulness_max": 0.02675995434931151,
+          "random_completeness_max": 0.7282173458247501,
+          "random_neuron_completeness_max": 0.08389789281997173,
+          "random_live_val_acc_mean": 0.022183934058994055,
+          "random_live_faithfulness_mean": 0.02863988647191061,
+          "random_live_completeness_mean": 0.6513598855669042,
+          "random_live_neuron_completeness_mean": 0.07690835342224532,
+          "random_live_val_acc_max": 0.03759230300784111,
+          "random_live_faithfulness_max": 0.07993376070361595,
+          "random_live_completeness_max": 0.7536258335604293,
+          "random_live_neuron_completeness_max": 0.14178102249713587,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.010516894049942493,
+          "faithfulness": 0.16660791783133055,
+          "completeness": 0.637491052627724,
+          "rest_val_acc": 0.08122622966766357,
+          "neuron_completeness": 0.24061018671945333,
+          "neurons_removed_val_acc": 0.4200044870376587,
+          "n_random_beaten_on_accuracy": 19,
+          "n_random_live_beaten_on_accuracy": 2,
+          "random_val_acc_mean": 0.013490714021027089,
+          "random_faithfulness_mean": 0.01010485693682349,
+          "random_completeness_mean": 0.6743315657318418,
+          "random_neuron_completeness_mean": 0.027330406992811702,
+          "random_val_acc_max": 0.031215038150548935,
+          "random_faithfulness_max": 0.028745063346681324,
+          "random_completeness_max": 0.7540830658482995,
+          "random_neuron_completeness_max": 0.07597861273044759,
+          "random_live_val_acc_mean": 0.019685612320899964,
+          "random_live_faithfulness_mean": 0.029709054664380265,
+          "random_live_completeness_mean": 0.7050629450543926,
+          "random_live_neuron_completeness_mean": 0.09139341298818661,
+          "random_live_val_acc_max": 0.03591407462954521,
+          "random_live_faithfulness_max": 0.07936066950639713,
+          "random_live_completeness_max": 0.7772848151423482,
+          "random_live_neuron_completeness_max": 0.13643159661296334,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.01868426986038685,
+          "faithfulness": 0.09246619483026486,
+          "completeness": 0.6830168919223375,
+          "rest_val_acc": 0.06086372956633568,
+          "neuron_completeness": 0.18579403826314211,
+          "neurons_removed_val_acc": 0.7035130858421326,
+          "n_random_beaten_on_accuracy": 61,
+          "n_random_live_beaten_on_accuracy": 34,
+          "random_val_acc_mean": 0.018649586299434303,
+          "random_faithfulness_mean": 0.010850714798264795,
+          "random_completeness_mean": 0.6987358150032257,
+          "random_neuron_completeness_mean": 0.030041440877987,
+          "random_val_acc_max": 0.031886328011751175,
+          "random_faithfulness_max": 0.03620798241529043,
+          "random_completeness_max": 0.7966430645403835,
+          "random_neuron_completeness_max": 0.06354741678237108,
+          "random_live_val_acc_mean": 0.022244350351393223,
+          "random_live_faithfulness_mean": 0.020476574126700658,
+          "random_live_completeness_mean": 0.682907242165678,
+          "random_live_neuron_completeness_mean": 0.05793137523108079,
+          "random_live_val_acc_max": 0.043969567865133286,
+          "random_live_faithfulness_max": 0.06135015598003858,
+          "random_live_completeness_max": 0.8030233439197838,
+          "random_live_neuron_completeness_max": 0.0948373056618711,
+          "supported": false
+        }
+      ]
+    },
+    "ablation/mean": {
+      "supported_in_every_seed": false,
+      "n_supported": 0,
+      "across_seeds": {
+        "n_heads": {
+          "mean": 2,
+          "min": 2,
+          "max": 2,
+          "sd": 0.0
+        },
+        "n_neurons": {
+          "mean": 15,
+          "min": 15,
+          "max": 15,
+          "sd": 0.0
+        },
+        "parameter_share": {
+          "mean": 0.18640128807517822,
+          "min": 0.18640128807517822,
+          "max": 0.18640128807517822,
+          "sd": 0.0
+        },
+        "val_acc": {
+          "mean": 0.02584470808506012,
+          "min": 0.011971358209848404,
+          "max": 0.0441933311522007,
+          "sd": 0.012468427749218025
+        },
+        "faithfulness": {
+          "mean": 0.17583218689015254,
+          "min": 0.0929729088625894,
+          "max": 0.27591372182004625,
+          "sd": 0.06546118269376096
+        },
+        "completeness": {
+          "mean": 0.7219629112737166,
+          "min": 0.6294772145777552,
+          "max": 0.8409064047885414,
+          "sd": 0.07937185659293056
+        },
+        "rest_val_acc": {
+          "mean": 0.07265607640147209,
+          "min": 0.045312151312828064,
+          "max": 0.08928172290325165,
+          "sd": 0.021353554254981526
+        },
+        "neuron_completeness": {
+          "mean": 0.24660555708350243,
+          "min": 0.18623794235865,
+          "max": 0.30296755260826835,
+          "sd": 0.047672718984156696
+        },
+        "neurons_removed_val_acc": {
+          "mean": 0.6620049238204956,
+          "min": 0.5064891576766968,
+          "max": 0.9099351167678833,
+          "sd": 0.1578611964142386
+        },
+        "n_random_beaten_on_accuracy": {
+          "mean": 87.6,
+          "min": 38,
+          "max": 100,
+          "sd": 27.72724292099739
+        },
+        "n_random_live_beaten_on_accuracy": {
+          "mean": 82.2,
+          "min": 19,
+          "max": 100,
+          "sd": 35.44996473905157
+        },
+        "random_val_acc_mean": {
+          "mean": 0.011353994335979223,
+          "min": 0.010475498028099536,
+          "max": 0.012942492933943868,
+          "sd": 0.0010339479957249295
+        },
+        "random_faithfulness_mean": {
+          "mean": 0.012333130395359443,
+          "min": 0.011496959767312282,
+          "max": 0.013345378700749004,
+          "sd": 0.0007775111312043803
+        },
+        "random_completeness_mean": {
+          "mean": 0.632595788680942,
+          "min": 0.6213403389051092,
+          "max": 0.646549666646032,
+          "sd": 0.010541512855627912
+        },
+        "random_neuron_completeness_mean": {
+          "mean": 0.02918991845609996,
+          "min": 0.028032007927146135,
+          "max": 0.030680534821943356,
+          "sd": 0.0010192883627121343
+        },
+        "random_val_acc_max": {
+          "mean": 0.017811591364443304,
+          "min": 0.013313940726220608,
+          "max": 0.021481316536664963,
+          "sd": 0.003757964944757103
+        },
+        "random_faithfulness_max": {
+          "mean": 0.0550466414444752,
+          "min": 0.04904384476686331,
+          "max": 0.06332924603105994,
+          "sd": 0.005809408555849719
+        },
+        "random_completeness_max": {
+          "mean": 0.7334785501223829,
+          "min": 0.6788608519973232,
+          "max": 0.7945991712168721,
+          "sd": 0.042150266514116165
+        },
+        "random_neuron_completeness_max": {
+          "mean": 0.07429051975267394,
+          "min": 0.058993958881245145,
+          "max": 0.08288105382875133,
+          "sd": 0.009341823208285105
+        },
+        "random_live_val_acc_mean": {
+          "mean": 0.016056388726457954,
+          "min": 0.01187737769447267,
+          "max": 0.026048333402723074,
+          "sd": 0.0056972151588269545
+        },
+        "random_live_faithfulness_mean": {
+          "mean": 0.0392225408128018,
+          "min": 0.021471006722900494,
+          "max": 0.06754347470815353,
+          "sd": 0.017323151187887787
+        },
+        "random_live_completeness_mean": {
+          "mean": 0.6598095391020532,
+          "min": 0.6391212854531528,
+          "max": 0.6901759493043815,
+          "sd": 0.019781266056886793
+        },
+        "random_live_neuron_completeness_mean": {
+          "mean": 0.09904843810781168,
+          "min": 0.05791752186673313,
+          "max": 0.16892679764808197,
+          "sd": 0.04247763394174282
+        },
+        "random_live_val_acc_max": {
+          "mean": 0.030700381100177764,
+          "min": 0.017789214849472046,
+          "max": 0.05370328947901726,
+          "sd": 0.01374089517785809
+        },
+        "random_live_faithfulness_max": {
+          "mean": 0.09396101930411091,
+          "min": 0.06350404535564443,
+          "max": 0.13856801840782687,
+          "sd": 0.03146604650732162
+        },
+        "random_live_completeness_max": {
+          "mean": 0.7660553175702369,
+          "min": 0.7275236867338348,
+          "max": 0.8514902175881947,
+          "sd": 0.0509860923956169
+        },
+        "random_live_neuron_completeness_max": {
+          "mean": 0.15611785692265406,
+          "min": 0.09161583941347573,
+          "max": 0.23152084896871883,
+          "sd": 0.04974645688215787
+        }
+      },
+      "per_seed": [
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.0441933311522007,
+          "faithfulness": 0.18034367619942368,
+          "completeness": 0.8409064047885414,
+          "rest_val_acc": 0.045312151312828064,
+          "neuron_completeness": 0.30296755260826835,
+          "neurons_removed_val_acc": 0.6137838363647461,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 93,
+          "random_val_acc_mean": 0.011791228642687201,
+          "random_faithfulness_mean": 0.01191432379043262,
+          "random_completeness_mean": 0.6228754769023361,
+          "random_neuron_completeness_mean": 0.02921341257995701,
+          "random_val_acc_max": 0.021481316536664963,
+          "random_faithfulness_max": 0.06332924603105994,
+          "random_completeness_max": 0.7945991712168721,
+          "random_neuron_completeness_max": 0.08288105382875133,
+          "random_live_val_acc_mean": 0.026048333402723074,
+          "random_live_faithfulness_mean": 0.06754347470815353,
+          "random_live_completeness_mean": 0.6901759493043815,
+          "random_live_neuron_completeness_mean": 0.16892679764808197,
+          "random_live_val_acc_max": 0.05370328947901726,
+          "random_live_faithfulness_max": 0.13856801840782687,
+          "random_live_completeness_max": 0.8514902175881947,
+          "random_live_neuron_completeness_max": 0.23152084896871883,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.02125755324959755,
+          "faithfulness": 0.1639258977202971,
+          "completeness": 0.750657873849538,
+          "rest_val_acc": 0.05370328947901726,
+          "neuron_completeness": 0.21899473932985103,
+          "neurons_removed_val_acc": 0.7131349444389343,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 99,
+          "random_val_acc_mean": 0.010475498028099536,
+          "random_faithfulness_mean": 0.012949170837515556,
+          "random_completeness_mean": 0.6346995653154324,
+          "random_neuron_completeness_mean": 0.030680534821943356,
+          "random_val_acc_max": 0.013313940726220608,
+          "random_faithfulness_max": 0.05365356800848371,
+          "random_completeness_max": 0.7467254327884877,
+          "random_neuron_completeness_max": 0.08054741091926154,
+          "random_live_val_acc_mean": 0.013724547121673822,
+          "random_live_faithfulness_mean": 0.03996720871841574,
+          "random_live_completeness_mean": 0.6556643450017279,
+          "random_live_neuron_completeness_mean": 0.10249679458583637,
+          "random_live_val_acc_max": 0.023383308202028275,
+          "random_live_faithfulness_max": 0.0727334112050579,
+          "random_live_completeness_max": 0.774590835020487,
+          "random_live_neuron_completeness_max": 0.1495864959647556,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.031886328011751175,
+          "faithfulness": 0.27591372182004625,
+          "completeness": 0.7031641571532208,
+          "rest_val_acc": 0.08928172290325165,
+          "neuron_completeness": 0.2848600702926579,
+          "neurons_removed_val_acc": 0.5064891576766968,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.011037144931033254,
+          "random_faithfulness_mean": 0.013345378700749004,
+          "random_completeness_mean": 0.6375138956358002,
+          "random_neuron_completeness_mean": 0.029526167550959354,
+          "random_val_acc_max": 0.018236741423606873,
+          "random_faithfulness_max": 0.05834680207443649,
+          "random_completeness_max": 0.7206668730795871,
+          "random_neuron_completeness_max": 0.0735033947439101,
+          "random_live_val_acc_mean": 0.013597001805901527,
+          "random_live_faithfulness_mean": 0.03051465341367436,
+          "random_live_completeness_mean": 0.6391212854531528,
+          "random_live_neuron_completeness_mean": 0.0754510644297278,
+          "random_live_val_acc_max": 0.030319983139634132,
+          "random_live_faithfulness_max": 0.0806567222187285,
+          "random_live_completeness_max": 0.7399064600481573,
+          "random_live_neuron_completeness_max": 0.15443949839464133,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.01991496980190277,
+          "faithfulness": 0.16600472984840625,
+          "completeness": 0.6294772145777552,
+          "rest_val_acc": 0.08704408258199692,
+          "neuron_completeness": 0.23996748082808483,
+          "neurons_removed_val_acc": 0.5666815638542175,
+          "n_random_beaten_on_accuracy": 100,
+          "n_random_live_beaten_on_accuracy": 100,
+          "random_val_acc_mean": 0.010523607144132257,
+          "random_faithfulness_mean": 0.011959818880787754,
+          "random_completeness_mean": 0.6213403389051092,
+          "random_neuron_completeness_mean": 0.028032007927146135,
+          "random_val_acc_max": 0.014656523242592812,
+          "random_faithfulness_max": 0.05085974634153254,
+          "random_completeness_max": 0.6788608519973232,
+          "random_neuron_completeness_max": 0.07552678039020155,
+          "random_live_val_acc_mean": 0.01187737769447267,
+          "random_live_faithfulness_mean": 0.03661636050086485,
+          "random_live_completeness_mean": 0.6474884315418099,
+          "random_live_neuron_completeness_mean": 0.09045001200867916,
+          "random_live_val_acc_max": 0.017789214849472046,
+          "random_live_faithfulness_max": 0.11434289933329689,
+          "random_live_completeness_max": 0.7275236867338348,
+          "random_live_neuron_completeness_max": 0.15342660187167878,
+          "supported": false
+        },
+        {
+          "n_heads": 2,
+          "n_neurons": 15,
+          "parameter_share": 0.18640128807517822,
+          "val_acc": 0.011971358209848404,
+          "faithfulness": 0.0929729088625894,
+          "completeness": 0.6856089059995277,
+          "rest_val_acc": 0.08793913573026657,
+          "neuron_completeness": 0.18623794235865,
+          "neurons_removed_val_acc": 0.9099351167678833,
+          "n_random_beaten_on_accuracy": 38,
+          "n_random_live_beaten_on_accuracy": 19,
+          "random_val_acc_mean": 0.012942492933943868,
+          "random_faithfulness_mean": 0.011496959767312282,
+          "random_completeness_mean": 0.646549666646032,
+          "random_neuron_completeness_mean": 0.028497469400493945,
+          "random_val_acc_max": 0.021369434893131256,
+          "random_faithfulness_max": 0.04904384476686331,
+          "random_completeness_max": 0.7265404215296446,
+          "random_neuron_completeness_max": 0.058993958881245145,
+          "random_live_val_acc_mean": 0.015034683607518673,
+          "random_live_faithfulness_mean": 0.021471006722900494,
+          "random_live_completeness_mean": 0.6665976842091941,
+          "random_live_neuron_completeness_mean": 0.05791752186673313,
+          "random_live_val_acc_max": 0.028306109830737114,
+          "random_live_faithfulness_max": 0.06350404535564443,
+          "random_live_completeness_max": 0.7367653884605108,
+          "random_live_neuron_completeness_max": 0.09161583941347573,
+          "supported": false
+        }
+      ]
+    }
+  }
+}

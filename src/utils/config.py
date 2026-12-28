@@ -1,6 +1,5 @@
 import argparse
-import os
-from typing import Any, Dict
+from typing import Any, Dict, Tuple
 
 import yaml
 
@@ -28,12 +27,15 @@ def load_config(config_path: str, cli_overrides: Dict[str, Any] = None) -> Dict[
     return config
 
 
-def parse_args_and_config() -> Dict[str, Any]:
+def parse_args_and_config(argv=None) -> Tuple[Dict[str, Any], str]:
+    """Return (training config, run name)."""
     parser = argparse.ArgumentParser(
         description="Circuit Discovery on a Toy Task — Modular Addition"
     )
     parser.add_argument("--config", type=str, default="configs/training/default.yaml",
                         help="Path to YAML config file")
+    parser.add_argument("--run_name", type=str, required=True,
+                        help="New folder name under results/runs/ (never overwritten)")
     parser.add_argument("--p", type=int, default=None, help="Prime modulus")
     parser.add_argument("--n_layers", type=int, default=None, help="Number of transformer layers")
     parser.add_argument("--n_heads", type=int, default=None, help="Number of attention heads per layer")
@@ -43,17 +45,14 @@ def parse_args_and_config() -> Dict[str, Any]:
     parser.add_argument("--weight_decay", type=float, default=None, help="AdamW weight decay")
     parser.add_argument("--n_steps", type=int, default=None, help="Number of training steps")
     parser.add_argument("--seed", type=int, default=None, help="Random seed")
-    parser.add_argument("--batch_size", type=int, default=None, help="Batch size")
     parser.add_argument("--val_split", type=float, default=None, help="Validation set fraction")
-    parser.add_argument("--wandb_project", type=str, default=None, help="W&B project name")
-    parser.add_argument("--wandb_run_name", type=str, default=None, help="W&B run name")
+    parser.add_argument("--wandb_project", type=str, default=None, help="Log to this W&B project (off by default)")
     parser.add_argument("--device", type=str, default=None, help="Device (cpu or cuda)")
-    parser.add_argument("--resume", type=str, default=None, help="Resume from checkpoint path")
 
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     config = load_yaml(args.config)
 
-    overrides = {k: v for k, v in vars(args).items() if v is not None and k != "config"}
+    overrides = {k: v for k, v in vars(args).items() if v is not None and k not in ("config", "run_name")}
     config = deep_merge(config, overrides)
 
     # Resolve device
@@ -61,10 +60,4 @@ def parse_args_and_config() -> Dict[str, Any]:
         import torch
         config["device"] = "cuda" if torch.cuda.is_available() else "cpu"
 
-    # Resolve wandb env vars
-    for key in ("wandb_project", "wandb_run_name", "wandb_entity"):
-        env_key = f"WANDB_{key.split('_')[-1].upper()}"
-        if config.get(key) is None:
-            config[key] = os.environ.get(env_key)
-
-    return config
+    return config, args.run_name

@@ -1,6 +1,6 @@
 site_name: Circuit Discovery on a Toy Task
-site_description: "Reverse-engineering a grokked transformer on modular addition: Fourier mechanisms, activation patching, and minimal circuit identification"
-site_author: Mechanistic Interpretability Research
+site_description: "How a one-layer transformer learns modular addition, tested against controls on several seeds"
+site_author: Mohamed Mosad Ghonaim
 site_url: https://mosadcreates.github.io/circuit-discovery-toy-task
 repo_url: https://github.com/mosadcreates/circuit-discovery-toy-task
 repo_name: circuit-discovery-toy-task
@@ -66,8 +66,10 @@ markdown_extensions:
 
 plugins:
   - search
-  - macros:
-      module_name: docs/macros
+
+validation:
+  links:
+    anchors: warn
 
 extra_javascript:
   - javascripts/mathjax.js
@@ -78,12 +80,7 @@ extra_css:
 
 nav:
   - Home: index.md
-  - Background: background.md
   - Methods: methods.md
-  - Fourier Analysis: fourier_analysis.md
-  - Circuit Analysis: circuit_analysis.md
-  - Minimal Circuit: minimal_circuit.md
-  - Discussion: discussion.md
-  - Full Writeup: writeup.md
+  - Results: results.md
+  - Correction: correction.md
   - Reproduce: reproduce.md
-  - Appendix: appendix.md

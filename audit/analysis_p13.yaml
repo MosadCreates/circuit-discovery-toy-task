@@ -1,0 +1,4 @@
+p: 13
+seed: 42
+n_attention_samples: 50
+n_top_neurons: 20

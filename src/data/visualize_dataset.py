@@ -28,12 +28,12 @@ def visualize_dataset(p: int = 113, output_dir: str = "results"):
 
     # Check uniformity
     counts = torch.bincount(torch.tensor(labels), minlength=p)
-    axes[1].bar(range(p), counts, color="steelblue", edgecolor="white", linewidth=0.3)
-    axes[1].axhline(y=len(labels) / p, color="red", linestyle="--", alpha=0.7)
+    axes[1].bar(range(p), counts - len(labels) / p, color="steelblue", edgecolor="white", linewidth=0.3)
+    axes[1].axhline(y=0, color="red", linestyle="--", alpha=0.7)
     axes[1].set_title("Deviation from Uniform")
     axes[1].set_xlabel("Answer token")
     axes[1].set_ylabel("Count minus expected")
-    axes[1].set_ylim(counts.min().item() - 10, counts.max().item() + 10)
+    axes[1].set_ylim(-10, 10)
 
     plt.tight_layout()
     os.makedirs(output_dir, exist_ok=True)

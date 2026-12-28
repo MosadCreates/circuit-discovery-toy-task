@@ -1,0 +1,15 @@
+# The p=113 settings this repo first published (commit 6a6c258), kept only to check the old claims.
+p: 113
+n_layers: 1
+n_heads: 4
+d_model: 128
+d_mlp: 512
+layer_norm: true
+lr: 0.001
+weight_decay: 1.0
+n_steps: 50000
+seed: 42
+val_split: 0.3
+device: auto
+log_every: 10
+save_steps: [100, 500, 1000, 2000, 5000, 10000, 20000, 30000, 40000, 50000]

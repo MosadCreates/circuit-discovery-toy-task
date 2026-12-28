@@ -1,0 +1,33 @@
+
+real	1m46.115s
+user	0m0.015s
+sys	0m0.030s
+Step   4990 | Train Loss 0.0010 Acc 1.0000 | Val Loss 1.7343 Acc 0.6800
+Step   4995 | Train Loss 0.0010 Acc 1.0000 | Val Loss 1.7349 Acc 0.6800
+Training complete.
+best_val_acc.pt
+final.pt
+step_000000.pt
+step_001000.pt
+step_002000.pt
+step_003000.pt
+step_004000.pt
+  Top-1 Fourier frequencies explain 33.04% of embedding variance
+  Top-3 Fourier frequencies explain 65.54% of embedding variance
+  Top-5 Fourier frequencies explain 82.67% of embedding variance
+  Top-10 Fourier frequencies explain 98.79% of embedding variance
+  Top-10 dominant frequencies: [6, 6, 5, 4, 0, 3, 4, 5, 2, 1]
+  Top-1 frequencies explain 11.15% of unembedding variance
+  Top-3 frequencies explain 30.00% of unembedding variance
+  Top-5 frequencies explain 47.63% of unembedding variance
+  Top-10 frequencies explain 86.14% of unembedding variance
+  Top-10 dominant frequencies: [4, 6, 6, 5, 4, 1, 3, 1, 5, 2]
+  Layer 0 Head 0: attends to a=0.409, b=0.385, self=0.206 -> a-attend
+  Layer 0 Head 1: attends to a=0.427, b=0.427, self=0.146 -> a-attend
+Head role analysis complete.
+Top-20 neurons by Fourier concentration on diagonal (k,k):
+  #1: Neuron 119 | concentration=0.7012 | dominant freq=(0,0)
+  #2: Neuron 18 | concentration=0.4263 | dominant freq=(0,0)
+  #3: Neuron 49 | concentration=0.4133 | dominant freq=(0,0)
+  #4: Neuron 93 | concentration=0.3944 | dominant freq=(0,0)
+  #5: Neuron 112 | concentration=0.3824 | dominant freq=(0,0)

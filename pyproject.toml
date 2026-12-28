@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "circuit-discovery-toy-task"
 version = "1.0.0"
-description = "Reverse-engineering a grokked transformer on modular addition: Fourier mechanisms, activation patching, and minimal circuit identification."
+description = "How a one-layer transformer learns modular addition, tested against controls on several seeds."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
-    {name = "Mechanistic Interpretability Research"},
+    {name = "Mohamed Mosad Ghonaim"},
 ]
 keywords = ["mechanistic-interpretability", "transformer-circuits", "grokking", "modular-addition", "transformerlens"]
 classifiers = [
@@ -22,7 +22,7 @@ classifiers = [
 
 dependencies = [
     "torch>=2.0.0",
-    "transformerlens>=3.4.0",
+    "transformer-lens==3.4.0",
     "einops",
     "numpy",
     "matplotlib",
@@ -45,7 +45,7 @@ dev = [
 ]
 cpu = [
     "torch>=2.0.0",
-    "transformerlens>=3.4.0",
+    "transformer-lens==3.4.0",
 ]
 
 [tool.ruff]

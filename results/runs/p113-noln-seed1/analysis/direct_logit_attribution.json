@@ -1,0 +1,29 @@
+{
+  "run": "p113-noln-seed1",
+  "checkpoint_step": 50000,
+  "p": 113,
+  "code": {
+    "commit": "b8f949f5c4b5861970193eb6339387dee9bef466",
+    "uncommitted_changes": false
+  },
+  "components": [
+    "'=' embedding",
+    "Head 0",
+    "Head 1",
+    "Head 2",
+    "Head 3",
+    "MLP",
+    "Biases"
+  ],
+  "mean_contribution": [
+    -3.73433436950954e-11,
+    -0.009769494645297527,
+    -0.0013126451522111893,
+    0.006719564087688923,
+    0.01715688407421112,
+    71.40010833740234,
+    1.7504692140235534e-11
+  ],
+  "mean_logit_diff": 71.41290283203125,
+  "max_abs_sum_error": 6.103515625e-05
+}

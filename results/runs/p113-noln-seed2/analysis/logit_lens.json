@@ -1,0 +1,24 @@
+{
+  "run": "p113-noln-seed2",
+  "checkpoint_step": 50000,
+  "p": 113,
+  "code": {
+    "commit": "b8f949f5c4b5861970193eb6339387dee9bef466",
+    "uncommitted_changes": false
+  },
+  "inputs": "all pairs (train and validation)",
+  "stages": {
+    "hook_resid_pre": {
+      "accuracy": 0.008849557489156723,
+      "mean_logit_diff": 5.1347096713394436e-11
+    },
+    "hook_resid_mid": {
+      "accuracy": 0.01597619242966175,
+      "mean_logit_diff": 0.13638925552368164
+    },
+    "hook_resid_post": {
+      "accuracy": 1.0,
+      "mean_logit_diff": 57.01158905029297
+    }
+  }
+}

@@ -1,300 +1,191 @@
+"""Is there a small circuit? (Test 3 in audit/phase3_plan.md.)
+
+Components are ranked, and the circuit size chosen, on training inputs only. The chosen circuit
+is then scored on validation inputs, next to random circuits of the same size.
+"""
 import os
 import sys
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from itertools import combinations
 
-import argparse
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from transformer_lens import HookedTransformer
+from src.circuit.ablation import MODES, circuit_logits, reference_means
+from src.patching.patcher import EQ, NEURONS, ActivationPatcher, logit_diff, sample_pairs
+from src.utils.context import context_from_args
 
-from src.analysis.attention_patterns import load_model_from_checkpoint
-from src.data.modular_addition import ModularAdditionDataset, train_test_split
-from src.patching.patcher import ActivationPatcher, recovery_score
-from src.utils.config import load_yaml
-
-
-def compute_component_importance(
-    patcher: ActivationPatcher,
-    n_samples: int = 200,
-    strategy: str = "random",
-):
-    p = patcher.p
-    n_heads = patcher.model.cfg.n_heads
-    d_mlp = patcher.model.cfg.d_mlp
-
-    head_accum = torch.zeros(n_heads)
-    head_counts = torch.zeros(n_heads)
-    neuron_accum = torch.zeros(d_mlp)
-    neuron_counts = torch.zeros(d_mlp)
-    mlp_accum = 0.0
-    mlp_count = 0
-
-    rng = torch.Generator().manual_seed(42)
-
-    for _ in range(n_samples):
-        a_val = torch.randint(0, p, (1,), generator=rng).item()
-        b_val = torch.randint(0, p, (1,), generator=rng).item()
-        _, corrupted_tokens, correct_token = (
-            patcher.run_clean_and_corrupted(a_val, b_val, strategy=strategy)
-        )
-        m = patcher._current_metrics
-        denom = m["clean_diff"] - m["corrupted_diff"]
-        if abs(denom) < 1e-8:
-            continue
-
-        diff, _, _ = patcher.patch_and_run(
-            corrupted_tokens, correct_token,
-            hook_name="blocks.0.hook_mlp_out",
-            patch_positions=[2],
-        )
-        mlp_accum += recovery_score(diff, m["clean_diff"], m["corrupted_diff"])
-        mlp_count += 1
-
-        for h in range(n_heads):
-            def make_head_fn(clean_cache, head_idx):
-                def fn(activations, hook):
-                    clean_act = clean_cache[hook.name]
-                    activations[:, 2, head_idx:head_idx+1, :] = \
-                        clean_act[:, 2, head_idx:head_idx+1, :]
-                    return activations
-                return fn
-
-            diff_h, _, _ = patcher.patch_and_run(
-                corrupted_tokens, correct_token,
-                hook_name="blocks.0.attn.hook_z",
-                patch_fn=make_head_fn(patcher.clean_cache, h),
-            )
-            head_accum[h] += recovery_score(
-                diff_h, m["clean_diff"], m["corrupted_diff"]
-            )
-            head_counts[h] += 1
-
-        for n in range(d_mlp):
-            def make_neuron_fn(clean_cache, neuron_idx):
-                def fn(activations, hook):
-                    clean_act = clean_cache[hook.name]
-                    activations[:, 2, neuron_idx] = clean_act[:, 2, neuron_idx]
-                    return activations
-                return fn
-
-            diff_n, _, _ = patcher.patch_and_run(
-                corrupted_tokens, correct_token,
-                hook_name="blocks.0.mlp.hook_post",
-                patch_fn=make_neuron_fn(patcher.clean_cache, n),
-            )
-            neuron_accum[n] += recovery_score(
-                diff_n, m["clean_diff"], m["corrupted_diff"]
-            )
-            neuron_counts[n] += 1
-
-    head_importance = head_accum / head_counts.clamp(min=1)
-    neuron_importance = neuron_accum / neuron_counts.clamp(min=1)
-    mlp_importance = mlp_accum / max(mlp_count, 1)
-
-    return {
-        "head_importance": head_importance,
-        "neuron_importance": neuron_importance,
-        "mlp_importance": mlp_importance,
-    }
+OLD_CLAIM = (2, 15)  # heads, neurons
 
 
-def evaluate_ablated(
-    model: HookedTransformer,
-    val_loader,
-    ablate_heads: list = None,
-    ablate_neurons: list = None,
-    p_prime: int = 113,
-    device: str = "cpu",
-):
-    model.eval()
-    correct = 0
-    total = 0
-    hooks = []
-
-    if ablate_heads:
-        for h in ablate_heads:
-            def make_head_ablate(head_idx):
-                def fn(activations, hook):
-                    activations[:, :, head_idx, :] = 0.0
-                    return activations
-                return fn
-            hooks.append(
-                ("blocks.0.attn.hook_z", make_head_ablate(h))
-            )
-
-    if ablate_neurons:
-        def make_neuron_ablate(neuron_indices):
-            def fn(activations, hook):
-                activations[:, 2, neuron_indices] = 0.0
-                return activations
-            return fn
-        hooks.append(
-            ("blocks.0.mlp.hook_post", make_neuron_ablate(ablate_neurons))
-        )
-
-    with torch.no_grad():
-        for inputs, labels in val_loader:
-            inputs, labels = inputs.to(device), labels.to(device)
-            logits = model.run_with_hooks(inputs, fwd_hooks=hooks)
-            preds = logits[:, -1, :p_prime].argmax(dim=-1)
-            correct += (preds == labels).sum().item()
-            total += len(labels)
-
-    model.train()
-    return correct / max(total, 1)
+def neuron_counts(d_mlp, step):
+    return sorted({*range(0, d_mlp, step), d_mlp})
 
 
-def plot_circuit_accuracy(
-    accuracy_data: dict,
-    full_acc: float,
-    save_path: str = "results/circuit_accuracy_vs_components.png",
-):
-    fig, ax = plt.subplots(figsize=(8, 5))
-    components = sorted(accuracy_data.keys())
-    accuracies = [accuracy_data[c] for c in components]
+def component_parameters(model):
+    """Weights and biases belonging to one head and to one neuron."""
+    a, m = model.blocks[0].attn, model.blocks[0].mlp
+    head = sum(w[0].numel() for w in (a.W_Q, a.W_K, a.W_V, a.W_O, a.b_Q, a.b_K, a.b_V))
+    return head, m.W_in[:, 0].numel() + m.W_out[0].numel() + 1
 
-    ax.plot(components, [a * 100 for a in accuracies],
-            "o-", color="steelblue", linewidth=2, markersize=6)
-    ax.axhline(y=full_acc * 100, color="green", linestyle="--",
-               label=f"Full model ({full_acc:.1%})", alpha=0.7)
 
-    threshold = 0.9 * full_acc
-    ax.axhline(y=threshold * 100, color="red", linestyle=":",
-               label=f"90% threshold ({threshold:.1%})", alpha=0.7)
+@torch.no_grad()
+def live_neurons(model, inputs, threshold=0.01):
+    """Neurons whose output varies by more than 1% of the most variable neuron's output."""
+    _, cache = model.run_with_cache(inputs, names_filter=NEURONS)
+    effect = cache[NEURONS][:, EQ].std(0) * model.blocks[0].mlp.W_out.norm(dim=1)
+    return (effect > threshold * effect.max()).nonzero()[:, 0].tolist()
 
-    ax.set_xlabel("Number of circuit components (heads + MLP neurons)")
-    ax.set_ylabel("Validation Accuracy (%)")
-    ax.set_title("Minimal Circuit: Accuracy vs Number of Components")
-    ax.legend()
-    ax.grid(alpha=0.3)
 
-    plt.tight_layout()
-    os.makedirs(os.path.dirname(save_path), exist_ok=True)
-    plt.savefig(save_path, dpi=150, bbox_inches="tight")
-    print(f"Saved circuit accuracy plot to {save_path}")
-    plt.close()
+class Scorer:
+    """Accuracy and mean logit difference of any circuit on one fixed set of inputs."""
+
+    def __init__(self, model, inputs, labels, p, means):
+        self.model, self.inputs, self.labels, self.p, self.means = model, inputs, labels, p, means
+        self.heads, self.neurons = range(model.cfg.n_heads), range(model.cfg.d_mlp)
+
+    def __call__(self, heads, neurons, mode):
+        z = circuit_logits(self.model, self.inputs, heads, neurons, mode, self.means)
+        return ((z.argmax(-1) == self.labels).float().mean().item(),
+                logit_diff(z, self.labels, self.p).mean().item())
+
+    def report(self, heads, neurons, mode):
+        """Faithfulness and completeness as defined in the plan."""
+        rest = ([h for h in self.heads if h not in set(heads)],
+                [n for n in self.neurons if n not in set(neurons)])
+        empty = self((), (), mode)[1]
+        gap = self(self.heads, self.neurons, mode)[1] - empty
+        acc, diff = self(heads, neurons, mode)
+        rest_acc, rest_diff = self(*rest, mode)
+        # If the circuit holds every head, "rest" has none, its output is constant
+        # and completeness is always near 1.
+        # Removing only the circuit's neurons stays informative.
+        kept_acc, kept_diff = self(self.heads, rest[1], mode)
+        return {"val_acc": acc, "faithfulness": (diff - empty) / gap,
+                "rest_val_acc": rest_acc, "completeness": 1 - (rest_diff - empty) / gap,
+                "neurons_removed_val_acc": kept_acc,
+                "neuron_completeness": 1 - (kept_diff - empty) / gap}
+
+
+def rankings(ctx, inputs, labels, means):
+    """Heads and neurons, most important first, under both rankings."""
+    s, model = ctx.settings, ctx.model
+    patcher = ActivationPatcher(model, ctx.p,
+                                *sample_pairs(inputs, labels, s["n_rank_pairs"], s["seed"]),
+                                strategy=s["corruption"], seed=s["seed"])
+    # The recovery denominator is shared, so ranking by the mean metric is ranking by recovery.
+    patching = (patcher.each_head().mean(1), patcher.each_neuron().mean(1))
+
+    score = Scorer(model, inputs, labels, ctx.p, means)
+    without = lambda items, i: [j for j in items if j != i]
+    ablation = (torch.tensor([-score(without(score.heads, h), score.neurons, "mean")[1]
+                              for h in score.heads]),
+                torch.tensor([-score(score.heads, without(score.neurons, n), "mean")[1]
+                              for n in score.neurons]))
+    return {name: tuple(v.argsort(descending=True).tolist() for v in pair)
+            for name, pair in (("patching", patching), ("ablation", ablation))}
+
+
+def summary(values):
+    return {"mean": float(np.mean(values)), "sd": float(np.std(values, ddof=1)),
+            "min": float(min(values)), "max": float(max(values))}
+
+
+def against_random(score, heads, neurons, live, mode, n_random, rng):
+    """Score one circuit and random circuits with the same numbers of heads and neurons.
+
+    "random" draws from all neurons. "random_live" draws from live neurons only, which is much
+    harder to beat when most neurons are dead.
+    """
+    real = score.report(heads, neurons, mode)
+    result = dict(real)
+    for name, pool in (("random", score.neurons), ("random_live", live)):
+        size = min(len(neurons), len(pool))
+        draws = [score.report(rng.choice(len(score.heads), len(heads), replace=False).tolist(),
+                              rng.choice(pool, size, replace=False).tolist(), mode)
+                 for _ in range(n_random)]
+        result.update({
+            name: {k: summary([d[k] for d in draws]) for k in real},
+            f"{name}_val_acc": [d["val_acc"] for d in draws],
+            f"n_{name}_beaten_on_accuracy": sum(d["val_acc"] < real["val_acc"] for d in draws)})
+    return result
+
+
+def main(ctx):
+    s = ctx.settings
+    (train_x, train_y), (val_x, val_y) = ctx.split()
+    means = reference_means(ctx.model, train_x)
+    on_train = Scorer(ctx.model, train_x, train_y, ctx.p, means)
+    on_val = Scorer(ctx.model, val_x, val_y, ctx.p, means)
+    live = live_neurons(ctx.model, train_x)
+    print(f"  {len(live)} of {ctx.cfg['d_mlp']} neurons are live")
+    orders = rankings(ctx, train_x, train_y, means)
+    head_size, neuron_size = component_parameters(ctx.model)
+    total = head_size * ctx.cfg["n_heads"] + neuron_size * ctx.cfg["d_mlp"]
+    share = lambda h, n: (h * head_size + n * neuron_size) / total
+    rng = np.random.default_rng(s["seed"])
+
+    curves, circuits, old_claim = [], [], []
+    for ranking, (heads, neurons) in orders.items():
+        for mode in MODES:
+            grid = [(h, n) for h in range(len(heads) + 1)
+                    for n in neuron_counts(len(neurons), s["neuron_step"])]
+            train_acc = {g: on_train(heads[:g[0]], neurons[:g[1]], mode)[0] for g in grid}
+            curves += [{"ranking": ranking, "mode": mode, "n_heads": h, "n_neurons": n,
+                        "train_acc": a, "val_acc": on_val(heads[:h], neurons[:n], mode)[0]}
+                       for (h, n), a in train_acc.items()]
+            reached = [g for g in grid if train_acc[g] >= s["target_accuracy"]]
+            for target, found, rows in (
+                    (min(reached, key=lambda g: share(*g)) if reached else None, True, circuits),
+                    ((min(OLD_CLAIM[0], len(heads)), min(OLD_CLAIM[1], len(neurons))), False,
+                     old_claim)):
+                row = {"ranking": ranking, "mode": mode}
+                if target is None:
+                    rows.append({**row, "n_heads": None})
+                    continue
+                h, n = target
+                result = against_random(on_val, heads[:h], neurons[:n], live, mode, s["n_random"],
+                                        rng)
+                rows.append({**row, "n_heads": h, "n_neurons": n, "parameter_share": share(h, n),
+                             "heads": heads[:h], "neurons": neurons[:n], **result})
+                print(f"  {'chosen' if found else 'old claim'} [{ranking}, {mode}]: {h} heads + "
+                      f"{n} neurons ({share(h, n):.1%} of parameters): val {result['val_acc']:.1%}, "
+                      f"random {result['random']['val_acc']['mean']:.1%}, random live "
+                      f"{result['random_live']['val_acc']['mean']:.1%}, faithfulness "
+                      f"{result['faithfulness']:.2f}, completeness {result['completeness']:.2f}")
+
+    head_subsets = [{"mode": mode, "heads": list(h), "val_acc": on_val(h, on_val.neurons, mode)[0]}
+                    for mode in MODES for size in range(len(on_val.heads) + 1)
+                    for h in combinations(on_val.heads, size)]
+    full = on_val(on_val.heads, on_val.neurons, "zero")[0]
+    constant = (val_y.bincount().max() / len(val_y)).item()
+    ctx.save_json("minimal_circuit", {
+        "settings": s, "ranked_and_sized_on": "train", "evaluated_on": "validation",
+        "n_eval": len(val_y), "full_val_acc": full, "best_constant_val_acc": constant,
+        "live_neurons": live,
+        "parameters": {"head": head_size, "neuron": neuron_size, "total": total},
+        "orders": {k: {"heads": h, "neurons": n} for k, (h, n) in orders.items()},
+        "chosen": circuits, "old_claim": old_claim,
+        "head_subsets_with_all_neurons": head_subsets, "curves": curves})
+
+    fig, axes = plt.subplots(len(orders), len(MODES), figsize=(12, 8), sharex=True, sharey=True)
+    for i, ranking in enumerate(orders):
+        for ax, mode in zip(axes[i], MODES):
+            for h in range(ctx.cfg["n_heads"] + 1):
+                pts = [r for r in curves if (r["ranking"], r["mode"], r["n_heads"])
+                       == (ranking, mode, h)]
+                ax.plot([r["n_neurons"] for r in pts], [100 * r["val_acc"] for r in pts],
+                        label=f"{h} heads kept")
+            ax.axhline(100 * full, color="black", linestyle="--", linewidth=0.8)
+            ax.set_title(f"ranked by {ranking}, rest {mode}-ablated", fontsize=10)
+        axes[i][0].set_ylabel("Validation accuracy (%)")
+    for ax in axes[-1]:
+        ax.set_xlabel("Neurons kept")
+    axes[0][0].legend()
+    ctx.save_figure(fig, "minimal_circuit")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--checkpoint", type=str,
-                        default="results/checkpoints/best_val_acc.pt")
-    parser.add_argument("--config", type=str,
-                        default="configs/analysis/default.yaml")
-    parser.add_argument("--output_dir", type=str, default="results")
-    parser.add_argument("--n_samples_importance", type=int, default="50")
-    parser.add_argument("--strategy", type=str, default="random")
-    args = parser.parse_args()
-
-    cfg = load_yaml(args.config)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    p_val = int(cfg.get("p", 113))
-
-    model = load_model_from_checkpoint(args.checkpoint, device=device)
-    patcher = ActivationPatcher(model, p_val, device=device)
-    n_heads = model.cfg.n_heads
-    d_mlp = model.cfg.d_mlp
-
-    importance = compute_component_importance(
-        patcher, n_samples=int(args.n_samples_importance),
-        strategy=args.strategy
-    )
-
-    head_imp = importance["head_importance"]
-    neuron_imp = importance["neuron_importance"]
-    mlp_imp = importance["mlp_importance"]
-
-    print(f"\nComponent importance (recovery %):")
-    print(f"  Full MLP: {mlp_imp:.2%}")
-    for h in range(n_heads):
-        print(f"  Head {h}: {head_imp[h]:.2%}")
-    top_n = min(10, d_mlp)
-    top_neurons = neuron_imp.argsort(descending=True)[:top_n]
-    print(f"  Top-{top_n} neurons: {top_neurons.tolist()} "
-          f"(mean recovery: {neuron_imp[top_neurons].mean():.2%})")
-
-    head_order = head_imp.argsort(descending=True).tolist()
-    neuron_order = neuron_imp.argsort(descending=True).tolist()
-
-    full_dataset = ModularAdditionDataset(p=p_val, seed=cfg.get("seed", 42))
-    _, val_dataset = train_test_split(
-        full_dataset, val_split=0.3, seed=cfg.get("seed", 42)
-    )
-    val_loader = torch.utils.data.DataLoader(
-        val_dataset, batch_size=256, shuffle=False
-    )
-
-    full_acc = evaluate_ablated(
-        model, val_loader, ablate_heads=[], ablate_neurons=[],
-        p_prime=p_val, device=device
-    )
-    print(f"\nFull model validation accuracy: {full_acc:.2%}")
-
-    results = {}
-    circuit_heads = set()
-    circuit_neurons = set()
-    all_heads = list(range(n_heads))
-    all_neurons = list(range(d_mlp))
-
-    n_comp = 0
-
-    acc = evaluate_ablated(
-        model, val_loader,
-        ablate_heads=all_heads, ablate_neurons=all_neurons,
-        p_prime=p_val, device=device,
-    )
-    results[n_comp] = acc
-    print(f"  All ablated: acc = {acc:.2%}")
-
-    for h in head_order:
-        circuit_heads.add(h)
-        n_comp += 1
-        inactive_heads = [hi for hi in all_heads if hi not in circuit_heads]
-        acc = evaluate_ablated(
-            model, val_loader,
-            ablate_heads=inactive_heads, ablate_neurons=all_neurons,
-            p_prime=p_val, device=device,
-        )
-        results[n_comp] = acc
-        print(f"  +Head {h}: acc = {acc:.2%}")
-
-    max_add_neurons = min(50, d_mlp)
-    for n in neuron_order[:max_add_neurons]:
-        circuit_neurons.add(n)
-        n_comp += 1
-        inactive_neurons = [ni for ni in all_neurons if ni not in circuit_neurons]
-        # Keep heads active
-        acc = evaluate_ablated(
-            model, val_loader,
-            ablate_heads=[], ablate_neurons=inactive_neurons,
-            p_prime=p_val, device=device,
-        )
-        results[n_comp] = acc
-        if n_comp <= 60:
-            print(f"  +Neuron {n}: acc = {acc:.2%}")
-
-    threshold = 0.9 * full_acc
-    reached = False
-    best_n = 0
-    for n, acc in sorted(results.items()):
-        if acc >= threshold:
-            best_n = n
-            reached = True
-            break
-
-    if reached:
-        print(f"\nMinimal circuit: {best_n} components "
-              f"achieve {results[best_n]:.2%} "
-              f"(threshold: {threshold:.2%})")
-    else:
-        comp = max(results.keys())
-        print(f"\nCircuit with {comp} components: "
-              f"{results[comp]:.2%} (threshold: {threshold:.2%})")
-
-    plot_circuit_accuracy(results, full_acc,
-                          save_path=os.path.join(args.output_dir,
-                                                  "circuit_accuracy_vs_components.png"))
-    print("Minimal circuit analysis complete.")
+    main(context_from_args("configs/analysis/default.yaml", __doc__))

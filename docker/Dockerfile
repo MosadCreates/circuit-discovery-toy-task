@@ -11,7 +11,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-RUN mkdir -p results/checkpoints results/figures results/metrics
-
 ENTRYPOINT ["python"]
-CMD ["src/training/train.py", "--config", "configs/training/default.yaml"]
+CMD ["src/training/train.py", "--config", "configs/training/default.yaml", "--run_name", "docker"]

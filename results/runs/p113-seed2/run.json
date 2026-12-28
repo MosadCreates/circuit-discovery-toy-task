@@ -1,0 +1,18 @@
+{
+  "name": "p113-seed2",
+  "status": "complete",
+  "seed": 2,
+  "git": {
+    "commit": "b8afebeef3f8322eed04ea82b2cba13ced474317",
+    "uncommitted_changes": false
+  },
+  "started_utc": "2026-12-28T10:47:03+00:00",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "versions": {
+    "python": "3.11.9",
+    "torch": "2.7.1+cu128",
+    "transformer_lens": "3.4.0"
+  },
+  "train_seconds": 1280.8
+}

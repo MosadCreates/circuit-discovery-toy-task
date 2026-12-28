@@ -1,16 +1,9 @@
-# Small analysis config — matches training/small.yaml (p=47)
+# Same settings, but refuses to run on anything except a p=47 model.
 p: 47
-n_layers: 1
-n_heads: 4
-d_model: 64
-d_mlp: 256
-seed: 42
-n_attention_samples: 50
-n_top_neurons: 20
-fourier:
-  embedding_spectrum: true
-  neuron_spectrum: true
-  logit_spectrum: true
-logit_lens: true
-direct_logit_attribution: true
-weight_analysis: true
+seed: 0
+n_rank_pairs: 1546     # training inputs used to rank components; capped at the split size
+corruption: both       # a, b, or both
+n_random: 100          # random frequency sets and random circuits to compare against
+key_energy: 0.9        # key frequencies: smallest set holding this share of embedding energy
+neuron_step: 8         # circuit sizes tried: 0, 8, 16, ... neurons
+target_accuracy: 0.99  # train accuracy a circuit must reach to be chosen
