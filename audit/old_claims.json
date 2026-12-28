@@ -1,0 +1,15 @@
+{
+  "note": "Quotations from the README and docs at the commit below. They are wrong or unsupported and are kept only so the Correction can quote them exactly.",
+  "commit": "6a6c258",
+  "embedding_top5": {"value": "83.4%", "file": "README.md", "line": 31},
+  "embedding_top10": {"value": "98.7%", "file": "README.md", "line": 31},
+  "unembedding_top10": {"value": "85.4%", "file": "README.md", "line": 78},
+  "head0_attention_to_a": {"value": "0.46", "file": "docs/writeup.md", "line": 179},
+  "neurons_diagonal": {"value": "~10%", "file": "README.md", "line": 33},
+  "val_acc_step_1000": {"value": "17.9%", "file": "README.md", "line": 41},
+  "val_acc_step_50000": {"value": "70.0%", "file": "README.md", "line": 47},
+  "circuit_acc": {"value": "66.8%", "file": "README.md", "line": 34},
+  "no_heads_acc": {"value": "38.7%", "file": "README.md", "line": 54},
+  "full_acc_readme": {"value": "70.0%", "file": "README.md", "line": 53},
+  "full_acc_writeup": {"value": "100%", "file": "docs/writeup.md", "line": 260}
+}

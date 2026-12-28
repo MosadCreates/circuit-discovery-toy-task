@@ -65,7 +65,12 @@ def load_context(run, checkpoint="final", settings=None, device=None, tolerance=
     settings = settings or {}
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     run_dir = resolve_run(run, **kwargs)
-    loaded = load_checkpoint(run_dir / "checkpoints" / f"{checkpoint}.pt", device, settings)
+    path = run_dir / "checkpoints" / f"{checkpoint}.pt"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"{path} does not exist. Checkpoints are not stored in git, so train a model first: "
+            "python src/training/train.py --run_name NEW_NAME --seed 0")
+    loaded = load_checkpoint(path, device, settings)
     if loaded.cfg != load_yaml(run_dir / "config.yaml"):
         raise ConfigMismatchError(f"{run_dir}/config.yaml differs from the checkpoint's config")
 
