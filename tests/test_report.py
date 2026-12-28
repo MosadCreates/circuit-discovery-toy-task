@@ -46,6 +46,15 @@ def test_notebook_refers_to_real_files():
     assert "colab_demo.ipynb" in (ROOT / "README.md").read_text(encoding="utf-8")
 
 
+def test_notebook_keeps_its_packages_apart_from_colab():
+    """Installing into Colab's own Python broke its torchaudio, so every script runs in .venv."""
+    cells = json.loads((ROOT / "notebooks/colab_demo.ipynb").read_text(encoding="utf-8"))["cells"]
+    lines = [line.strip() for c in cells if c["cell_type"] == "code" for line in "".join(c["source"]).splitlines()]
+    assert all(line.startswith("!.venv/bin/python ") for line in lines if "src/" in line and line.startswith("!"))
+    assert [line for line in lines if line.startswith("!pip install")] == ["!pip install -q uv"]
+    assert any("--python .venv" in line and "-r requirements.txt" in line for line in lines)
+
+
 @pytest.mark.parametrize("value,text", [
     (1.0, "100%"), (0.99985, ">99.9%"), (0.9, "90.0%"), (0.0002, "<0.1%"), (0.0, "0.0%")])
 def test_percentages_never_round_up_to_perfect(value, text):
