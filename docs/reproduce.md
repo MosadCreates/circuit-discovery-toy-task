@@ -56,8 +56,15 @@ python src/analysis/claims.py --runs $runs --out results/my-claims
 ```
 
 Training took about 6 minutes per seed on an RTX 5060 laptop GPU. A CPU is much slower.
-In a short check the same seed gave identical results twice on that GPU, but other hardware can give slightly
-different numbers.
+
+**The same seed can give a different model on a different system.** In a short check, the same seed gave
+identical results twice on Windows. A full run of seed 0 on Linux, on the same GPU, did not match the saved
+seed 0. Most of its key frequencies were the same, but not all, and shrinking its embedding left less
+accuracy than in any of the saved main models. Removing the key frequencies still left it at chance, and
+it still needed all four heads and many neurons. That run is not saved in this repo.
+
+So expect your numbers to differ from the tables, sometimes by more than the seeds differ from each other.
+Compare the conclusions, not the exact values.
 
 ## Other runs in this repo
 
