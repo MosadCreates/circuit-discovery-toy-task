@@ -1,0 +1,175 @@
+{
+  "variants_seed0_15k_steps": {
+    "LayerNorm (main config)": {
+      "last_step": 15000,
+      "final_val_acc": 1.0,
+      "step_val_acc_99": 2220,
+      "checks_after": 1279,
+      "checks_below_99": 80,
+      "fraction_below_99": 0.06254886630179828,
+      "episodes": 17,
+      "worst_val_acc": 0.007719847839325666,
+      "last_step_below_99": 14230,
+      "steps_below_99": null
+    },
+    "beta2=0.98": {
+      "last_step": 15000,
+      "final_val_acc": 1.0,
+      "step_val_acc_99": 5810,
+      "checks_after": 920,
+      "checks_below_99": 8,
+      "fraction_below_99": 0.008695652173913044,
+      "episodes": 6,
+      "worst_val_acc": 0.563996434211731,
+      "last_step_below_99": 13420,
+      "steps_below_99": [
+        6720,
+        6730,
+        6740,
+        7840,
+        9000,
+        10500,
+        12130,
+        13420
+      ]
+    },
+    "grad clip 1.0": {
+      "last_step": 15000,
+      "final_val_acc": 1.0,
+      "step_val_acc_99": 14360,
+      "checks_after": 65,
+      "checks_below_99": 0,
+      "fraction_below_99": 0.0,
+      "episodes": 0,
+      "worst_val_acc": 0.9957485198974609,
+      "last_step_below_99": null,
+      "steps_below_99": []
+    },
+    "float64 loss": {
+      "last_step": 15000,
+      "final_val_acc": 1.0,
+      "step_val_acc_99": 2360,
+      "checks_after": 1265,
+      "checks_below_99": 105,
+      "fraction_below_99": 0.08300395256916997,
+      "episodes": 12,
+      "worst_val_acc": 0.007048557046800852,
+      "last_step_below_99": 14840,
+      "steps_below_99": null
+    },
+    "lr 3e-4": {
+      "last_step": 15000,
+      "final_val_acc": 0.5364735126495361,
+      "step_val_acc_99": null
+    },
+    "no LayerNorm": {
+      "last_step": 15000,
+      "final_val_acc": 1.0,
+      "step_val_acc_99": 6400,
+      "checks_after": 861,
+      "checks_below_99": 0,
+      "fraction_below_99": 0.0,
+      "episodes": 0,
+      "worst_val_acc": 0.990042507648468,
+      "last_step_below_99": null,
+      "steps_below_99": []
+    }
+  },
+  "no_layernorm_50k_steps": {
+    "seed 10": {
+      "last_step": 50000,
+      "final_val_acc": 0.9997762441635132,
+      "step_val_acc_99": 7040,
+      "checks_after": 4297,
+      "checks_below_99": 3,
+      "fraction_below_99": 0.0006981615080288574,
+      "episodes": 2,
+      "worst_val_acc": 0.9421570897102356,
+      "last_step_below_99": 38310,
+      "steps_below_99": [
+        19850,
+        38300,
+        38310
+      ]
+    },
+    "seed 11": {
+      "last_step": 50000,
+      "final_val_acc": 1.0,
+      "step_val_acc_99": 12730,
+      "checks_after": 3728,
+      "checks_below_99": 4,
+      "fraction_below_99": 0.001072961373390558,
+      "episodes": 2,
+      "worst_val_acc": 0.684045672416687,
+      "last_step_below_99": 38300,
+      "steps_below_99": [
+        18760,
+        18770,
+        38290,
+        38300
+      ]
+    }
+  },
+  "main_runs_layernorm_50k_steps": {
+    "seed 0": {
+      "last_step": 50000,
+      "final_val_acc": 1.0,
+      "step_val_acc_99": 2220,
+      "checks_after": 4779,
+      "checks_below_99": 700,
+      "fraction_below_99": 0.1464741577735928,
+      "episodes": 102,
+      "worst_val_acc": 0.007719847839325666,
+      "last_step_below_99": 49910,
+      "steps_below_99": null
+    },
+    "seed 1": {
+      "last_step": 50000,
+      "final_val_acc": 0.9580443501472473,
+      "step_val_acc_99": 2080,
+      "checks_after": 4793,
+      "checks_below_99": 1018,
+      "fraction_below_99": 0.21239307323179638,
+      "episodes": 76,
+      "worst_val_acc": 0.006153502035886049,
+      "last_step_below_99": 50000,
+      "steps_below_99": null
+    },
+    "seed 2": {
+      "last_step": 50000,
+      "final_val_acc": 1.0,
+      "step_val_acc_99": 10140,
+      "checks_after": 3987,
+      "checks_below_99": 806,
+      "fraction_below_99": 0.20215701028342112,
+      "episodes": 89,
+      "worst_val_acc": 0.005929738283157349,
+      "last_step_below_99": 49940,
+      "steps_below_99": null
+    },
+    "seed 3": {
+      "last_step": 50000,
+      "final_val_acc": 0.9985455274581909,
+      "step_val_acc_99": 5490,
+      "checks_after": 4452,
+      "checks_below_99": 555,
+      "fraction_below_99": 0.12466307277628032,
+      "episodes": 97,
+      "worst_val_acc": 0.006041619926691055,
+      "last_step_below_99": 49990,
+      "steps_below_99": null
+    },
+    "seed 4": {
+      "last_step": 50000,
+      "final_val_acc": 1.0,
+      "step_val_acc_99": 2220,
+      "checks_after": 4779,
+      "checks_below_99": 1104,
+      "fraction_below_99": 0.2310106716886378,
+      "episodes": 93,
+      "worst_val_acc": 0.00637726578861475,
+      "last_step_below_99": 49830,
+      "steps_below_99": null
+    }
+  }
+}
