@@ -1,0 +1,29 @@
+{
+  "run": "p113-original-seed42",
+  "checkpoint_step": 50000,
+  "p": 113,
+  "code": {
+    "commit": "380f74894a559ff939b846e69ec6af8b4720bc74",
+    "uncommitted_changes": true
+  },
+  "components": [
+    "'=' embedding",
+    "Head 0",
+    "Head 1",
+    "Head 2",
+    "Head 3",
+    "MLP",
+    "Biases"
+  ],
+  "mean_contribution": [
+    -0.019128479063510895,
+    0.14609083533287048,
+    0.09876953810453415,
+    0.17051184177398682,
+    0.12495964765548706,
+    10.48526668548584,
+    0.00022983088274486363
+  ],
+  "mean_logit_diff": 11.00670051574707,
+  "max_abs_sum_error": 8.58306884765625e-06
+}

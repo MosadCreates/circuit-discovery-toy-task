@@ -1,0 +1,24 @@
+{
+  "run": "p113-original-seed42",
+  "checkpoint_step": 50000,
+  "p": 113,
+  "code": {
+    "commit": "380f74894a559ff939b846e69ec6af8b4720bc74",
+    "uncommitted_changes": true
+  },
+  "inputs": "all pairs (train and validation)",
+  "stages": {
+    "hook_resid_pre": {
+      "accuracy": 0.008849557489156723,
+      "mean_logit_diff": 2.726064041169707e-09
+    },
+    "hook_resid_mid": {
+      "accuracy": 0.060615554451942444,
+      "mean_logit_diff": 1.2271939516067505
+    },
+    "hook_resid_post": {
+      "accuracy": 1.0,
+      "mean_logit_diff": 11.00670051574707
+    }
+  }
+}
