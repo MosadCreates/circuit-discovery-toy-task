@@ -15,7 +15,7 @@ import torch
 from src.data.modular_addition import ModularAdditionDataset, split_tensors
 from src.utils.config import load_yaml
 from src.utils.model import ConfigMismatchError, build_model, load_checkpoint
-from src.utils.runs import resolve_run, write_json
+from src.utils.runs import git_state, resolve_run, write_json
 
 
 @dataclass
@@ -47,7 +47,7 @@ class Context:
     def save_json(self, name, data):
         path = self.out_dir / f"{name}.json"
         write_json(path, {"run": self.run_dir.name, "checkpoint_step": self.step, "p": self.p,
-                          **data})
+                          "code": git_state(), **data})
         print(f"Saved {path}")
 
     def save_figure(self, fig, name):

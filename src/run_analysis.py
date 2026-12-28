@@ -6,14 +6,14 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from src.analysis import (attention_patterns, direct_logit_attribution, embedding_analysis,
-                          logit_lens, minimal_circuit, neuron_analysis, training_curves,
+                          frequency_ablation, logit_lens, minimal_circuit, neuron_analysis, training_curves,
                           weight_analysis)
 from src.patching import head_patch, mlp_patch, path_patch, residual_stream_patch
 from src.utils.config import load_yaml
 from src.utils.context import load_context
 
-ANALYSIS = (embedding_analysis, neuron_analysis, attention_patterns, logit_lens,
-            direct_logit_attribution, weight_analysis, minimal_circuit)
+ANALYSIS = (embedding_analysis, frequency_ablation, neuron_analysis, attention_patterns,
+            logit_lens, direct_logit_attribution, weight_analysis, minimal_circuit)
 PATCHING = (residual_stream_patch, head_patch, mlp_patch, path_patch)
 
 

@@ -2,6 +2,7 @@ import pytest
 import torch
 
 from src.analysis.direct_logit_attribution import attribution
+from src.analysis.minimal_circuit import Scorer, component_parameters, rankings
 from src.circuit.ablation import MODES, circuit_accuracy, circuit_logits, reference_means
 from src.run_analysis import run_all
 from src.utils.runs import read_json
@@ -64,8 +65,37 @@ def test_every_analysis_runs(tiny_run, runs_dir):
     assert {"weight_spectra.json", "neuron_fourier.json", "attention.json", "logit_lens.json",
             "direct_logit_attribution.json", "head_weights.json", "minimal_circuit.json",
             "head_patch.json", "mlp_patch.json", "path_patch.json",
-            "residual_stream_patch.json", "training_curves.png"} <= written
+            "residual_stream_patch.json", "frequency_ablation.json", "training_curves.png"} <= written
     result = read_json(tiny_run / "analysis" / "minimal_circuit.json")
-    complete = [r["val_acc"] for r in result["results"] if r["n_heads"] == 2
+    complete = [r["val_acc"] for r in result["curves"] if r["n_heads"] == 2
                 and r["n_neurons"] == 64]
-    assert complete == [result["full_val_acc"]] * 2
+    assert complete == [result["full_val_acc"]] * 4  # two rankings, two ablation types
+
+
+def test_faithfulness_and_completeness_at_both_extremes(ctx, means):
+    score = Scorer(ctx.model, *ctx.split()[1], ctx.p, means)
+    for mode in MODES:
+        full, empty = score.report(*everything(ctx.model), mode), score.report([], [], mode)
+        assert (full["faithfulness"], full["completeness"]) == pytest.approx((1, 1), abs=1e-6)
+        assert (empty["faithfulness"], empty["completeness"]) == pytest.approx((0, 0), abs=1e-6)
+
+
+def test_rankings_use_only_the_inputs_they_are_given(ctx):
+    """Dead components must rank last, and nothing from validation may be read."""
+    ctx.settings = {"seed": 0, "n_rank_pairs": 4096, "corruption": "both"}
+    ctx.model.blocks[0].mlp.W_out.data[5] = 0
+    ctx.model.blocks[0].attn.W_O.data[1] = 0
+    ctx.split = None  # calling it would fail
+    x, y = ctx.all_pairs()
+    for name, (heads, neurons) in rankings(ctx, x[:60], y[:60],
+                                           reference_means(ctx.model, x[:60])).items():
+        assert sorted(heads) == [0, 1] and sorted(neurons) == list(range(64))
+        assert neurons[0] != 5, name
+
+
+def test_parameter_counts_cover_every_head_and_neuron(ctx):
+    head, neuron = component_parameters(ctx.model)
+    block = ctx.model.blocks[0]
+    shared = block.attn.b_O.numel() + block.mlp.b_out.numel()  # always kept, so not counted
+    counted = sum(w.numel() for m in (block.attn, block.mlp) for w in m.parameters()) - shared
+    assert 2 * head + 64 * neuron == counted

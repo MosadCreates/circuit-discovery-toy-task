@@ -1,4 +1,9 @@
 # Analysis settings. p and model shape always come from the checkpoint.
+# The rules these implement are in audit/phase3_plan.md.
 seed: 0
-n_rank_pairs: 4096   # training inputs used to rank components; capped at the split size
-corruption: a        # a, b, or both
+n_rank_pairs: 4096     # training inputs used to rank components; capped at the split size
+corruption: both       # a, b, or both
+n_random: 100          # random frequency sets and random circuits to compare against
+key_energy: 0.9        # key frequencies: smallest set holding this share of embedding energy
+neuron_step: 8         # circuit sizes tried: 0, 8, 16, ... neurons
+target_accuracy: 0.99  # train accuracy a circuit must reach to be chosen
