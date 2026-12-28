@@ -1,0 +1,149 @@
+{
+  "threshold": 0.99,
+  "shared_config": {
+    "p": 113,
+    "n_layers": 1,
+    "n_heads": 4,
+    "d_model": 128,
+    "d_mlp": 512,
+    "layer_norm": false,
+    "lr": 0.001,
+    "weight_decay": 1.0,
+    "n_steps": 50000,
+    "val_split": 0.7,
+    "device": "cuda",
+    "log_every": 10,
+    "save_steps": [
+      100,
+      500,
+      1000,
+      2000,
+      5000,
+      10000,
+      20000,
+      30000,
+      40000,
+      50000
+    ]
+  },
+  "runs": [
+    {
+      "run": "p113-noln-seed0",
+      "seed": 0,
+      "commit": "e55bcf33fc2ae3b992a47e2a3ac26cc1bdf17f87",
+      "uncommitted_changes": false,
+      "train_seconds": 384.1,
+      "final_train_acc": 0.9999999403953552,
+      "final_val_acc": 1.0,
+      "final_train_loss": 1.8941829011964728e-06,
+      "final_val_loss": 7.66828452469781e-06,
+      "step_train_acc_99": 160,
+      "step_val_acc_99": 6400,
+      "min_val_acc_after_reaching_99": 0.9119489789009094,
+      "logged_steps_below_99_after_reaching": 2,
+      "logged_steps_after_reaching": 4361,
+      "accepted": true
+    },
+    {
+      "run": "p113-noln-seed1",
+      "seed": 1,
+      "commit": "e55bcf33fc2ae3b992a47e2a3ac26cc1bdf17f87",
+      "uncommitted_changes": false,
+      "train_seconds": 381.8,
+      "final_train_acc": 0.9999999403953552,
+      "final_val_acc": 1.0,
+      "final_train_loss": 2.7130558919452596e-06,
+      "final_val_loss": 3.214102616766468e-05,
+      "step_train_acc_99": 150,
+      "step_val_acc_99": 7770,
+      "min_val_acc_after_reaching_99": 0.8492951393127441,
+      "logged_steps_below_99_after_reaching": 5,
+      "logged_steps_after_reaching": 4224,
+      "accepted": true
+    },
+    {
+      "run": "p113-noln-seed2",
+      "seed": 2,
+      "commit": "e55bcf33fc2ae3b992a47e2a3ac26cc1bdf17f87",
+      "uncommitted_changes": false,
+      "train_seconds": 382.6,
+      "final_train_acc": 0.9999999403953552,
+      "final_val_acc": 1.0,
+      "final_train_loss": 1.581675860506948e-06,
+      "final_val_loss": 0.00026918400544673204,
+      "step_train_acc_99": 160,
+      "step_val_acc_99": 13070,
+      "min_val_acc_after_reaching_99": 0.8657417893409729,
+      "logged_steps_below_99_after_reaching": 5,
+      "logged_steps_after_reaching": 3694,
+      "accepted": true
+    },
+    {
+      "run": "p113-noln-seed3",
+      "seed": 3,
+      "commit": "e55bcf33fc2ae3b992a47e2a3ac26cc1bdf17f87",
+      "uncommitted_changes": false,
+      "train_seconds": 380.3,
+      "final_train_acc": 0.9999999403953552,
+      "final_val_acc": 1.0,
+      "final_train_loss": 1.5565956346108578e-06,
+      "final_val_loss": 1.2843505828641355e-05,
+      "step_train_acc_99": 160,
+      "step_val_acc_99": 11310,
+      "min_val_acc_after_reaching_99": 0.8300514817237854,
+      "logged_steps_below_99_after_reaching": 5,
+      "logged_steps_after_reaching": 3870,
+      "accepted": true
+    },
+    {
+      "run": "p113-noln-seed4",
+      "seed": 4,
+      "commit": "e55bcf33fc2ae3b992a47e2a3ac26cc1bdf17f87",
+      "uncommitted_changes": false,
+      "train_seconds": 379.4,
+      "final_train_acc": 0.9999999403953552,
+      "final_val_acc": 1.0,
+      "final_train_loss": 9.632268529458088e-07,
+      "final_val_loss": 1.7838494386523962e-05,
+      "step_train_acc_99": 160,
+      "step_val_acc_99": 6820,
+      "min_val_acc_after_reaching_99": 0.7022824287414551,
+      "logged_steps_below_99_after_reaching": 5,
+      "logged_steps_after_reaching": 4319,
+      "accepted": true
+    }
+  ],
+  "n_accepted": 5,
+  "across_seeds": {
+    "final_train_acc": {
+      "mean": 0.9999999403953552,
+      "min": 0.9999999403953552,
+      "max": 0.9999999403953552,
+      "sd": 0.0
+    },
+    "final_val_acc": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "sd": 0.0
+    },
+    "final_val_loss": {
+      "mean": 6.793506327085197e-05,
+      "min": 7.66828452469781e-06,
+      "max": 0.00026918400544673204,
+      "sd": 0.00011287070075409692
+    },
+    "step_train_acc_99": {
+      "mean": 158,
+      "min": 150,
+      "max": 160,
+      "sd": 4.47213595499958
+    },
+    "step_val_acc_99": {
+      "mean": 9074,
+      "min": 6400,
+      "max": 13070,
+      "sd": 2953.765393527387
+    }
+  }
+}

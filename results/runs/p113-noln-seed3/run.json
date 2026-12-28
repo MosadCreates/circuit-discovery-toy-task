@@ -1,0 +1,18 @@
+{
+  "name": "p113-noln-seed3",
+  "status": "complete",
+  "seed": 3,
+  "git": {
+    "commit": "e55bcf33fc2ae3b992a47e2a3ac26cc1bdf17f87",
+    "uncommitted_changes": false
+  },
+  "started_utc": "2026-12-28T13:05:16+00:00",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "versions": {
+    "python": "3.11.9",
+    "torch": "2.7.1+cu128",
+    "transformer_lens": "3.4.0"
+  },
+  "train_seconds": 380.3
+}
