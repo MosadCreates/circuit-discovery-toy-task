@@ -6,26 +6,23 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Reverse-engineering a grokked transformer on modular addition: Fourier mechanisms, activation patching, and minimal circuit identification">
+        <meta name="description" content="How a one-layer transformer learns modular addition, tested against controls on several seeds">
       
       
-        <meta name="author" content="Mechanistic Interpretability Research">
+        <meta name="author" content="Mohamed Mosad Ghonaim">
       
       
         <link rel="canonical" href="https://mosadcreates.github.io/circuit-discovery-toy-task/methods/">
       
       
-        <link rel="prev" href="../background/">
+        <link rel="prev" href="..">
       
       
-        <link rel="next" href="../fourier_analysis/">
-      
-      
-        
+        <link rel="next" href="../results/">
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.42">
     
     
       
@@ -33,10 +30,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
       
       
 
@@ -61,6 +58,7 @@
     
       
 
+    
     
     
   </head>
@@ -156,13 +154,11 @@
     
     
     
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -194,14 +190,13 @@
     </div>
   </div>
 </div>
-      
     
     
       <div class="md-header__source">
         <a href="https://github.com/mosadcreates/circuit-discovery-toy-task" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
     circuit-discovery-toy-task
@@ -247,7 +242,7 @@
       <a href="https://github.com/mosadcreates/circuit-discovery-toy-task" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
     circuit-discovery-toy-task
@@ -267,43 +262,9 @@
       <a href=".." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../background/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Background
-  
-
-    
-  </span>
-  
   
 
       </a>
@@ -330,16 +291,9 @@
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
   
-  
   <span class="md-ellipsis">
-    
-  
     Methods
-  
-
-    
   </span>
-  
   
 
           <span class="md-nav__icon md-icon"></span>
@@ -348,16 +302,9 @@
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Methods
-  
-
-    
   </span>
-  
   
 
       </a>
@@ -378,89 +325,55 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#task-definition" class="md-nav__link">
+  <a href="#task-and-data" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Task Definition
-      
+      Task and data
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#model-architecture" class="md-nav__link">
+  <a href="#model-and-training" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Model Architecture
-      
+      Model and training
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#training-setup" class="md-nav__link">
+  <a href="#rules-fixed-in-advance" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Training Setup
-      
+      Rules fixed in advance
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#analysis-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Analysis Tools
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Analysis Tools">
+    <nav class="md-nav" aria-label="Rules fixed in advance">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#attention-pattern-visualisation" class="md-nav__link">
+  <a href="#test-1-fourier-concentration" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Attention Pattern Visualisation
-      
+      Test 1: Fourier concentration
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#activation-patching" class="md-nav__link">
+  <a href="#test-2-causal-dependence" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Activation Patching
-      
+      Test 2: Causal dependence
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#fourier-analysis" class="md-nav__link">
+  <a href="#test-3-small-circuit" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Fourier Analysis
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#direct-logit-attribution" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Direct Logit Attribution
-      
+      Test 3: Small circuit
     </span>
   </a>
   
@@ -472,11 +385,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reproducibility" class="md-nav__link">
+  <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Reproducibility
-      
+      References
     </span>
   </a>
   
@@ -497,19 +408,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../fourier_analysis/" class="md-nav__link">
+      <a href="../results/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Fourier Analysis
-  
-
-    
+    Results
   </span>
-  
   
 
       </a>
@@ -524,100 +428,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../circuit_analysis/" class="md-nav__link">
+      <a href="../correction/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Circuit Analysis
-  
-
-    
+    Correction
   </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../minimal_circuit/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Minimal Circuit
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../discussion/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Discussion
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../writeup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Full Writeup
-  
-
-    
-  </span>
-  
   
 
       </a>
@@ -635,43 +451,9 @@
       <a href="../reproduce/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Reproduce
-  
-
-    
   </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../appendix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Appendix
-  
-
-    
-  </span>
-  
   
 
       </a>
@@ -706,89 +488,55 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#task-definition" class="md-nav__link">
+  <a href="#task-and-data" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Task Definition
-      
+      Task and data
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#model-architecture" class="md-nav__link">
+  <a href="#model-and-training" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Model Architecture
-      
+      Model and training
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#training-setup" class="md-nav__link">
+  <a href="#rules-fixed-in-advance" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Training Setup
-      
+      Rules fixed in advance
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#analysis-tools" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Analysis Tools
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Analysis Tools">
+    <nav class="md-nav" aria-label="Rules fixed in advance">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#attention-pattern-visualisation" class="md-nav__link">
+  <a href="#test-1-fourier-concentration" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Attention Pattern Visualisation
-      
+      Test 1: Fourier concentration
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#activation-patching" class="md-nav__link">
+  <a href="#test-2-causal-dependence" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Activation Patching
-      
+      Test 2: Causal dependence
     </span>
   </a>
   
 </li>
         
           <li class="md-nav__item">
-  <a href="#fourier-analysis" class="md-nav__link">
+  <a href="#test-3-small-circuit" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Fourier Analysis
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#direct-logit-attribution" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Direct Logit Attribution
-      
+      Test 3: Small circuit
     </span>
   </a>
   
@@ -800,11 +548,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reproducibility" class="md-nav__link">
+  <a href="#references" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Reproducibility
-      
+      References
     </span>
   </a>
   
@@ -820,148 +566,139 @@
           
           
             <div class="md-content" data-md-component="content">
-              
               <article class="md-content__inner md-typeset">
                 
                   
 
 
-
+<!-- Generated by src/report.py from templates/methods.md. Edit that. -->
 <h1 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">&para;</a></h1>
-<h2 id="task-definition">Task Definition<a class="headerlink" href="#task-definition" title="Permanent link">&para;</a></h2>
-<p>The task is <span class="arithmatex">\((a + b) \bmod p\)</span> for <span class="arithmatex">\(p = 113\)</span> (prime). Inputs are tokenised as <span class="arithmatex">\([a, b, =]\)</span>, where token IDs are the integers themselves, and the <span class="arithmatex">\(=\)</span> token has ID <span class="arithmatex">\(p\)</span>. The vocabulary size is <span class="arithmatex">\(p + 1 = 114\)</span>. The label is the correct answer token <span class="arithmatex">\((a+b) \bmod p\)</span>. There are exactly <span class="arithmatex">\(p^2 = 12,769\)</span> possible input-output pairs.</p>
-<p><strong>Why a prime modulus?</strong> When <span class="arithmatex">\(p\)</span> is prime, <span class="arithmatex">\(\mathbb{Z}/p\mathbb{Z}\)</span> is a field, guaranteeing that the <span class="arithmatex">\(p\)</span>-dimensional Fourier basis forms a complete orthonormal basis. The Fourier basis diagonalises the cyclic convolution operator, which is exactly the operation the model needs to compute.</p>
-<h2 id="model-architecture">Model Architecture<a class="headerlink" href="#model-architecture" title="Permanent link">&para;</a></h2>
+<h2 id="task-and-data">Task and data<a class="headerlink" href="#task-and-data" title="Permanent link">&para;</a></h2>
+<p>The input is three tokens, <code>a b =</code>, and the model predicts (a + b) mod 113 at the <code>=</code> position.
+There are 12,769 pairs. Each seed draws its own split of 3,831 training pairs and 8,938
+validation pairs.</p>
+<h2 id="model-and-training">Model and training<a class="headerlink" href="#model-and-training" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Parameter</th>
+<th>Setting</th>
 <th>Value</th>
-<th>Rationale</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Layers</td>
 <td>1</td>
-<td>Sufficient for the task</td>
 </tr>
 <tr>
 <td>Attention heads</td>
-<td>4</td>
-<td>Nanda et al. found 3 key heads</td>
+<td>4, each of width 32</td>
 </tr>
 <tr>
-<td><span class="arithmatex">\(d_{\text{model}}\)</span></td>
+<td>Residual stream width</td>
 <td>128</td>
-<td>Sufficient residual stream capacity</td>
 </tr>
 <tr>
-<td><span class="arithmatex">\(d_{\text{mlp}}\)</span></td>
-<td>512</td>
-<td>MLP must implement nonlinear trig identity</td>
+<td>MLP neurons</td>
+<td>512, ReLU</td>
 </tr>
 <tr>
-<td><span class="arithmatex">\(d_{\text{head}}\)</span></td>
-<td>32</td>
-<td><span class="arithmatex">\(d_{\text{model}} / n_{\text{heads}}\)</span></td>
-</tr>
-<tr>
-<td>Activation</td>
-<td>ReLU</td>
-<td>Standard GPT-2 style</td>
+<td>LayerNorm</td>
+<td>none</td>
 </tr>
 <tr>
 <td>Attention</td>
-<td>Bidirectional</td>
-<td>Task is not autoregressive</td>
+<td>bidirectional</td>
 </tr>
 <tr>
-<td>Vocab size</td>
-<td>114</td>
-<td>Tokens 0–113, token 113 is <span class="arithmatex">\(=\)</span></td>
+<td>Optimiser</td>
+<td>AdamW on the full training set at every step</td>
 </tr>
 <tr>
-<td>Context length</td>
-<td>3</td>
-<td><span class="arithmatex">\([a, b, =]\)</span></td>
+<td>Learning rate, weight decay</td>
+<td>0.001, 1.0</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>50,000, with accuracy checked every 10</td>
+</tr>
+<tr>
+<td>Seeds</td>
+<td>5, fixed before training</td>
 </tr>
 </tbody>
 </table>
-<h2 id="training-setup">Training Setup<a class="headerlink" href="#training-setup" title="Permanent link">&para;</a></h2>
+<p>A model is accepted only if its final validation accuracy is at least 99%. The final
+checkpoint is always the one analysed, so nothing is picked by its validation score.</p>
+<p><strong>Why no LayerNorm?</strong> The first attempt used it, and training kept collapsing. Several single changes
+were tried on one seed, and removing LayerNorm was then confirmed on two spare seeds before the
+main seeds were retrained. This also matches the model of Nanda et al. (2023). See
+<a href="../results/#stability-with-and-without-layernorm">results</a>.</p>
+<h2 id="rules-fixed-in-advance">Rules fixed in advance<a class="headerlink" href="#rules-fixed-in-advance" title="Permanent link">&para;</a></h2>
+<p>The tests and pass rules were <a href="https://github.com/MosadCreates/circuit-discovery-toy-task/blob/main/audit/phase3_plan.md">written down and committed</a>
+before they were run on these models. Later changes are listed there under "Deviations". A claim counts
+as supported only if it passes in every seed.</p>
+<h3 id="test-1-fourier-concentration">Test 1: Fourier concentration<a class="headerlink" href="#test-1-fourier-concentration" title="Permanent link">&para;</a></h3>
+<p>A number n can be described by waves cos(2πkn/113) and sin(2πkn/113) for frequencies k from 1 to
+56. A frequency's energy is its sine and cosine parts together, and the top 5 are chosen once
+for the whole matrix.</p>
+<p><strong>Passes if</strong> the top 5 hold more than 80% of the non-constant energy and more than in every
+untrained model.</p>
+<h3 id="test-2-causal-dependence">Test 2: Causal dependence<a class="headerlink" href="#test-2-causal-dependence" title="Permanent link">&para;</a></h3>
+<p>The <em>key frequencies</em> are the smallest set holding at least 90% of the embedding's
+non-constant energy. They are chosen from weights alone. They are removed from the embedding of a and b,
+and the rest of the model runs as normal. There are two controls:</p>
+<ul>
+<li>Remove the same number of other frequencies, chosen at random, 100 times.</li>
+<li>Shrink all non-constant parts of the embedding equally, to the same total energy.</li>
+</ul>
+<p><strong>Passes if</strong> removing the key frequencies hurts more than every random draw and more than shrinking.</p>
+<h3 id="test-3-small-circuit">Test 3: Small circuit<a class="headerlink" href="#test-3-small-circuit" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Ablation.</strong> Every head and neuron outside the circuit is set to zero, or to its average over
+  training pairs.</li>
+<li><strong>Ranking, on training pairs.</strong> Components are ordered by patching (how much of the right answer comes
+  back when that one component is restored) or by ablation (how much is lost when it alone is averaged
+  out).</li>
+<li><strong>Size, on training pairs.</strong> The circuit with the fewest parameters that reaches 99%. One
+  head has 16,480 parameters and one neuron 257.</li>
+<li><strong>Scoring, on validation pairs.</strong> The chosen circuit is compared with 100 random circuits of
+  the same size, and with 100 more drawn only from <em>live</em> neurons: those whose output varies by
+  more than 1% of the most variable neuron's.</li>
+</ul>
 <table>
 <thead>
 <tr>
-<th>Hyperparameter</th>
-<th>Value</th>
-<th>Rationale</th>
+<th>Measure</th>
+<th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Optimiser</td>
-<td>AdamW</td>
-<td>Standard; weight decay is critical for grokking</td>
+<td>Faithfulness</td>
+<td>Share of the full model's margin for the right answer that the circuit keeps. 1 is a full match</td>
 </tr>
 <tr>
-<td>Weight decay</td>
-<td>1.0</td>
-<td>Penalises memorisation; promotes compression</td>
-</tr>
-<tr>
-<td>Learning rate</td>
-<td>0.001</td>
-<td>Standard for AdamW on small tasks</td>
-</tr>
-<tr>
-<td>Batch size</td>
-<td>12,769 (full batch)</td>
-<td>Full-batch gives cleaner dynamics</td>
-</tr>
-<tr>
-<td>Steps</td>
-<td>50,000</td>
-<td>Grokking at 20,000–40,000 steps</td>
-</tr>
-<tr>
-<td>Seed</td>
-<td>42</td>
-<td>Fixed for reproducibility</td>
-</tr>
-<tr>
-<td>Val split</td>
-<td>30%</td>
-<td>Random split, fixed seed, no data leakage</td>
+<td>Neuron completeness</td>
+<td>Share of that margin lost when only the circuit's neurons are removed. 1 means nothing useful is left outside</td>
 </tr>
 </tbody>
 </table>
-<h2 id="analysis-tools">Analysis Tools<a class="headerlink" href="#analysis-tools" title="Permanent link">&para;</a></h2>
-<h3 id="attention-pattern-visualisation">Attention Pattern Visualisation<a class="headerlink" href="#attention-pattern-visualisation" title="Permanent link">&para;</a></h3>
-<p>We use TransformerLens hooks to extract the attention pattern <code>blocks.0.attn.hook_pattern</code> from every head on every input. Patterns are averaged over 50 random <span class="arithmatex">\((a, b)\)</span> pairs.</p>
-<h3 id="activation-patching">Activation Patching<a class="headerlink" href="#activation-patching" title="Permanent link">&para;</a></h3>
-<p>For each component, we:</p>
-<ol>
-<li>Run the model on a <strong>clean input</strong> <span class="arithmatex">\((a,b)\)</span> and cache activations.</li>
-<li>Run the model on a <strong>corrupted input</strong> <span class="arithmatex">\((a',b)\)</span> where <span class="arithmatex">\(a' \neq a\)</span> and cache activations.</li>
-<li>Re-run the corrupted input with the component's activation replaced by the clean version.</li>
-<li>Measure <strong>recovery</strong> as the fraction of the clean-corrupted logit difference gap that is restored.</li>
-</ol>
-<h3 id="fourier-analysis">Fourier Analysis<a class="headerlink" href="#fourier-analysis" title="Permanent link">&para;</a></h3>
-<p>We construct the <span class="arithmatex">\(p\)</span>-dimensional orthonormal Fourier basis over <span class="arithmatex">\(\mathbb{Z}/p\mathbb{Z}\)</span>:</p>
-<div class="arithmatex">\[
-f_0[n] = \frac{1}{\sqrt{p}}, \quad
-f_k^{\text{cos}}[n] = \sqrt{\frac{2}{p}} \cos\left(\frac{2\pi k n}{p}\right), \quad
-f_k^{\text{sin}}[n] = \sqrt{\frac{2}{p}} \sin\left(\frac{2\pi k n}{p}\right)
-\]</div>
-<p>We project model weights and activations onto this basis to measure Fourier concentration.</p>
-<h3 id="direct-logit-attribution">Direct Logit Attribution<a class="headerlink" href="#direct-logit-attribution" title="Permanent link">&para;</a></h3>
-<p>Using the linearity of the residual stream, we decompose the final logit for the correct answer as:</p>
-<div class="arithmatex">\[
-\text{logit}_{\text{correct}} = \sum_{\text{components } c} \left( \text{output}_c[=] \cdot W_U[:, \text{correct}] \right)
-\]</div>
-<p>where <span class="arithmatex">\(\text{output}_c[=]\)</span> is component <span class="arithmatex">\(c\)</span>'s output at the <span class="arithmatex">\(=\)</span> position.</p>
-<h2 id="reproducibility">Reproducibility<a class="headerlink" href="#reproducibility" title="Permanent link">&para;</a></h2>
-<p>All random seeds are fixed throughout (data split, model initialisation, training, analysis). The complete pipeline runs in under 1 hour on a single T4 GPU.</p>
+<p>The margin is the correct answer's logit minus the average of the others, measured from a model with
+everything ablated.</p>
+<p><strong>Passes if</strong> the circuit has at most 25% of head and neuron parameters, reaches
+99% on validation pairs, and beats at least 95 of 100 random circuits in
+both sets.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Nanda, Chan, Lieberum, Smith and Steinhardt (2023),
+  <a href="https://arxiv.org/abs/2301.05217">Progress Measures for Grokking via Mechanistic Interpretability</a></li>
+<li>Power et al. (2022),
+  <a href="https://arxiv.org/abs/2201.02177">Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets</a></li>
+<li>Wang et al. (2022), <a href="https://arxiv.org/abs/2211.00593">Interpretability in the Wild</a>, for
+  faithfulness and completeness</li>
+<li><a href="https://github.com/TransformerLensOrg/TransformerLens">TransformerLens</a>, the library used here</li>
+</ul>
 
 
 
@@ -999,8 +736,7 @@ f_k^{\text{sin}}[n] = \sqrt{\frac{2}{p}} \sin\left(\frac{2\pi k n}{p}\right)
   
 </div>
       
-        
-<div class="md-social">
+        <div class="md-social">
   
     
     
@@ -1010,7 +746,7 @@ f_k^{\text{sin}}[n] = \sqrt{\frac{2}{p}} \sin\left(\frac{2\pi k n}{p}\right)
       
     
     <a href="https://github.com/mosadcreates/circuit-discovery-toy-task" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
 </div>
@@ -1025,13 +761,12 @@ f_k^{\text{sin}}[n] = \sqrt{\frac{2}{p}} \sin\left(\frac{2\pi k n}{p}\right)
     </div>
     
     
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.expand", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
     
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
       
-      
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.expand", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-    
-    
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+        <script src="../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       

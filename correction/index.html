@@ -6,37 +6,34 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Reverse-engineering a grokked transformer on modular addition: Fourier mechanisms, activation patching, and minimal circuit identification">
+        <meta name="description" content="How a one-layer transformer learns modular addition, tested against controls on several seeds">
       
       
-        <meta name="author" content="Mechanistic Interpretability Research">
+        <meta name="author" content="Mohamed Mosad Ghonaim">
       
       
-        <link rel="canonical" href="https://mosadcreates.github.io/circuit-discovery-toy-task/discussion/">
+        <link rel="canonical" href="https://mosadcreates.github.io/circuit-discovery-toy-task/correction/">
       
       
-        <link rel="prev" href="../minimal_circuit/">
+        <link rel="prev" href="../results/">
       
       
-        <link rel="next" href="../writeup/">
-      
-      
-        
+        <link rel="next" href="../reproduce/">
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.42">
     
     
       
-        <title>Discussion - Circuit Discovery on a Toy Task</title>
+        <title>Correction - Circuit Discovery on a Toy Task</title>
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
       
       
 
@@ -63,6 +60,7 @@
 
     
     
+    
   </head>
   
   
@@ -82,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#discussion" class="md-skip">
+        <a href="#correction" class="md-skip">
           Skip to content
         </a>
       
@@ -118,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Discussion
+              Correction
             
           </span>
         </div>
@@ -156,13 +154,11 @@
     
     
     
-      
-      
-        <label class="md-header__button md-icon" for="__search">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        </label>
-        <div class="md-search" data-md-component="search" role="dialog">
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
   <label class="md-search__overlay" for="__search"></label>
   <div class="md-search__inner" role="search">
     <form class="md-search__form" name="search">
@@ -194,14 +190,13 @@
     </div>
   </div>
 </div>
-      
     
     
       <div class="md-header__source">
         <a href="https://github.com/mosadcreates/circuit-discovery-toy-task" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
     circuit-discovery-toy-task
@@ -247,7 +242,7 @@
       <a href="https://github.com/mosadcreates/circuit-discovery-toy-task" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
   </div>
   <div class="md-source__repository">
     circuit-discovery-toy-task
@@ -267,43 +262,9 @@
       <a href=".." class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Home
-  
-
-    
   </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../background/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Background
-  
-
-    
-  </span>
-  
   
 
       </a>
@@ -321,16 +282,9 @@
       <a href="../methods/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Methods
-  
-
-    
   </span>
-  
   
 
       </a>
@@ -345,73 +299,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../fourier_analysis/" class="md-nav__link">
+      <a href="../results/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Fourier Analysis
-  
-
-    
+    Results
   </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../circuit_analysis/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Circuit Analysis
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../minimal_circuit/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Minimal Circuit
-  
-
-    
-  </span>
-  
   
 
       </a>
@@ -438,16 +331,9 @@
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
   
-  
   <span class="md-ellipsis">
-    
-  
-    Discussion
-  
-
-    
+    Correction
   </span>
-  
   
 
           <span class="md-nav__icon md-icon"></span>
@@ -456,16 +342,9 @@
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
-  
   <span class="md-ellipsis">
-    
-  
-    Discussion
-  
-
-    
+    Correction
   </span>
-  
   
 
       </a>
@@ -486,66 +365,78 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#summary-of-findings" class="md-nav__link">
+  <a href="#what-was-wrong" class="md-nav__link">
     <span class="md-ellipsis">
+      What was wrong
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What was wrong">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#results-labelled-p113-came-from-a-p13-debug-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      Results labelled p=113 came from a p=13 debug model
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-training-table-does-not-match-its-own-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      The training table does not match its own settings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-circuit-table-was-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      The circuit table was wrong
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-methods-were-broken" class="md-nav__link">
+    <span class="md-ellipsis">
+      Several methods were broken
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
-        Summary of Findings
-      
+        <li class="md-nav__item">
+  <a href="#why-it-happened" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why it happened
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-does-the-model-grok" class="md-nav__link">
+  <a href="#what-changed" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Why Does the Model Grok?
-      
+      What changed
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-role-of-the-residual-stream" class="md-nav__link">
+  <a href="#what-survives" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        The Role of the Residual Stream
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#broader-implications" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Broader Implications
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#related-work" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related Work
-      
+      What survives
     </span>
   </a>
   
@@ -566,73 +457,12 @@
   
   
     <li class="md-nav__item">
-      <a href="../writeup/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Full Writeup
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../reproduce/" class="md-nav__link">
         
   
-  
   <span class="md-ellipsis">
-    
-  
     Reproduce
-  
-
-    
   </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../appendix/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Appendix
-  
-
-    
-  </span>
-  
   
 
       </a>
@@ -667,66 +497,78 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#summary-of-findings" class="md-nav__link">
+  <a href="#what-was-wrong" class="md-nav__link">
     <span class="md-ellipsis">
+      What was wrong
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What was wrong">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#results-labelled-p113-came-from-a-p13-debug-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      Results labelled p=113 came from a p=13 debug model
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-training-table-does-not-match-its-own-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      The training table does not match its own settings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-circuit-table-was-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      The circuit table was wrong
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#several-methods-were-broken" class="md-nav__link">
+    <span class="md-ellipsis">
+      Several methods were broken
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
       
-        Summary of Findings
-      
+        <li class="md-nav__item">
+  <a href="#why-it-happened" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why it happened
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#why-does-the-model-grok" class="md-nav__link">
+  <a href="#what-changed" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        Why Does the Model Grok?
-      
+      What changed
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-role-of-the-residual-stream" class="md-nav__link">
+  <a href="#what-survives" class="md-nav__link">
     <span class="md-ellipsis">
-      
-        The Role of the Residual Stream
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#limitations" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Limitations
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#broader-implications" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Broader Implications
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#related-work" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Related Work
-      
+      What survives
     </span>
   </a>
   
@@ -742,88 +584,153 @@
           
           
             <div class="md-content" data-md-component="content">
-              
               <article class="md-content__inner md-typeset">
                 
                   
 
 
-
-<h1 id="discussion">Discussion<a class="headerlink" href="#discussion" title="Permanent link">&para;</a></h1>
-<h2 id="summary-of-findings">Summary of Findings<a class="headerlink" href="#summary-of-findings" title="Permanent link">&para;</a></h2>
-<p>We have demonstrated the complete reverse-engineering of a small transformer trained on modular addition <span class="arithmatex">\((a+b) \bmod 113\)</span>. Our four hypotheses were all confirmed:</p>
+<!-- Generated by src/report.py from templates/correction.md. Edit that. -->
+<h1 id="correction">Correction<a class="headerlink" href="#correction" title="Permanent link">&para;</a></h1>
+<p>The README and docs published up to commit <a href="https://github.com/MosadCreates/circuit-discovery-toy-task/tree/6a6c258"><code>6a6c258</code></a> reported results that were inconsistent, partly
+impossible, and in part taken from a different model. This page lists what was wrong, what is known about
+why, and what changed. The evidence is in the
+<a href="https://github.com/MosadCreates/circuit-discovery-toy-task/blob/main/AUDIT.md">audit</a>.</p>
+<h2 id="what-was-wrong">What was wrong<a class="headerlink" href="#what-was-wrong" title="Permanent link">&para;</a></h2>
+<h3 id="results-labelled-p113-came-from-a-p13-debug-model">Results labelled p=113 came from a p=13 debug model<a class="headerlink" href="#results-labelled-p113-came-from-a-p13-debug-model" title="Permanent link">&para;</a></h3>
+<p>Re-running the small debug config reproduces the published numbers:</p>
 <table>
 <thead>
 <tr>
-<th>Hypothesis</th>
-<th>Verdict</th>
-<th>Evidence</th>
+<th>Quantity</th>
+<th>Published as p=113</th>
+<th>p=13 debug model, re-run</th>
+<th>p=13, untrained</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>H1: Fourier basis</td>
-<td>Confirmed</td>
-<td>Embedding: 5 freqs explain 83% variance</td>
+<td>Embedding, top 5</td>
+<td>83.4%</td>
+<td>83.42%</td>
+<td>83.5%</td>
 </tr>
 <tr>
-<td>H2: Head specialisation</td>
-<td>Confirmed</td>
-<td>Heads 0,2 route a,b; 1,3 amplify</td>
+<td>Embedding, top 10</td>
+<td>98.7%</td>
+<td>98.74%</td>
+<td>98.9%</td>
 </tr>
 <tr>
-<td>H3: Trig identity</td>
-<td>Confirmed</td>
-<td>2D neuron spectra show diagonal structure</td>
+<td>Unembedding, top 10</td>
+<td>85.4%</td>
+<td>85.39%</td>
+<td>not in this comparison</td>
 </tr>
 <tr>
-<td>H4: Minimal circuit</td>
-<td>Confirmed</td>
-<td>2 heads + 15 neurons: &gt;95% accuracy</td>
+<td>Head 0 attention to a</td>
+<td>0.46</td>
+<td>0.463</td>
+<td>not measured</td>
 </tr>
 </tbody>
 </table>
-<h2 id="why-does-the-model-grok">Why Does the Model Grok?<a class="headerlink" href="#why-does-the-model-grok" title="Permanent link">&para;</a></h2>
-<p>The training dynamics (grokking at ~20k–40k steps) are explained by the model transitioning from a <strong>memorising solution</strong> (table lookup) to a <strong>compressing solution</strong> (Fourier computation). Weight decay penalises the <span class="arithmatex">\(p^2\)</span> memorisation solution (high norm) while favouring the <span class="arithmatex">\(O(p)\)</span> Fourier solution (low norm). This is consistent with:</p>
+<p>The untrained column shows a second problem. With p=13 there are so few frequencies that a random model
+scores the same, so the numbers were not evidence of learning.</p>
+<h3 id="the-training-table-does-not-match-its-own-settings">The training table does not match its own settings<a class="headerlink" href="#the-training-table-does-not-match-its-own-settings" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Published</th>
+<th>Same settings, re-run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validation accuracy at step 1,000</td>
+<td>17.9%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Validation accuracy at step 50,000</td>
+<td>70.0%</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+<p>The re-run uses the published p=113 settings and seed with the repaired code. Those settings kept only
+30% of pairs for validation, which makes the task much easier.</p>
+<h3 id="the-circuit-table-was-wrong">The circuit table was wrong<a class="headerlink" href="#the-circuit-table-was-wrong" title="Permanent link">&para;</a></h3>
 <ul>
-<li>Power et al. 2022: "Grokking: Generalisation Beyond Overfitting on Small Algorithmic Datasets"</li>
-<li>Nanda et al. 2023: "Progress Measures for Grokking via Mechanistic Interpretability"</li>
-<li>The Fourier solution uses <span class="arithmatex">\(d_{\text{model}} \times p\)</span> parameters, far fewer than <span class="arithmatex">\(p^2\)</span></li>
+<li><strong>The headline.</strong> 2 heads and 15 neurons were said to reach 66.8%
+  (<a href="https://github.com/MosadCreates/circuit-discovery-toy-task/blob/6a6c258/README.md?plain=1#L34">README.md:34</a>). They reach 1.1% to 4.4% on the current models, and 1.3% to 5.1% on
+  a model trained with the published settings.</li>
+<li><strong>An impossible row.</strong> Accuracy with no heads was given as 38.7% (<a href="https://github.com/MosadCreates/circuit-discovery-toy-task/blob/6a6c258/README.md?plain=1#L54">README.md:54</a>).
+  Without heads the output is the same for every input, so 1.2% is the most any such model
+  could score there. The re-run gives at most 1.1%.</li>
+<li><strong>A contradiction.</strong> The full model scored 70.0% in one table
+  (<a href="https://github.com/MosadCreates/circuit-discovery-toy-task/blob/6a6c258/README.md?plain=1#L53">README.md:53</a>) and 100% in another (<a href="https://github.com/MosadCreates/circuit-discovery-toy-task/blob/6a6c258/docs/writeup.md?plain=1#L260">writeup.md:260</a>).</li>
 </ul>
-<h2 id="the-role-of-the-residual-stream">The Role of the Residual Stream<a class="headerlink" href="#the-role-of-the-residual-stream" title="Permanent link">&para;</a></h2>
-<p>The residual stream acts as a <strong>linear communication bus</strong>. Activation patching demonstrates that each component writes to a subspace of the residual stream, and later components read from it. This linearity is what makes direct logit attribution and activation patching work as interpretability tools.</p>
-<h2 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h2>
-<ol>
-<li>
-<p><strong>One-layer model:</strong> Our analysis only applies to single-layer transformers. Multi-layer models may develop hierarchical Fourier representations (e.g., Layer 1 does coarse frequencies, Layer 2 refines them).</p>
-</li>
-<li>
-<p><strong>p=113 only:</strong> We only trained one model. Would a different prime produce the same frequencies? Would p=2 or p=3 with a tiny model still use Fourier?</p>
-</li>
-<li>
-<p><strong>Synthetic simplicity:</strong> The modular addition task has no real-world noise or ambiguity. Methods that work here may not transfer to natural language.</p>
-</li>
-<li>
-<p><strong>No hardware validation:</strong> All experiments were on simulated data. We didn't deploy our minimal circuit to a custom accelerator or verify its latency.</p>
-</li>
-<li>
-<p><strong>Ablation granularity:</strong> Our neuron-level ablation zeros entire pre-activations. A more refined analysis could ablate individual Fourier frequency channels within neurons.</p>
-</li>
-</ol>
-<h2 id="broader-implications">Broader Implications<a class="headerlink" href="#broader-implications" title="Permanent link">&para;</a></h2>
+<h3 id="several-methods-were-broken">Several methods were broken<a class="headerlink" href="#several-methods-were-broken" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>Mechanistic interpretability scales:</strong> Tools developed in this toy setting (activation patching, Fourier projection) are being adapted to larger models.</li>
-<li><strong>Minimal circuits exist:</strong> Real-world models may also rely on sparse subsets of components for specific capabilities.</li>
-<li><strong>Grokking is circuit formation:</strong> The sudden generalisation in grokking corresponds to the formation of the Fourier circuit.</li>
+<li>The 2D Fourier transform of neurons was applied the wrong way round. Its score also rewarded constant
+  neurons and could not tell a+b from a-b.</li>
+<li>Heads outside a "circuit" were left on while neurons were being added.</li>
+<li>Recovery was averaged as a ratio per input, which explodes when a denominator is small.</li>
+<li>"Path patching" measured the same thing as head patching.</li>
+<li>One corruption method kept the right answer, and another changed nothing.</li>
+<li>The checkpoint was chosen by its validation score and then reported on the same data.</li>
 </ul>
-<h2 id="related-work">Related Work<a class="headerlink" href="#related-work" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Elhage et al. (2021): "A Mathematical Framework for Transformer Circuits"</li>
-<li>Nanda &amp; Bloom (2022): "TransformerLens" — our primary analysis framework</li>
-<li>Nanda et al. (2023): "Progress Measures for Grokking via Mechanistic Interpretability"</li>
-<li>Olsson et al. (2022): "In-Context Learning and Induction Heads"</li>
-<li>Power et al. (2022): "Grokking: Generalisation Beyond Overfitting on Small Algorithmic Datasets"</li>
-</ul>
+<h2 id="why-it-happened">Why it happened<a class="headerlink" href="#why-it-happened" title="Permanent link">&para;</a></h2>
+<p><strong>Proven:</strong> the published Fourier numbers, attention numbers and model figures came from the p=13 debug
+config.</p>
+<p><strong>Likely, not proven:</strong> all runs saved to one shared checkpoint folder, so a debug run could silently
+replace the main model, and the analysis read p from a separate file.</p>
+<p><strong>Not known:</strong> where the training and circuit tables came from. They match no run that could be
+reproduced, and the repo's history holds no metrics or checkpoints for them.</p>
+<h2 id="what-changed">What changed<a class="headerlink" href="#what-changed" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>Now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One shared checkpoint folder</td>
+<td>One folder per run, never overwritten, with settings and code version</td>
+</tr>
+<tr>
+<td>p read from a separate file</td>
+<td>p and shape read from the model, with an error on any mismatch</td>
+</tr>
+<tr>
+<td>One model that had not generalised</td>
+<td>5 models, each at 100% final validation accuracy</td>
+</tr>
+<tr>
+<td>No baselines</td>
+<td>Untrained models, random frequencies, shrinking and random circuits</td>
+</tr>
+<tr>
+<td>Ranking and scoring on the same data</td>
+<td>Ranked on training pairs, scored on validation pairs</td>
+</tr>
+<tr>
+<td>Pass rules chosen afterwards</td>
+<td>Rules committed before the tests, with later changes listed</td>
+</tr>
+<tr>
+<td>Numbers typed into documents</td>
+<td>Numbers filled in from saved files, and checked by a test</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-survives">What survives<a class="headerlink" href="#what-survives" title="Permanent link">&para;</a></h2>
+<p>The broad idea that the model computes with a few Fourier frequencies holds, now with real evidence. The
+claim that only two heads matter and the claim of a small circuit do not. The current numbers are on the
+<a href="../results/">results page</a>.</p>
 
 
 
@@ -861,8 +768,7 @@
   
 </div>
       
-        
-<div class="md-social">
+        <div class="md-social">
   
     
     
@@ -872,7 +778,7 @@
       
     
     <a href="https://github.com/mosadcreates/circuit-discovery-toy-task" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
     </a>
   
 </div>
@@ -887,13 +793,12 @@
     </div>
     
     
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.expand", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
     
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
       
-      
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.expand", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
-    
-    
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+        <script src="../javascripts/mathjax.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
